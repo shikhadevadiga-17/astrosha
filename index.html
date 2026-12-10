@@ -4103,7 +4103,7 @@ function y27Play(X){const py=dig9(X.py),b=PL_BOOK[py]||PL_BOOK[1],e=(X.S8||(X.S8
 // ---- generative theme (Web Audio; original music, seeded by chart) ----
 let PLA=null;
 let YTP=null,YTok=null,YTclk=null;
-function ytLoad(){if(YTok)return YTok;YTok=new Promise(res=>{if(window.YT&&YT.Player){res(true);return}let done=0;const fin=v=>{if(!done){done=1;res(v)}};const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();fin(true)};const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>fin(false);document.head.appendChild(sc);setTimeout(()=>fin(!!(window.YT&&YT.Player)),6000)});return YTok}
+function ytLoad(){if(YTok)return YTok;YTok=new Promise(res=>{if(window.YT&&YT.Player){res(true);return}let done=0;const fin=v=>{if(!done){done=1;res(v)}};const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();fin(true)};const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>fin(false);document.head.appendChild(sc)});return YTok}
 function plStop(){try{if(YTP&&YTP.pauseVideo)YTP.pauseVideo()}catch(e){}if(!PLA)return;const A=PLA;PLA=null;clearInterval(A.tk);clearInterval(A.clk);try{A.m.gain.setTargetAtTime(0,A.c.currentTime,.15);setTimeout(()=>A.c.close(),600)}catch(e){}const T=$('tt');if(T)T.classList.remove('on','spin')}
 function plStart(X,L){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;const c=new C(),m=c.createGain(),vol=($('ttVol')?.value??70)/100;m.gain.value=0;m.gain.setTargetAtTime(.55*vol,c.currentTime+.05,.4);
  const comp=c.createDynamicsCompressor();m.connect(comp);comp.connect(c.destination);
@@ -4133,20 +4133,20 @@ function plStart(X,L){const C=window.AudioContext||window.webkitAudioContext;if(
  PLA={c,m,tk,clk,vol};c.resume&&c.resume();return true}
 function y27PlayWire(X){const T=$('tt');if(!T)return;const py=dig9(X.py),S=PL_SONG[py]||PL_SONG[1],V=PL_YT[py]||PL_YT[1],q=t=>encodeURIComponent(t[0]+' '+t[1]);let L=plLang??0;YTP=null;clearInterval(YTclk);
  const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
- const yt=()=>T.classList.contains('yt')&&YTP&&YTP.playVideo;
+ let rdy=false,pend=false;const yt=()=>rdy&&YTP&&YTP.playVideo;
  const setL=v=>{const was=!!PLA||(yt()&&YTP.getPlayerState()==1);if(PLA)plStop();L=plLang=v;const s=S[L];$('ttS').textContent=s[0];$('ttA').textContent=s[1];$('ttY').href='https://www.youtube.com/results?search_query='+q(s);$('ttSp').href='https://open.spotify.com/search/'+q(s);$('ttT').textContent='00:00';T.querySelectorAll('[data-pl]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pl==L));
   if(yt()){T.classList.remove('err');if(was)YTP.loadVideoById(V[L]);else{YTP.cueVideoById(V[L]);T.classList.remove('on','spin')}return}
   if(was)setTimeout(play,500)};
- const play=()=>{if(yt()){if(YTP.getPlayerState()==1){YTP.pauseVideo()}else{T.classList.add('on');YTP.playVideo()}return}
+ const play=()=>{if(T.classList.contains('yt')&&!rdy){pend=true;T.classList.add('on');$('ttI').textContent='Loading your song…';return}if(yt()){if(YTP.getPlayerState()==1){YTP.pauseVideo()}else{T.classList.add('on');YTP.playVideo()}return}
   if(PLA){plStop();$('ttPlay').setAttribute('aria-label','Play');return}T.classList.add('on');$('ttPlay').setAttribute('aria-label','Pause');setTimeout(()=>{if(!T.classList.contains('on'))return;T.classList.add('spin');if(!plStart(X,L)){$('ttN').textContent='Sound isn\'t available in this browser.'}},950)};
  T.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>setL(+b.dataset.pl));
  $('ttPlay').onclick=()=>{if(!yt()&&T.classList.contains('on')&&!PLA){T.classList.remove('on','spin');$('ttPlay').setAttribute('aria-label','Play');return}play()};
  $('ttPrev').onclick=()=>setL((L+1)%2);$('ttNext').onclick=()=>setL((L+1)%2);
  $('ttVol').oninput=e=>{const v=+e.target.value;if(yt())YTP.setVolume(v);if(PLA)PLA.m.gain.setTargetAtTime(.55*v/100,PLA.c.currentTime,.05)};
- ytLoad().then(ok=>{if(!ok||!$('ttV')||$('tt')!==T)return;try{YTP=new YT.Player('ttV',{videoId:V[L],width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,modestbranding:1},events:{
-   onReady:()=>{T.classList.add('yt');$('ttI').textContent='Press play to hear your anthem.';$('ttW').textContent='Now playing your anthem.';try{YTP.setVolume(+$('ttVol').value)}catch(e){}},
+ ytLoad().then(ok=>{if(!ok||!$('ttV')||$('tt')!==T)return;T.classList.add('yt');$('ttI').textContent='Press play to hear your anthem.';let made=false;const make=()=>{if(made)return;made=true;try{YTP=new YT.Player('ttV',{videoId:V[L],width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,modestbranding:1},events:{
+   onReady:()=>{rdy=true;$('ttI').textContent='Press play to hear your anthem.';if(pend){pend=false;try{YTP.playVideo()}catch(e){}}$('ttW').textContent='Now playing your anthem.';try{YTP.setVolume(+$('ttVol').value)}catch(e){}},
    onStateChange:e=>{const st=e.data;if(st==1){T.classList.add('on','spin');$('ttPlay').setAttribute('aria-label','Pause');clearInterval(YTclk);YTclk=setInterval(()=>{try{$('ttT').textContent=fmt(YTP.getCurrentTime())}catch(x){}},500)}else if(st==3){T.classList.add('on')}else if(st==2||st==0||st==5){T.classList.remove('spin');if(st!=3)T.classList.remove('on');$('ttPlay').setAttribute('aria-label','Play');clearInterval(YTclk)}},
-   onError:()=>{T.classList.remove('on','spin');T.classList.add('err');$('ttI').textContent='This video won\'t play inside the app. Tap YouTube below to hear it.'}}})}catch(e){}});
+   onError:()=>{T.classList.remove('on','spin');T.classList.add('err');$('ttI').textContent='This video won\'t play inside the app. Tap YouTube below to hear it.'}}})}catch(e){}};const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();make()}},{rootMargin:'200px'});io.observe(T)});
  if(!window.__plG){window.__plG=1;document.addEventListener('click',e=>{if(e.target.closest('[data-tab],#yrSeg button'))plStop()},true);document.addEventListener('visibilitychange',()=>{if(document.hidden)plStop()})}}
 
 function y27Wire(X){y27PlWire();y27OrbitWire(X);y27CompassWire(X);y27PlayWire(X);y27CookieWire(X)}
