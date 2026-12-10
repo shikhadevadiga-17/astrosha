@@ -1389,6 +1389,20 @@ p i,li i,.it-g i,.note i,.sd-book i{font-family:Caveat,cursive;font-style:normal
 .tt.spin .tt-list [aria-current=true] .tt-eq{opacity:1}.tt.spin .tt-list [aria-current=true] .tt-eq u{animation:ttEq .9s ease-in-out infinite alternate}.tt-eq u:nth-child(2){animation-delay:-.3s!important}.tt-eq u:nth-child(3){animation-delay:-.6s!important}
 @keyframes ttEq{from{height:25%}to{height:100%}}
 .tt-r em{font-family:Manrope,system-ui,sans-serif!important;-webkit-text-fill-color:currentColor;background:none!important}
+
+.tt-r em{white-space:normal}
+.pl-read{grid-column:1/-1;padding:16px!important}.pl-read .pl-rl{font-size:14.5px!important;color:#f3eee6!important;margin-bottom:6px}
+.shelf{margin-top:10px;padding:18px 10px 0;border-radius:14px;background:linear-gradient(#1b1a2b,#23223a)}
+.shelf-row{display:flex;align-items:flex-end;justify-content:center;gap:4px;min-height:208px}
+.bk{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0 8px;border-radius:3px 3px 1px 1px;text-decoration:none;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.1) 18%,rgba(0,0,0,0) 30%,rgba(0,0,0,.18)),var(--c);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),inset 0 6px 0 rgba(255,255,255,.08),2px 0 6px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.2,.8,.2,1);flex:none;overflow:hidden}
+.bk:hover,.bk:focus-visible{transform:translateY(-10px)}.bk:focus-visible{outline:2px solid #f3eee6;outline-offset:2px}
+.bk-t{writing-mode:vertical-rl;font:700 11.5px/1.15 Manrope,system-ui,sans-serif;color:#fff8ec;letter-spacing:.01em;max-height:calc(100% - 66px);max-width:calc(100% - 8px);overflow:hidden;white-space:normal;text-align:left}
+.bk-a{font:700 8px Manrope,system-ui,sans-serif;color:rgba(246,239,226,.8);text-transform:uppercase;letter-spacing:.04em;writing-mode:vertical-rl;max-height:52px;overflow:hidden}
+.bk.top::before{content:"";position:absolute;top:0;right:6px;width:8px;height:18px;background:#f3eee6;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+.bk-end{flex:none;width:0;height:0;border-left:16px solid #3a3856;border-top:60px solid transparent;margin-left:2px}
+.shelf-plank{height:14px;margin:0 -10px;border-radius:0 0 14px 14px;background:linear-gradient(#a37b4a,#7a5833);box-shadow:0 8px 14px rgba(0,0,0,.35)}
+.shelf-n{margin:12px 2px 0;font-size:13px;color:rgba(243,238,230,.7)}.shelf-n b{color:#f3eee6}
+@media (prefers-reduced-motion:reduce){.bk{transition:none}}
 </style>
 </head>
 <body>
@@ -4099,11 +4113,17 @@ let plIdx=0;
 function plList(X,L){const T=monTier(X),py=dig9(X.py),age=2027-X.f.y,teen=X.f.y+16,dec=Math.max(1960,Math.min(2020,Math.floor(teen/10)*10));
  const Q=[0,1,2,3].map(q=>{const av=(T[q*3]+T[q*3+1]+T[q*3+2])/3,b=[q*3,q*3+1,q*3+2].reduce((a,m)=>X.sc[m]>X.sc[a]?m:a,q*3);return{q,av,up:av>=2,title:Y_CHT[pmOf(X,b)][av>=2?1:0]}});
  const out=Array(4),used=new Set(),put=(q,s,tag)=>{out[q]={t:s[0],a:s[1],id:s[2],tag,...Q[q]};used.add(s[2])};
- const best=[...Q].sort((a,b)=>b.av-a.av)[0].q,A=(PL_SONG[py]||PL_SONG[1])[L],aid=(PL_YT[py]||PL_YT[1])[L];put(best,[A[0],A[1],aid],'Your 2027 anthem');
+ const best=[...Q].sort((a,b)=>b.av-a.av)[0].q,A=(PL_SONG[py]||PL_SONG[1])[L],aid=(PL_YT[py]||PL_YT[1])[L];put(best,[A[0],A[1],aid],PL_VIBE[Q[best].up?1:0][best]);
  const era=PL_ERA[L][dec],nEra=age>=22?2:1,rest=Q.filter(x=>x.q!=best).sort((a,b)=>hsh(X.f.name+a.q)%7-hsh(X.f.name+b.q)%7);let ue=[0,0];
- for(let k=0;k<nEra&&k<rest.length;k++){const x=rest[k];let v=x.up?0:1;if(ue[v])v=1-v;ue[v]=1;put(x.q,era[v],`From your teens · ${era[v][3]}`)}
- Q.forEach(x=>{if(out[x.q])return;const pool=PL_POOL[L][x.up?0:1].filter(s=>!used.has(s[2]));const s=pool[hsh(X.f.name+L+x.q)%pool.length];put(x.q,s,x.up?'Mood: big energy':'Mood: slow down')});
+ for(let k=0;k<nEra&&k<rest.length;k++){const x=rest[k];let v=x.up?0:1;if(ue[v])v=1-v;ue[v]=1;put(x.q,era[v],PL_VIBE[x.up?1:0][x.q])}
+ Q.forEach(x=>{if(out[x.q])return;const pool=PL_POOL[L][x.up?0:1].filter(s=>!used.has(s[2]));const s=pool[hsh(X.f.name+L+x.q)%pool.length];put(x.q,s,PL_VIBE[x.up?1:0][x.q])});
  return out}
+const PL_SHELF={1:[['Big Magic','Elizabeth Gilbert'],['The War of Art','Steven Pressfield'],['Start with Why','Simon Sinek'],['The Courage to Be Disliked','Ichiro Kishimi and Fumitake Koga'],['Eat That Frog!','Brian Tracy']],2:[['The Course of Love','Alain de Botton'],['The 5 Love Languages','Gary Chapman'],['How to Win Friends and Influence People','Dale Carnegie'],['Daring Greatly','Brené Brown'],['The Art of Gathering','Priya Parker']],3:[['Steal Like an Artist','Austin Kleon'],["The Artist's Way",'Julia Cameron'],['Bird by Bird','Anne Lamott'],['Yes Please','Amy Poehler'],['Eat Pray Love','Elizabeth Gilbert']],4:[['Atomic Habits','James Clear'],['Deep Work','Cal Newport'],['Essentialism','Greg McKeown'],['The 7 Habits of Highly Effective People','Stephen R. Covey'],['The Power of Habit','Charles Duhigg']],5:[['The Alchemist','Paulo Coelho'],['Into the Wild','Jon Krakauer'],['Wild','Cheryl Strayed'],['Shantaram','Gregory David Roberts'],['Around the World in Eighty Days','Jules Verne']],6:[['Tuesdays with Morrie','Mitch Albom'],['A Man Called Ove','Fredrik Backman'],['The Book of Joy','Dalai Lama and Desmond Tutu'],['Gift from the Sea','Anne Morrow Lindbergh'],['Little Women','Louisa May Alcott']],7:[['The Midnight Library','Matt Haig'],['Siddhartha','Hermann Hesse'],['The Power of Now','Eckhart Tolle'],["Man's Search for Meaning",'Viktor E. Frankl'],['Quiet','Susan Cain']],8:[['The Psychology of Money','Morgan Housel'],['Rich Dad Poor Dad','Robert T. Kiyosaki'],['Shoe Dog','Phil Knight'],['The Almanack of Naval Ravikant','Eric Jorgenson'],['Think and Grow Rich','Napoleon Hill']],9:[['Ikigai','Héctor García and Francesc Miralles'],['The Life-Changing Magic of Tidying Up','Marie Kondo'],['The Untethered Soul','Michael A. Singer'],['When Things Fall Apart','Pema Chödrön'],['Four Thousand Weeks','Oliver Burkeman']],kid:[['Wonder','R. J. Palacio'],['Matilda','Roald Dahl'],["Charlotte's Web",'E. B. White'],['Diary of a Wimpy Kid','Jeff Kinney'],['The Little Prince','Antoine de Saint-Exupéry']]};
+const PL_READ={1:'Books about starting before you feel ready.',2:'Books about people, love and getting along.',3:'Playful, creative books that make you want to make things.',4:'Practical books about habits, focus and building things to last.',5:'Adventures and big-change stories that pull you out of routine.',6:'Warm books about home, kindness and what really matters.',7:'Quiet, deep books to read slowly, one chapter at a time.',8:'Books about money, ambition and owning your success.',9:'Books about letting go, clearing out and starting fresh.',kid:'Funny, big-hearted stories about brave kids.'};
+const PL_VIBE=[['A slower stretch: this one gives you room to breathe.','A quieter chapter: a song for thinking things through.','Go gently here; this one keeps you steady.','A reflective stretch: a warm one to come home to.'],['Your year picks up speed here, and this one keeps the energy up.','A bright stretch: turn this one up and go for it.','Momentum is on your side; this one matches the pace.','A big, lively stretch: a song to celebrate with.']];
+const SHELF_C=['#5d7aa8','#b48a3c','#6f9a7c','#c97c4a','#8c7fb8','#b8695e','#4f8a8b'];
+function plShelf(X){const k=2027-X.f.y<13?'kid':dig9(X.py),B=PL_SHELF[k]||PL_SHELF[1],h=hsh(X.f.name+'shelf');
+ return`<div class="shelf"><div class="shelf-row">${B.map((b,i)=>{const w=b[0].length>16?58:b[0].length>9?52:46,ht=[178,196,170,188,202][(i+h)%5],c=SHELF_C[(i+h)%SHELF_C.length];return`<a class="bk${i==0?' top':''}" href="https://www.goodreads.com/search?q=${encodeURIComponent(b[0]+' '+b[1])}" target="_blank" rel="noopener" style="--c:${c};width:${w}px;height:${ht}px" aria-label="${esc(b[0])} by ${esc(b[1])}, open on Goodreads"><span class="bk-t">${esc(b[0])}</span><span class="bk-a">${esc(b[1].split(' and ')[0].split(' ').slice(-1)[0])}</span></a>`}).join('')}<i class="bk-end" aria-hidden="true"></i></div><div class="shelf-plank" aria-hidden="true"></div></div><p class="shelf-n">Top pick: <b>${esc(B[0][0])}</b> by ${esc(B[0][1])}. Tap any book to open it on Goodreads.</p>`}
 const plCh=x=>`Chapter ${['I','II','III','IV'][x.q]} · ${MON[x.q*3]}–${MON[x.q*3+2]} · ${x.title}`;
 const plRows=(P,i)=>P.map((x,j)=>`<li><button data-tr="${j}" aria-current="${j==i}"><span class="tt-n">${['I','II','III','IV'][j]}</span><span class="tt-r"><b>${esc(x.t)}</b><small>${esc(x.a)}</small><em>${MON[x.q*3]}–${MON[x.q*3+2]} · ${x.tag}</em></span><i class="tt-eq" aria-hidden="true"><u></u><u></u><u></u></i></button></li>`).join('');
 function y27Play(X){const py=dig9(X.py),b=PL_BOOK[py]||PL_BOOK[1],e=(X.S8||(X.S8=strandsOf(X))).made.top,L=plLang??0,PLs=plList(X,L),s0=PLs[plIdx%4],s=[s0.t,s0.a];
@@ -4127,9 +4147,9 @@ function y27Play(X){const py=dig9(X.py),b=PL_BOOK[py]||PL_BOOK[1],e=(X.S8||(X.S8
   <div class="tt-vid"><div id="ttV"></div></div><p class="tt-note" id="ttN"><span class="tt-idle" id="ttI">Press play for your cosmic theme, a tune composed from your chart.</span><span class="tt-now" id="ttW">Now playing your cosmic theme, composed from your chart.</span> Hear the real song: <a id="ttY" href="https://www.youtube.com/results?search_query=${q(s)}" target="_blank" rel="noopener">YouTube</a> · <a id="ttSp" href="https://open.spotify.com/search/${q(s)}" target="_blank" rel="noopener">Spotify</a></p>
  </div>
  <div class="pl-g">
- <div class="pl-c" style="--k:#7E9CC8"><div class="pl-a">${art('read')}</div><small>Your reading mood</small><b>${b[0]}</b><span>by ${b[1]}</span></div>
  <div class="pl-c" style="--k:#E3A06C"><div class="pl-a">${art('travel')}</div><small>Your travel mood</small><span>${PL_TR[e]}</span></div>
- <div class="pl-c pl-wide" style="--k:#8FB89A"><div class="pl-a">${art('create')}</div><div><small>Your creative mood</small><span>${PL_CR[e]}</span></div></div>
+ <div class="pl-c" style="--k:#8FB89A"><div class="pl-a">${art('create')}</div><small>Your creative mood</small><span>${PL_CR[e]}</span></div>
+ <div class="pl-c pl-read" style="--k:#7E9CC8"><small>Your reading mood</small><span class="pl-rl">${PL_READ[2027-X.f.y<13?'kid':py]||PL_READ[1]}</span>${plShelf(X)}</div>
  </div></section>`}
 // ---- generative theme (Web Audio; original music, seeded by chart) ----
 let PLA=null;
