@@ -1373,6 +1373,9 @@ p i,li i,.it-g i,.note i,.sd-book i{font-family:Caveat,cursive;font-style:normal
 .tt-note{margin:6px auto 0;max-width:320px;font-size:12.5px;line-height:1.5;color:rgba(243,238,230,.6)}.tt-note a{color:var(--k);font-weight:600}
 .pl-wide{grid-column:1/-1;flex-direction:row!important;align-items:center;gap:12px!important}.pl-wide .pl-a{width:38%;flex:none;margin:0}
 @media (prefers-reduced-motion:reduce){.tt-rec{animation:none}.tt-arm{transition:none}}
+
+.tt-vid{display:none;max-width:360px;margin:14px auto 0;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.1)}.tt.yt .tt-vid{display:block}.tt-vid iframe,.tt-vid>div{width:100%;height:100%;display:block;border:0}
+.tt.err .tt-idle{color:var(--k)}
 </style>
 </head>
 <body>
@@ -3902,7 +3905,8 @@ const SK_I={sup:'M13 3 5 14h6l-1 7 8-11h-6z',kry:'M6 4h4v7a2 2 0 0 0 4 0V4h4v7a6
 
 // ---- playlist: reading, travel, creative, anthem ----
 const PL_BOOK={1:['Big Magic','Elizabeth Gilbert'],2:['The Course of Love','Alain de Botton'],3:['Steal Like an Artist','Austin Kleon'],4:['Atomic Habits','James Clear'],5:['The Alchemist','Paulo Coelho'],6:['Tuesdays with Morrie','Mitch Albom'],7:['The Midnight Library','Matt Haig'],8:['The Psychology of Money','Morgan Housel'],9:['Ikigai','Héctor García and Francesc Miralles']};
-const PL_SONG={1:[['Unwritten','Natasha Bedingfield'],['Zinda','Siddharth Mahadevan']],2:[['Lean on Me','Bill Withers'],['Yaariyan','Arijit Singh']],3:[['Happy','Pharrell Williams'],['Badtameez Dil','Benny Dayal']],4:[['Hall of Fame','The Script'],['Kar Har Maidaan Fateh','Sukhwinder Singh and Shreya Ghoshal']],5:[['On Top of the World','Imagine Dragons'],['Ilahi','Arijit Singh']],6:[['Home','Phillip Phillips'],['Tu Jo Mila','KK']],7:[['Rise Up','Andra Day'],['Kun Faya Kun','A. R. Rahman, Javed Ali and Mohit Chauhan']],8:[['Eye of the Tiger','Survivor'],['Apna Time Aayega','Ranveer Singh']],9:[['Let It Be','The Beatles'],['Aal Izz Well','Sonu Nigam and Shaan']]};
+const PL_YT={1:['b7k0a5hYnSI','TBP5kFOsqO8'],2:['fOZ-MySzAac','FA5ldkqG6tI'],3:['ZbZSe6N_BXs','II2EO3Nw4m0'],4:['mk48xRzuNvA','9iIX4PBplAY'],5:['w5tWYmIOWGk','fdubeMFwuGs'],6:['HoRkntoHkIE','6DCOjq0omBc'],7:['lwgr_IMeEgA','T94PHkuydcw'],8:['btPJPFnesV4','FdmiaDNXwS8'],9:['CGj85pVzRJs','FEDZUR6WLnU']};
+const PL_SONG={1:[['Unwritten','Natasha Bedingfield'],['Zinda','Siddharth Mahadevan']],2:[['Lean on Me','Bill Withers'],['Yaariyan','Mohan Kannan and Shilpa Rao']],3:[['Happy','Pharrell Williams'],['Badtameez Dil','Benny Dayal']],4:[['Hall of Fame','The Script'],['Kar Har Maidaan Fateh','Sukhwinder Singh and Shreya Ghoshal']],5:[['On Top of the World','Imagine Dragons'],['Ilahi','Arijit Singh']],6:[['Home','Phillip Phillips'],['Tu Jo Mila','KK']],7:[['Rise Up','Andra Day'],['Kun Faya Kun','A. R. Rahman, Javed Ali and Mohit Chauhan']],8:[['Eye of the Tiger','Survivor'],['Apna Time Aayega','Ranveer Singh']],9:[['Let It Be','The Beatles'],['Aal Izz Well','Sonu Nigam and Shaan']]};
 const PL_TR=['Somewhere loud, sunny and spontaneous.','Somewhere green and slow, with very good food.','A new city, a free afternoon and no itinerary.','Somewhere by the water, with nowhere to be.'];
 const PL_CR=['Dance, sport or anything with a beat.','Making something with your hands.','Writing, podcasts or learning a language.','Music, painting or poetry.'];
 const PL_ART={read:'<rect x="30" y="34" width="60" height="62" rx="4" fill="#2f4a7a"/><rect x="34" y="38" width="52" height="54" rx="2" fill="#f3e7cf"/><path d="M60 38v54" stroke="#2f4a7a" stroke-width="2"/><path d="M40 50h14M40 58h14M66 50h14M66 58h10" stroke="#9aa6c0" stroke-width="2"/>',travel:'<circle cx="74" cy="44" r="16" fill="#d9763f"/><path d="M14 104 46 54l20 30 14-18 26 38z" fill="#45634d"/><path d="M46 54l20 30-28 20z" fill="#6f8f73"/>',create:'<path d="M42 104h36l6-34H36z" fill="#d8cfbf"/><path d="M60 72c-8-18-24-22-30-16 10 0 22 6 30 16zM60 72c8-20 26-26 32-18-12-2-24 6-32 18zM60 72V44" stroke="#6f7f55" stroke-width="3" fill="#8a9a68"/>',song:'<circle cx="60" cy="68" r="36" fill="#1b1a2b"/><circle cx="60" cy="68" r="26" fill="none" stroke="#e0c35a" stroke-width="3"/><circle cx="60" cy="68" r="10" fill="#f3e7cf"/><circle cx="60" cy="68" r="2" fill="#1b1a2b"/>'};
@@ -4089,7 +4093,7 @@ function y27Play(X){const py=dig9(X.py),b=PL_BOOK[py]||PL_BOOK[1],e=(X.S8||(X.S8
   <div class="tt-vol"><span aria-hidden="true">+</span><input type="range" min="0" max="100" value="70" id="ttVol" aria-label="Volume" orient="vertical"><span aria-hidden="true">−</span></div></div>
   <p class="tt-time" id="ttT">00:00</p><b class="tt-ti" id="ttS">${s[0]}</b><span class="tt-ar" id="ttA">${s[1]}</span>
   <div class="tt-ctl"><button id="ttPrev" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M7 6v12M18 6l-9 6 9 6z"/></svg></button><button id="ttPlay" class="big" aria-label="Play"><svg viewBox="0 0 24 24"><path class="i-pl" d="M8 5l11 7-11 7z"/><path class="i-pa" d="M8 5v14M16 5v14"/></svg></button><button id="ttNext" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M17 6v12M6 6l9 6-9 6z"/></svg></button></div>
-  <p class="tt-note" id="ttN"><span class="tt-idle">Press play for your cosmic theme, a tune composed from your chart.</span><span class="tt-now">Now playing your cosmic theme, composed from your chart.</span> Hear the real song: <a id="ttY" href="https://www.youtube.com/results?search_query=${q(s)}" target="_blank" rel="noopener">YouTube</a> · <a id="ttSp" href="https://open.spotify.com/search/${q(s)}" target="_blank" rel="noopener">Spotify</a></p>
+  <div class="tt-vid"><div id="ttV"></div></div><p class="tt-note" id="ttN"><span class="tt-idle" id="ttI">Press play for your cosmic theme, a tune composed from your chart.</span><span class="tt-now" id="ttW">Now playing your cosmic theme, composed from your chart.</span> Hear the real song: <a id="ttY" href="https://www.youtube.com/results?search_query=${q(s)}" target="_blank" rel="noopener">YouTube</a> · <a id="ttSp" href="https://open.spotify.com/search/${q(s)}" target="_blank" rel="noopener">Spotify</a></p>
  </div>
  <div class="pl-g">
  <div class="pl-c" style="--k:#7E9CC8"><div class="pl-a">${art('read')}</div><small>Your reading mood</small><b>${b[0]}</b><span>by ${b[1]}</span></div>
@@ -4098,7 +4102,9 @@ function y27Play(X){const py=dig9(X.py),b=PL_BOOK[py]||PL_BOOK[1],e=(X.S8||(X.S8
  </div></section>`}
 // ---- generative theme (Web Audio; original music, seeded by chart) ----
 let PLA=null;
-function plStop(){if(!PLA)return;const A=PLA;PLA=null;clearInterval(A.tk);clearInterval(A.clk);try{A.m.gain.setTargetAtTime(0,A.c.currentTime,.15);setTimeout(()=>A.c.close(),600)}catch(e){}const T=$('tt');if(T)T.classList.remove('on','spin')}
+let YTP=null,YTok=null,YTclk=null;
+function ytLoad(){if(YTok)return YTok;YTok=new Promise(res=>{if(window.YT&&YT.Player){res(true);return}let done=0;const fin=v=>{if(!done){done=1;res(v)}};const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();fin(true)};const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>fin(false);document.head.appendChild(sc);setTimeout(()=>fin(!!(window.YT&&YT.Player)),6000)});return YTok}
+function plStop(){try{if(YTP&&YTP.pauseVideo)YTP.pauseVideo()}catch(e){}if(!PLA)return;const A=PLA;PLA=null;clearInterval(A.tk);clearInterval(A.clk);try{A.m.gain.setTargetAtTime(0,A.c.currentTime,.15);setTimeout(()=>A.c.close(),600)}catch(e){}const T=$('tt');if(T)T.classList.remove('on','spin')}
 function plStart(X,L){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;const c=new C(),m=c.createGain(),vol=($('ttVol')?.value??70)/100;m.gain.value=0;m.gain.setTargetAtTime(.55*vol,c.currentTime+.05,.4);
  const comp=c.createDynamicsCompressor();m.connect(comp);comp.connect(c.destination);
  const rv=c.createConvolver(),rl=c.sampleRate*2.2,ir=c.createBuffer(2,rl,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<rl;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/rl,3)}rv.buffer=ir;const wet=c.createGain();wet.gain.value=.28;rv.connect(wet);wet.connect(m);
@@ -4125,13 +4131,22 @@ function plStart(X,L){const C=window.AudioContext||window.webkitAudioContext;if(
   nt+=st;step++}};
  sched();const tk=setInterval(sched,40);const t0=Date.now(),clk=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000),T=$('ttT');if(T)T.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},250);
  PLA={c,m,tk,clk,vol};c.resume&&c.resume();return true}
-function y27PlayWire(X){const T=$('tt');if(!T)return;const py=dig9(X.py),S=PL_SONG[py]||PL_SONG[1],q=t=>encodeURIComponent(t[0]+' '+t[1]);let L=plLang??0;
- const setL=v=>{const was=!!PLA;plStop();L=plLang=v;const s=S[L];$('ttS').textContent=s[0];$('ttA').textContent=s[1];$('ttY').href='https://www.youtube.com/results?search_query='+q(s);$('ttSp').href='https://open.spotify.com/search/'+q(s);$('ttT').textContent='00:00';T.querySelectorAll('[data-pl]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pl==L));if(was)setTimeout(play,500)};
- const play=()=>{if(PLA){plStop();$('ttPlay').setAttribute('aria-label','Play');return}T.classList.add('on');$('ttPlay').setAttribute('aria-label','Pause');setTimeout(()=>{if(!T.classList.contains('on'))return;T.classList.add('spin');if(!plStart(X,L)){$('ttN').textContent='Sound isn\'t available in this browser.'}},950)};
+function y27PlayWire(X){const T=$('tt');if(!T)return;const py=dig9(X.py),S=PL_SONG[py]||PL_SONG[1],V=PL_YT[py]||PL_YT[1],q=t=>encodeURIComponent(t[0]+' '+t[1]);let L=plLang??0;YTP=null;clearInterval(YTclk);
+ const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+ const yt=()=>T.classList.contains('yt')&&YTP&&YTP.playVideo;
+ const setL=v=>{const was=!!PLA||(yt()&&YTP.getPlayerState()==1);if(PLA)plStop();L=plLang=v;const s=S[L];$('ttS').textContent=s[0];$('ttA').textContent=s[1];$('ttY').href='https://www.youtube.com/results?search_query='+q(s);$('ttSp').href='https://open.spotify.com/search/'+q(s);$('ttT').textContent='00:00';T.querySelectorAll('[data-pl]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pl==L));
+  if(yt()){T.classList.remove('err');if(was)YTP.loadVideoById(V[L]);else{YTP.cueVideoById(V[L]);T.classList.remove('on','spin')}return}
+  if(was)setTimeout(play,500)};
+ const play=()=>{if(yt()){if(YTP.getPlayerState()==1){YTP.pauseVideo()}else{T.classList.add('on');YTP.playVideo()}return}
+  if(PLA){plStop();$('ttPlay').setAttribute('aria-label','Play');return}T.classList.add('on');$('ttPlay').setAttribute('aria-label','Pause');setTimeout(()=>{if(!T.classList.contains('on'))return;T.classList.add('spin');if(!plStart(X,L)){$('ttN').textContent='Sound isn\'t available in this browser.'}},950)};
  T.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>setL(+b.dataset.pl));
- $('ttPlay').onclick=()=>{if(T.classList.contains('on')&&!PLA){T.classList.remove('on','spin');$('ttPlay').setAttribute('aria-label','Play');return}play()};
+ $('ttPlay').onclick=()=>{if(!yt()&&T.classList.contains('on')&&!PLA){T.classList.remove('on','spin');$('ttPlay').setAttribute('aria-label','Play');return}play()};
  $('ttPrev').onclick=()=>setL((L+1)%2);$('ttNext').onclick=()=>setL((L+1)%2);
- $('ttVol').oninput=e=>{if(PLA)PLA.m.gain.setTargetAtTime(.55*e.target.value/100,PLA.c.currentTime,.05)};
+ $('ttVol').oninput=e=>{const v=+e.target.value;if(yt())YTP.setVolume(v);if(PLA)PLA.m.gain.setTargetAtTime(.55*v/100,PLA.c.currentTime,.05)};
+ ytLoad().then(ok=>{if(!ok||!$('ttV')||$('tt')!==T)return;try{YTP=new YT.Player('ttV',{videoId:V[L],width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,modestbranding:1},events:{
+   onReady:()=>{T.classList.add('yt');$('ttI').textContent='Press play to hear your anthem.';$('ttW').textContent='Now playing your anthem.';try{YTP.setVolume(+$('ttVol').value)}catch(e){}},
+   onStateChange:e=>{const st=e.data;if(st==1){T.classList.add('on','spin');$('ttPlay').setAttribute('aria-label','Pause');clearInterval(YTclk);YTclk=setInterval(()=>{try{$('ttT').textContent=fmt(YTP.getCurrentTime())}catch(x){}},500)}else if(st==3){T.classList.add('on')}else if(st==2||st==0||st==5){T.classList.remove('spin');if(st!=3)T.classList.remove('on');$('ttPlay').setAttribute('aria-label','Play');clearInterval(YTclk)}},
+   onError:()=>{T.classList.remove('on','spin');T.classList.add('err');$('ttI').textContent='This video won\'t play inside the app. Tap YouTube below to hear it.'}}})}catch(e){}});
  if(!window.__plG){window.__plG=1;document.addEventListener('click',e=>{if(e.target.closest('[data-tab],#yrSeg button'))plStop()},true);document.addEventListener('visibilitychange',()=>{if(document.hidden)plStop()})}}
 
 function y27Wire(X){y27PlWire();y27OrbitWire(X);y27CompassWire(X);y27PlayWire(X);y27CookieWire(X)}
