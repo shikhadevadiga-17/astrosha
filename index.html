@@ -1403,6 +1403,20 @@ p i,li i,.it-g i,.note i,.sd-book i{font-family:Caveat,cursive;font-style:normal
 .shelf-plank{height:14px;margin:0 -10px;border-radius:0 0 14px 14px;background:linear-gradient(#a37b4a,#7a5833);box-shadow:0 8px 14px rgba(0,0,0,.35)}
 .shelf-n{margin:12px 2px 0;font-size:13px;color:rgba(243,238,230,.7)}.shelf-n b{color:#f3eee6}
 @media (prefers-reduced-motion:reduce){.bk{transition:none}}
+
+.sh-h{display:flex;justify-content:space-between;align-items:center;margin:12px 0 6px;font-size:12.5px;color:rgba(243,238,230,.6)}
+.sh-nav{display:flex;gap:6px}.sh-nav button{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.15);color:#f3eee6;font-size:18px;line-height:1}.sh-nav button:focus-visible{outline:2px solid var(--k)}
+.sh-sc{overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:14px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.sh-sc::-webkit-scrollbar{display:none}
+.sh-tr{position:relative;display:inline-flex;gap:12px;align-items:flex-end;padding:0 10px 10px;min-width:100%}
+.cv{position:relative;z-index:1;flex:none;scroll-snap-align:start;width:108px;height:178px;border-radius:4px 6px 6px 4px;padding:66px 10px 38px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;gap:6px;text-decoration:none;overflow:hidden;background:linear-gradient(90deg,rgba(0,0,0,.25) 0 4px,rgba(255,255,255,.08) 4px 6px,transparent 6px),var(--c);box-shadow:0 10px 18px rgba(0,0,0,.4);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.cv:hover,.cv:focus-visible{transform:translateY(-8px)}.cv:focus-visible{outline:2px solid #f3eee6;outline-offset:2px}
+.cv-s{position:absolute;top:0;left:0;width:100%;height:70px;fill:rgba(255,255,255,.22);stroke:rgba(255,255,255,.22)}
+.cv b{font:800 12.5px/1.2 Manrope,system-ui,sans-serif;color:#fffaf0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.cv small{font:600 9.5px/1.25 Manrope,system-ui,sans-serif;color:rgba(255,250,240,.78);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cv-tag{position:absolute;top:8px;left:10px;font:700 9px Manrope,system-ui,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.06em;color:#1b1a2b;background:#f3eee6;padding:3px 6px;border-radius:99px}
+.sh-bar{position:absolute;z-index:2;left:0;right:0;bottom:0;height:34px;border-radius:10px;background:linear-gradient(180deg,rgba(126,156,200,.42),rgba(126,156,200,.26));border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 10px 20px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.35);pointer-events:none}
+.sh-bar u{position:absolute;top:12px;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:inset 0 -1px 2px rgba(0,0,0,.3)}.sh-bar u:first-child{left:12px}.sh-bar u:last-child{right:12px}
+@media (prefers-reduced-motion:reduce){.cv{transition:none}}
 </style>
 </head>
 <body>
@@ -4123,7 +4137,11 @@ const PL_READ={1:'Books about starting before you feel ready.',2:'Books about pe
 const PL_VIBE=[['A slower stretch: this one gives you room to breathe.','A quieter chapter: a song for thinking things through.','Go gently here; this one keeps you steady.','A reflective stretch: a warm one to come home to.'],['Your year picks up speed here, and this one keeps the energy up.','A bright stretch: turn this one up and go for it.','Momentum is on your side; this one matches the pace.','A big, lively stretch: a song to celebrate with.']];
 const SHELF_C=['#5d7aa8','#b48a3c','#6f9a7c','#c97c4a','#8c7fb8','#b8695e','#4f8a8b'];
 function plShelf(X){const k=2027-X.f.y<13?'kid':dig9(X.py),B=PL_SHELF[k]||PL_SHELF[1],h=hsh(X.f.name+'shelf');
- return`<div class="shelf"><div class="shelf-row">${B.map((b,i)=>{const w=b[0].length>16?58:b[0].length>9?52:46,ht=[178,196,170,188,202][(i+h)%5],c=SHELF_C[(i+h)%SHELF_C.length];return`<a class="bk${i==0?' top':''}" href="https://www.goodreads.com/search?q=${encodeURIComponent(b[0]+' '+b[1])}" target="_blank" rel="noopener" style="--c:${c};width:${w}px;height:${ht}px" aria-label="${esc(b[0])} by ${esc(b[1])}, open on Goodreads"><span class="bk-t">${esc(b[0])}</span><span class="bk-a">${esc(b[1].split(' and ')[0].split(' ').slice(-1)[0])}</span></a>`}).join('')}<i class="bk-end" aria-hidden="true"></i></div><div class="shelf-plank" aria-hidden="true"></div></div><p class="shelf-n">Top pick: <b>${esc(B[0][0])}</b> by ${esc(B[0][1])}. Tap any book to open it on Goodreads.</p>`}
+ const SH=['<circle cx="74" cy="34" r="22"/>','<path d="M50 60a26 26 0 0 1 52 0z"/>','<path d="M0 22h104M0 34h104M0 46h104" stroke-width="6" fill="none"/>','<path d="M58 62 82 16 106 62z"/>','<rect x="54" y="14" width="18" height="18"/><rect x="74" y="34" width="18" height="18"/>'];
+ return`<div class="sh-h"><span>${B.length} books for your year</span><span class="sh-nav"><button type="button" data-sh="-1" aria-label="Scroll books left">‹</button><button type="button" data-sh="1" aria-label="Scroll books right">›</button></span></div>
+ <div class="sh-sc" id="shSc"><div class="sh-tr">${B.map((b,i)=>{const c=SHELF_C[(i+h)%SHELF_C.length];return`<a class="cv${i==0?' top':''}" href="https://www.goodreads.com/search?q=${encodeURIComponent(b[0]+' '+b[1])}" target="_blank" rel="noopener" style="--c:${c}" aria-label="${esc(b[0])} by ${esc(b[1])}, open on Goodreads"><svg class="cv-s" viewBox="0 0 104 70" aria-hidden="true">${SH[(i+h)%SH.length]}</svg>${i==0?'<i class="cv-tag">Top pick</i>':''}<b>${esc(b[0])}</b><small>${esc(b[1])}</small></a>`}).join('')}<i class="sh-bar" aria-hidden="true"><u></u><u></u></i></div></div>
+ <p class="shelf-n">Tap a book to open it on Goodreads.</p>`}
+function shelfWire(){const S=$('shSc');if(!S)return;document.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>S.scrollBy({left:+b.dataset.sh*120,behavior:'smooth'}))}
 const plCh=x=>`Chapter ${['I','II','III','IV'][x.q]} · ${MON[x.q*3]}–${MON[x.q*3+2]} · ${x.title}`;
 const plRows=(P,i)=>P.map((x,j)=>`<li><button data-tr="${j}" aria-current="${j==i}"><span class="tt-n">${['I','II','III','IV'][j]}</span><span class="tt-r"><b>${esc(x.t)}</b><small>${esc(x.a)}</small><em>${MON[x.q*3]}–${MON[x.q*3+2]} · ${x.tag}</em></span><i class="tt-eq" aria-hidden="true"><u></u><u></u><u></u></i></button></li>`).join('');
 function y27Play(X){const py=dig9(X.py),b=PL_BOOK[py]||PL_BOOK[1],e=(X.S8||(X.S8=strandsOf(X))).made.top,L=plLang??0,PLs=plList(X,L),s0=PLs[plIdx%4],s=[s0.t,s0.a];
@@ -4182,7 +4200,7 @@ function plStart(X,L){const C=window.AudioContext||window.webkitAudioContext;if(
   nt+=st;step++}};
  sched();const tk=setInterval(sched,40);const t0=Date.now(),clk=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000),T=$('ttT');if(T)T.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},250);
  PLA={c,m,tk,clk,vol};c.resume&&c.resume();return true}
-function y27PlayWire(X){const T=$('tt');if(!T)return;const q=t=>encodeURIComponent(t.t+' '+t.a);let L=plLang??0,I=plIdx%4,P=plList(X,L);YTP=null;clearInterval(YTclk);
+function y27PlayWire(X){shelfWire();const T=$('tt');if(!T)return;const q=t=>encodeURIComponent(t.t+' '+t.a);let L=plLang??0,I=plIdx%4,P=plList(X,L);YTP=null;clearInterval(YTclk);
  const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
  let rdy=false,pend=false;const yt=()=>rdy&&YTP&&YTP.playVideo;
  const show=()=>{const s=P[I];$('ttS').textContent=s.t;$('ttA').textContent=s.a;$('ttC').textContent=plCh(s);$('ttY').href='https://www.youtube.com/results?search_query='+q(s);$('ttSp').href='https://open.spotify.com/search/'+q(s);$('ttT').textContent='00:00';$('ttL').innerHTML=plRows(P,I);wireRows();T.querySelectorAll('[data-pl]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pl==L))};
