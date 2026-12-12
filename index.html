@@ -4435,18 +4435,18 @@ function hvPhys(){const O=document.querySelector('.hv-orb');if(!O)return;if(HVP)
  B.forEach(b=>{b.x=Math.cos(b.a)*S()*b.r;b.y=Math.sin(b.a)*S()*b.r});
  const place=b=>{const tilt=Math.max(-12,Math.min(12,b.vx*.02));b.el.style.transform=`translate(${(S()/2+b.x-b.w).toFixed(1)}px,${(S()/2+b.y-b.h).toFixed(1)}px) rotate(${tilt.toFixed(1)}deg)`};
  const wall=b=>{const r=R();let worst=0,nx=0,ny=0;for(const[sx,sy]of[[1,1],[1,-1],[-1,1],[-1,-1]]){const cx=b.x+sx*b.w,cy=b.y+sy*b.h,d=Math.hypot(cx,cy);if(d-r>worst){worst=d-r;nx=cx/d;ny=cy/d}}
-  if(worst>0){b.x-=nx*worst;b.y-=ny*worst;const vn=b.vx*nx+b.vy*ny;if(vn>0){b.vx-=1.45*vn*nx;b.vy-=1.45*vn*ny}}};
+  if(worst>0){b.x-=nx*worst;b.y-=ny*worst;const vn=b.vx*nx+b.vy*ny;if(vn>0){b.vx-=1.85*vn*nx;b.vy-=1.85*vn*ny}}};
  const hit=(a,b)=>{const ox=a.w+b.w-Math.abs(a.x-b.x),oy=a.h+b.h-Math.abs(a.y-b.y);if(ox<=0||oy<=0)return;
-  if(ox<oy){const s=a.x<b.x?-1:1,m=ox/2;if(a!==st.grab)a.x+=s*m;if(b!==st.grab)b.x-=s*m;const t=a.vx;a.vx=b.vx*.85;b.vx=t*.85}
-  else{const s=a.y<b.y?-1:1,m=oy/2;if(a!==st.grab)a.y+=s*m;if(b!==st.grab)b.y-=s*m;const t=a.vy;a.vy=b.vy*.85;b.vy=t*.85}};
+  if(ox<oy){const s=a.x<b.x?-1:1,m=ox/2;if(a!==st.grab)a.x+=s*m;if(b!==st.grab)b.x-=s*m;const t=a.vx;a.vx=b.vx*.95;b.vx=t*.95}
+  else{const s=a.y<b.y?-1:1,m=oy/2;if(a!==st.grab)a.y+=s*m;if(b!==st.grab)b.y-=s*m;const t=a.vy;a.vy=b.vy*.95;b.vy=t*.95}};
  const step=now=>{st.raf=requestAnimationFrame(step);if(!O.isConnected||!O.offsetParent){return}
   const dt=Math.min(.033,(now-(st.last||now))/1000)||.016;st.last=now;
-  const target=(now-st.gT<6000||st.grab)?1:0;st.g+=(target-st.g)*.04;
+  const target=(now-st.gT<7000||st.grab)?1:0;st.g+=(target-st.g)*.04;
   B.forEach(b=>{if(b===st.grab)return;
    const d=Math.hypot(b.x,b.y)||1,tx=-b.y/d,ty=b.x/d,sp=reduce?0:16;
    const k=1-st.g;b.vx+=(tx*sp-b.vx)*.02*k;b.vy+=(ty*sp-b.vy)*.02*k;
    const r0=S()*.27,f=(r0-d)*2.2*dt*k;b.vx+=b.x/d*f;b.vy+=b.y/d*f;
-   b.vy+=900*st.g*dt;b.vx*=.995;b.vy*=.995;b.x+=b.vx*dt;b.y+=b.vy*dt});
+   b.vx*=1-.004*st.g-.003;b.vy*=1-.004*st.g-.003;b.x+=b.vx*dt;b.y+=b.vy*dt});
   for(let it=0;it<3;it++){for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++)hit(B[i],B[j]);B.forEach(wall)}
   B.forEach(place)};
  B.forEach(b=>{b.el.addEventListener('pointerdown',e=>{e.preventDefault();try{b.el.setPointerCapture(e.pointerId)}catch(_){}const rc=O.getBoundingClientRect();st.grab=b;st.gT=performance.now();b.ox=e.clientX-rc.left-S()/2-b.x;b.oy=e.clientY-rc.top-S()/2-b.y;b.lt=performance.now();b.el.classList.add('grab')});
