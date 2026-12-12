@@ -1528,6 +1528,14 @@ p i,li i,.it-g i,.note i,.sd-book i{font-family:Caveat,cursive;font-style:normal
 @keyframes dmFade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.hv-orb,.hv-links,.hv-top{transition:none}}
 .hv-play{background:none!important;box-shadow:none!important;padding:8px 10px!important;color:#F08A3C!important;text-shadow:0 1px 10px rgba(0,0,0,.6)}.hv-play svg{fill:#F08A3C!important}
+
+/* ---- v51 physics tags ---- */
+.hv-tag{left:0!important;top:0!important;z-index:0!important;animation:none!important;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform;transition:none}
+.hv-tag.grab{cursor:grabbing;opacity:1!important;filter:none!important;border-color:rgba(255,255,255,.55)!important}
+.hv-tag.t-f{font-size:11.5px!important;padding:5px 10px!important}
+.hv-tag.t-m{font-size:10.5px!important;padding:4px 9px!important}
+.hv-tag.t-b{font-size:10px!important;padding:3px 8px!important}
+.hv-art{z-index:1;pointer-events:none}
 </style>
 </head>
 <body>
@@ -4393,19 +4401,18 @@ function navPlace(){const nav=document.querySelector('#out>.bnav, #out .bnav');i
 const HV_W=[['0','Discover yourself again','#7E9CC8'],['1','2027 unfolded','#E3A06C'],['3','The council','#8FB89A'],['2','Cosmic connections','#B5A7D8']];
 const HV_T={0:'Discover yourself again',1:'2027 unfolded',3:'The council',2:'Cosmic connections'};
 function homeHTML(X){const nm=(X.nm||X.f.name||'You').split(' ')[0].toUpperCase();let ring='';while(ring.length<96)ring+=nm+' ✦ ';
- const tags=heroTags(X).slice(0,6),TP=[[31,26,'f'],[69,23,'b'],[18,50,'m'],[82,48,'f'],[36,84,'b'],[64,84,'m']];
+ const tags=heroTags(X).slice(0,5),TD=['f','m','f','b','m'];
  const pl=c=>`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="30" fill="${c}"/><circle cx="50" cy="49" r="10" fill="rgba(255,255,255,.22)"/><ellipse cx="60" cy="60" rx="52" ry="15" transform="rotate(-18 60 60)" fill="none" stroke="${c}" stroke-opacity=".75" stroke-width="2"/><circle cx="108" cy="47" r="4" fill="#f3eee6"/></svg>`;
  const NP=[[13,40],[34,80],[66,80],[87,40]];
  return`<section class="hv-top"><p class="as-k">Your cosmic archetype</p><h1>${X.arch[0]}</h1><p>${X.arch[1]}</p></section>
  <div class="hv-orb"><svg class="hv-ring" viewBox="0 0 340 340" aria-hidden="true"><defs><path id="hvC" d="M170 170m-152 0a152 152 0 1 1 304 0a152 152 0 1 1-304 0"/></defs><circle cx="170" cy="170" r="168" class="hv-c1"/><g class="hv-spin"><text class="hv-nm"><textPath href="#hvC" textLength="950" lengthAdjust="spacing">${esc(ring)}</textPath></text></g><circle cx="170" cy="170" r="134" class="hv-c2"/></svg>
-  ${tags.map((t,i)=>TP[i][2]=='b'?`<span class="hv-tag t-b" style="left:${TP[i][0]}%;top:${TP[i][1]}%;--d:${i*.7}s">${esc(t)}</span>`:'').join('')}
+  ${tags.map((t,i)=>`<span class="hv-tag t-${TD[i]}" role="img" aria-label="${esc(t)}">${esc(t)}</span>`).join('')}
   <div class="hv-art">${archArt(X)}</div>
-  ${tags.map((t,i)=>TP[i][2]!='b'?`<span class="hv-tag t-${TP[i][2]}" style="left:${TP[i][0]}%;top:${TP[i][1]}%;--d:${i*.7}s">${esc(t)}</span>`:'').join('')}
   <button type="button" class="hv-play" id="hvPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Replay my story</button></div>
  <div class="hv-links"><svg class="hv-ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${NP.map(([x,y])=>`<path d="M50 0 Q${(50+x)/2} ${y*.25} ${x} ${y-14}" vector-effect="non-scaling-stroke"/>`).join('')}</svg><p class="hv-ex">Explore</p>
   ${HV_W.map((w,i)=>`<button type="button" class="hv-w" data-go="${w[0]}" style="left:${NP[i][0]}%;top:${NP[i][1]}%;--c:${w[2]};--d:${i*.5}s"><span class="hv-wo">${pl(w[2])}</span><span class="hv-wl">${w[1]}</span></button>`).join('')}</div>`}
 function goSec(t){const H=$('homeV'),B=$('secBar');if(!H)return;
- if(t=='home'){if(window.DMAP&&DMAP.open)dmClose();document.querySelectorAll('#out>[data-p]').forEach(p=>p.hidden=true);H.hidden=false;B.hidden=true;window.scrollTo(0,0);return}
+ if(t=='home'){if(window.DMAP&&DMAP.open)dmClose();document.querySelectorAll('#out>[data-p]').forEach(p=>p.hidden=true);H.hidden=false;B.hidden=true;window.scrollTo(0,0);requestAnimationFrame(hvPhys);return}
  const b=document.querySelector(`.bnav [data-tab="${t}"]`);if(!b)return;
  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
  if(t=='0'&&!H.hidden&&!reduce){H.classList.add('hv-zoom');setTimeout(()=>{b.click();H.classList.remove('hv-zoom');const M=$('dm');if(M){if($('dmHome'))$('dmHome').click();M.classList.remove('dm-burst');void M.offsetWidth;M.classList.add('dm-burst');setTimeout(()=>M.classList.remove('dm-burst'),1800)}},520);return}
@@ -4417,6 +4424,36 @@ function homeInit(X){const H=$('homeV');if(!H)return;H.innerHTML=homeHTML(X);con
  document.querySelectorAll('.bnav [data-tab]').forEach(b=>b.addEventListener('click',()=>{H.hidden=true;$('secBar').hidden=false;$('secT').textContent=HV_T[b.dataset.tab]||'';$('secBar').style.setProperty('--c',(HV_W.find(w=>w[0]==b.dataset.tab)||[])[2]||'#E3A06C')}));
  const mk=document.querySelector('.ah-mark');if(mk){mk.style.cursor='pointer';mk.onclick=()=>goSec('home')}
  goSec('home')}
+
+// ---- floating tags inside the name circle: slow orbit, grab and throw, gravity while playing ----
+let HVP=null;
+function hvPhys(){const O=document.querySelector('.hv-orb');if(!O)return;if(HVP){cancelAnimationFrame(HVP.raf)}
+ const T=[...O.querySelectorAll('.hv-tag')];const st={raf:0,g:0,last:0,grab:null,gT:-1e9};HVP=st;
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const B=T.map((el,i)=>{const a=-Math.PI/2+i*2*Math.PI/T.length+.4;return{el,x:0,y:0,vx:0,vy:0,w:el.offsetWidth/2,h:el.offsetHeight/2,a,r:.22+.06*(i%2)}});
+ const S=()=>O.clientWidth,R=()=>S()*.385;
+ B.forEach(b=>{b.x=Math.cos(b.a)*S()*b.r;b.y=Math.sin(b.a)*S()*b.r});
+ const place=b=>{const tilt=Math.max(-12,Math.min(12,b.vx*.02));b.el.style.transform=`translate(${(S()/2+b.x-b.w).toFixed(1)}px,${(S()/2+b.y-b.h).toFixed(1)}px) rotate(${tilt.toFixed(1)}deg)`};
+ const wall=b=>{const r=R();let worst=0,nx=0,ny=0;for(const[sx,sy]of[[1,1],[1,-1],[-1,1],[-1,-1]]){const cx=b.x+sx*b.w,cy=b.y+sy*b.h,d=Math.hypot(cx,cy);if(d-r>worst){worst=d-r;nx=cx/d;ny=cy/d}}
+  if(worst>0){b.x-=nx*worst;b.y-=ny*worst;const vn=b.vx*nx+b.vy*ny;if(vn>0){b.vx-=1.45*vn*nx;b.vy-=1.45*vn*ny}}};
+ const hit=(a,b)=>{const ox=a.w+b.w-Math.abs(a.x-b.x),oy=a.h+b.h-Math.abs(a.y-b.y);if(ox<=0||oy<=0)return;
+  if(ox<oy){const s=a.x<b.x?-1:1,m=ox/2;if(a!==st.grab)a.x+=s*m;if(b!==st.grab)b.x-=s*m;const t=a.vx;a.vx=b.vx*.85;b.vx=t*.85}
+  else{const s=a.y<b.y?-1:1,m=oy/2;if(a!==st.grab)a.y+=s*m;if(b!==st.grab)b.y-=s*m;const t=a.vy;a.vy=b.vy*.85;b.vy=t*.85}};
+ const step=now=>{st.raf=requestAnimationFrame(step);if(!O.isConnected||!O.offsetParent){return}
+  const dt=Math.min(.033,(now-(st.last||now))/1000)||.016;st.last=now;
+  const target=(now-st.gT<6000||st.grab)?1:0;st.g+=(target-st.g)*.04;
+  B.forEach(b=>{if(b===st.grab)return;
+   const d=Math.hypot(b.x,b.y)||1,tx=-b.y/d,ty=b.x/d,sp=reduce?0:16;
+   const k=1-st.g;b.vx+=(tx*sp-b.vx)*.02*k;b.vy+=(ty*sp-b.vy)*.02*k;
+   const r0=S()*.27,f=(r0-d)*2.2*dt*k;b.vx+=b.x/d*f;b.vy+=b.y/d*f;
+   b.vy+=900*st.g*dt;b.vx*=.995;b.vy*=.995;b.x+=b.vx*dt;b.y+=b.vy*dt});
+  for(let it=0;it<3;it++){for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++)hit(B[i],B[j]);B.forEach(wall)}
+  B.forEach(place)};
+ B.forEach(b=>{b.el.addEventListener('pointerdown',e=>{e.preventDefault();try{b.el.setPointerCapture(e.pointerId)}catch(_){}const rc=O.getBoundingClientRect();st.grab=b;st.gT=performance.now();b.ox=e.clientX-rc.left-S()/2-b.x;b.oy=e.clientY-rc.top-S()/2-b.y;b.lt=performance.now();b.el.classList.add('grab')});
+  b.el.addEventListener('pointermove',e=>{if(st.grab!==b)return;const rc=O.getBoundingClientRect(),now=performance.now(),nx=e.clientX-rc.left-S()/2-b.ox,ny=e.clientY-rc.top-S()/2-b.oy,dt=Math.max(.008,(now-b.lt)/1000);b.vx=(nx-b.x)/dt;b.vy=(ny-b.y)/dt;b.x=nx;b.y=ny;b.lt=now;wall(b)});
+  const up=()=>{if(st.grab!==b)return;st.grab=null;st.gT=performance.now();b.vx=Math.max(-1600,Math.min(1600,b.vx));b.vy=Math.max(-1600,Math.min(1600,b.vy));b.el.classList.remove('grab')};
+  b.el.addEventListener('pointerup',up);b.el.addEventListener('pointercancel',up)});
+ B.forEach(place);st.raf=requestAnimationFrame(step)}
 
 /*ENDRINGS*/
 }
