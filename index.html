@@ -4635,21 +4635,21 @@ function hvSpiral(X){const cv=document.querySelector('#homeV .hv-sp');if(!cv)ret
  const band=uo=>{let x=uo*tot;for(const k of ks){if((x-=pct[k])<=0)return k}return ks[3]};
  const N=26,ph0=r()*6.28,R=[];
  for(let i=0;i<N;i++){const u=i/(N-1),rad=72+206*Math.pow(u,1.35),sz=.9+Math.pow(u,1.5)*3.4,w=1.6+u*.9,sp=Math.max(5.5,sz*w*2.1);
-  const len=6.283*(.34+.3*r()+(1-u)*.22),n=Math.max(8,Math.round(len*rad/sp)),k=band(1-u),dots=[];
-  for(let j=0;j<n;j++){const kk=r()<.72?k:ks[Math.floor(r()*4)];dots.push({c:SP_EL[kk][Math.floor(r()*3)],j:.75+r()*.5,p:r()*6.28})}
+  const len=6.283*(.2+.16*r()+(1-u)*.12),n=Math.max(8,Math.round(len*rad/sp)),k=band(1-u),arms=[];
+  for(let a=0;a<2;a++){const dots=[];for(let j=0;j<n;j++){const kk=r()<.72?k:ks[Math.floor(r()*4)];dots.push({c:SP_EL[kk][Math.floor(r()*3)],j:.75+r()*.5,p:r()*6.28})}arms.push({off:a*Math.PI+(r()-.5)*.2,dots})}
   const gn=Math.max(16,Math.round(6.283*rad/(sp*1.6))),gc=SP_EL[k][2];
-  R.push({u,rad,sz,w,len,start:ph0-i*.62+(r()-.5)*.3,dots,gn,gc,rot:0})}
+  R.push({u,rad,sz,w,len,start:ph0-i*.42+(r()-.5)*.12,arms,gn,gc,rot:0})}
  const red=matchMedia('(prefers-reduced-motion:reduce)').matches;let last=0;
  const draw=now=>{if(!document.body.contains(cv))return;const t=red?0:now/1000,dt=Math.min(.05,t-last||0);last=t;
   if(cv.offsetParent!==null){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,W);
-   for(const ring of R){ring.rot+=dt*(.03+.26*(1-ring.u)*(1-ring.u));
+   for(const ring of R){ring.rot+=dt*(.09+.05*(1-ring.u)*(1-ring.u))*(1+.25*Math.sin(t*.15));
     g.fillStyle=ring.gc;g.globalAlpha=.1+.08*ring.u;const gs=Math.max(.6,ring.sz*.3);
     for(let j=0;j<ring.gn;j++){const th=j/ring.gn*6.283+ring.rot*.5;g.setTransform(1,0,0,1,C+ring.rad*Math.cos(th),C+ring.rad*Math.sin(th));g.beginPath();g.arc(0,0,gs,0,6.283);g.fill()}
-    const n=ring.dots.length;
-    for(let j=0;j<n;j++){const d=ring.dots[j],v=j/(n-1),th=ring.start+ring.rot+v*ring.len;
+    for(const arm of ring.arms){const n=arm.dots.length;
+    for(let j=0;j<n;j++){const d=arm.dots[j],v=j/(n-1),th=ring.start+arm.off+ring.rot+v*ring.len;
      const taper=Math.pow(Math.sin(Math.PI*Math.min(1,v*1.2)),.6)*(v>.8?Math.max(.25,1-(v-.8)*3.2):1),sz=ring.sz*d.j*(.35+.65*taper);if(sz<.4)continue;
      const tw=.6+.4*Math.abs(Math.sin(t*1.3+d.p));g.globalAlpha=(.5+.45*ring.u)*(.35+.65*taper)*tw*.9;g.fillStyle=d.c;
-     const ca=Math.cos(th),sa=Math.sin(th);g.setTransform(-sa,ca,-ca,-sa,C+ring.rad*ca,C+ring.rad*sa);g.beginPath();g.ellipse(0,0,sz*ring.w,sz,0,0,6.283);g.fill()}}
+     const ca=Math.cos(th),sa=Math.sin(th);g.setTransform(-sa,ca,-ca,-sa,C+ring.rad*ca,C+ring.rad*sa);g.beginPath();g.ellipse(0,0,sz*ring.w,sz,0,0,6.283);g.fill()}}}
    g.setTransform(1,0,0,1,0,0)}
   if(!red)requestAnimationFrame(draw)};
  requestAnimationFrame(draw);if(red)draw(0)}
