@@ -1494,11 +1494,11 @@ p i,li i,.it-g i,.note i,.sd-book i{font-family:Caveat,cursive;font-style:normal
 .hv-orb{position:relative;width:min(100%,340px);aspect-ratio:1;margin:18px auto 0}
 .hv-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .hv-c1{fill:none;stroke:rgba(255,255,255,.08)}.hv-c2{fill:rgba(255,255,255,.015);stroke:rgba(255,255,255,.18);stroke-dasharray:3 6}
-.hv-nm{font:700 15px Manrope,system-ui,sans-serif;fill:#f3eee6;letter-spacing:.18em;opacity:.9}
+.hv-nm{font:700 11.5px Manrope,system-ui,sans-serif;fill:#f3eee6;letter-spacing:.06em;opacity:.85}
 .hv-spin{transform-origin:170px 170px;animation:hvSpin 80s linear infinite}@keyframes hvSpin{to{transform:rotate(360deg)}}
 .hv-art{position:absolute;left:50%;top:45%;width:56%;transform:translate(-50%,-50%);opacity:.95}.hv-art svg{width:100%;height:auto;display:block}
 .hv-tag{position:absolute;transform:translate(-50%,-50%);padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:#f3eee6;background:rgba(18,17,32,.55);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);white-space:nowrap;box-shadow:0 0 14px rgba(255,255,255,.05);animation:dmBob 7s ease-in-out infinite;animation-delay:calc(var(--d) * -1)}
-.hv-play{all:unset;cursor:pointer;position:absolute;left:50%;top:69%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(240,138,60,.92);color:#1b1a2b;font:700 14px Manrope,system-ui,sans-serif;box-shadow:0 10px 28px rgba(240,138,60,.35)}
+.hv-play{all:unset;cursor:pointer;z-index:3;position:absolute;left:50%;top:64%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(240,138,60,.92);color:#1b1a2b;font:700 14px Manrope,system-ui,sans-serif;box-shadow:0 10px 28px rgba(240,138,60,.35)}
 .hv-play svg{width:15px;height:15px;fill:#1b1a2b}.hv-play:focus-visible{outline:2px solid #f3eee6;outline-offset:3px}
 .hv-links{position:relative;height:250px;margin-top:4px}
 .hv-ln{position:absolute;inset:0;width:100%;height:100%}.hv-ln path{fill:none;stroke:rgba(255,255,255,.22);stroke-width:1.2;stroke-dasharray:4 6}
@@ -1509,6 +1509,24 @@ p i,li i,.it-g i,.note i,.sd-book i{font-family:Caveat,cursive;font-style:normal
 .hv-w:focus-visible .hv-wo{outline:2px solid #f3eee6;outline-offset:2px;border-radius:50%}
 @media (prefers-reduced-motion:reduce){.hv-spin,.hv-tag,.hv-wo{animation:none}}
 .dview{top:58px!important}
+
+/* ---- v50 tighter ring, tag depth, expand-to-map ---- */
+.hv-tag{z-index:2}
+.hv-tag.t-f{font-size:12px;padding:5px 11px}
+.hv-tag.t-m{font-size:11px;padding:4px 10px;opacity:.82;border-color:rgba(255,255,255,.22)}
+.hv-tag.t-b{z-index:0;font-size:10px;padding:3px 9px;opacity:.5;filter:blur(.5px);border-color:rgba(255,255,255,.16);background:rgba(18,17,32,.35)}
+.hv-art{z-index:1}
+.hv-orb,.hv-links,.hv-top{transition:transform .52s cubic-bezier(.6,0,.3,1),opacity .45s ease}
+.hv-zoom .hv-orb{transform:scale(1.9);opacity:0}
+.hv-zoom .hv-top{transform:translateY(-24px);opacity:0}
+.hv-zoom .hv-links{transform:translateY(40px);opacity:0}
+.dm-burst .dm-n{animation:dmPop .75s cubic-bezier(.2,.9,.25,1.15) both;animation-delay:var(--bd,0s)}
+.dm-burst .dm-you{animation:dmGrow .6s cubic-bezier(.2,.9,.25,1.1) both}
+.dm-burst .dm-svg{animation:dmFade 1s .25s both}
+@keyframes dmPop{from{transform:translate(calc(-50% + var(--fx,0px)),calc(-50% + var(--fy,0px))) scale(.25);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@keyframes dmGrow{from{transform:translate(-50%,-50%) scale(1.8);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@keyframes dmFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hv-orb,.hv-links,.hv-top{transition:none}}
 </style>
 </head>
 <body>
@@ -4333,8 +4351,8 @@ function dmHTML(X){const N=dmNodes(),ic=k=>`<svg viewBox="0 0 24 24" aria-hidden
  DM_P.forEach((p,pi)=>{const mx=(Y.x+p.x)/2+(pi%2?60:-60),my=(Y.y+p.y)/2;lines+=`<path d="M${Y.x} ${Y.y} Q${mx} ${my} ${p.x} ${p.y}" class="dm-ln"/><circle cx="${p.x}" cy="${p.y}" r="${p.r}" class="dm-orb"/>`;
   const ms=N[p.k],n=ms.length,span=n==1?0:n<=3?120:360-30;
   ms.forEach((m,j)=>{const a=(p.a0+(n==1?0:j*span/(n<=3?n-1:n)))*Math.PI/180,x=p.x+p.r*Math.cos(a),y=p.y+p.r*Math.sin(a);lines+=`<path d="M${p.x} ${p.y} L${x.toFixed(1)} ${y.toFixed(1)}" class="dm-ln2"/>`;
-   nodes+=`<button type="button" class="dm-n dm-m" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--c:${p.c};--d:${(j*.37+pi)%3}s" data-dmm="${p.k}:${j}" aria-label="${esc(m[1])}"><span class="dm-o">${ic(m[0])}</span><span class="dm-l">${esc(m[1])}</span></button>`});
-  nodes+=`<button type="button" class="dm-n dm-p" style="left:${p.x}px;top:${p.y}px;--c:${p.c};--d:${pi*.6}s" data-dmp="${pi}" aria-label="${p.t}: ${p.s}"><span class="dm-o"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="34" class="pf"/><circle cx="48" cy="48" r="12" class="ph"/><ellipse cx="60" cy="60" rx="56" ry="17" transform="rotate(-18 60 60)" class="pr"/><circle cx="110" cy="46" r="4" class="ps"/></svg></span><span class="dm-l"><b>${p.t}</b><small>${p.s}</small></span></button>`});
+   nodes+=`<button type="button" class="dm-n dm-m" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--c:${p.c};--d:${(j*.37+pi)%3}s;--fx:${(p.x-x).toFixed(0)}px;--fy:${(p.y-y).toFixed(0)}px;--bd:${(.55+pi*.08+j*.03).toFixed(2)}s" data-dmm="${p.k}:${j}" aria-label="${esc(m[1])}"><span class="dm-o">${ic(m[0])}</span><span class="dm-l">${esc(m[1])}</span></button>`});
+  nodes+=`<button type="button" class="dm-n dm-p" style="left:${p.x}px;top:${p.y}px;--c:${p.c};--d:${pi*.6}s;--fx:${Y.x-p.x}px;--fy:${Y.y-p.y}px;--bd:${(.18+pi*.09).toFixed(2)}s" data-dmp="${pi}" aria-label="${p.t}: ${p.s}"><span class="dm-o"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="34" class="pf"/><circle cx="48" cy="48" r="12" class="ph"/><ellipse cx="60" cy="60" rx="56" ry="17" transform="rotate(-18 60 60)" class="pr"/><circle cx="110" cy="46" r="4" class="ps"/></svg></span><span class="dm-l"><b>${p.t}</b><small>${p.s}</small></span></button>`});
  nodes+=`<button type="button" class="dm-n dm-you" style="left:${Y.x}px;top:${Y.y}px;--c:${ac}" data-dmy="1" aria-label="You"><span class="dm-o">${archArt(X)}</span><span class="dm-l"><b>You</b><small>${esc(X.arch[0])}</small></span></button>`;
  const rings=[300,560,820].map(r=>`<circle cx="${Y.x}" cy="${Y.y}" r="${r}" class="dm-ring"/>`).join('');lines=rings+lines;
  return`<div class="dm" id="dm" tabindex="0" aria-label="Map of your reading. Drag to move, tap a circle to open it."><div class="dm-w" id="dmW"><svg class="dm-svg" viewBox="0 0 ${DM_W} ${DM_H}" width="${DM_W}" height="${DM_H}" aria-hidden="true">${lines}</svg>${nodes}</div>
@@ -4373,20 +4391,24 @@ function navPlace(){const nav=document.querySelector('#out>.bnav, #out .bnav');i
 // ===== Home: archetype, name orbit, and four connected worlds =====
 const HV_W=[['0','Discover yourself again','#7E9CC8'],['1','2027 unfolded','#E3A06C'],['3','The council','#8FB89A'],['2','Cosmic connections','#B5A7D8']];
 const HV_T={0:'Discover yourself again',1:'2027 unfolded',3:'The council',2:'Cosmic connections'};
-function homeHTML(X){const nm=(X.nm||X.f.name||'You').split(' ')[0].toUpperCase();let ring='';while(ring.length<64)ring+=nm+'  ✦  ';
- const tags=heroTags(X).slice(0,5),TP=[[29,25],[71,25],[15,50],[85,50],[50,83]];
+function homeHTML(X){const nm=(X.nm||X.f.name||'You').split(' ')[0].toUpperCase();let ring='';while(ring.length<96)ring+=nm+' ✦ ';
+ const tags=heroTags(X).slice(0,6),TP=[[31,26,'f'],[69,23,'b'],[18,50,'m'],[82,48,'f'],[36,84,'b'],[64,84,'m']];
  const pl=c=>`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="30" fill="${c}"/><circle cx="50" cy="49" r="10" fill="rgba(255,255,255,.22)"/><ellipse cx="60" cy="60" rx="52" ry="15" transform="rotate(-18 60 60)" fill="none" stroke="${c}" stroke-opacity=".75" stroke-width="2"/><circle cx="108" cy="47" r="4" fill="#f3eee6"/></svg>`;
  const NP=[[13,40],[34,80],[66,80],[87,40]];
  return`<section class="hv-top"><p class="as-k">Your cosmic archetype</p><h1>${X.arch[0]}</h1><p>${X.arch[1]}</p></section>
  <div class="hv-orb"><svg class="hv-ring" viewBox="0 0 340 340" aria-hidden="true"><defs><path id="hvC" d="M170 170m-152 0a152 152 0 1 1 304 0a152 152 0 1 1-304 0"/></defs><circle cx="170" cy="170" r="168" class="hv-c1"/><g class="hv-spin"><text class="hv-nm"><textPath href="#hvC" textLength="950" lengthAdjust="spacing">${esc(ring)}</textPath></text></g><circle cx="170" cy="170" r="134" class="hv-c2"/></svg>
+  ${tags.map((t,i)=>TP[i][2]=='b'?`<span class="hv-tag t-b" style="left:${TP[i][0]}%;top:${TP[i][1]}%;--d:${i*.7}s">${esc(t)}</span>`:'').join('')}
   <div class="hv-art">${archArt(X)}</div>
-  ${tags.map((t,i)=>`<span class="hv-tag" style="left:${TP[i][0]}%;top:${TP[i][1]}%;--d:${i*.7}s">${esc(t)}</span>`).join('')}
+  ${tags.map((t,i)=>TP[i][2]!='b'?`<span class="hv-tag t-${TP[i][2]}" style="left:${TP[i][0]}%;top:${TP[i][1]}%;--d:${i*.7}s">${esc(t)}</span>`:'').join('')}
   <button type="button" class="hv-play" id="hvPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Replay my story</button></div>
  <div class="hv-links"><svg class="hv-ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${NP.map(([x,y])=>`<path d="M50 0 Q${(50+x)/2} ${y*.25} ${x} ${y-14}" vector-effect="non-scaling-stroke"/>`).join('')}</svg><p class="hv-ex">Explore</p>
   ${HV_W.map((w,i)=>`<button type="button" class="hv-w" data-go="${w[0]}" style="left:${NP[i][0]}%;top:${NP[i][1]}%;--c:${w[2]};--d:${i*.5}s"><span class="hv-wo">${pl(w[2])}</span><span class="hv-wl">${w[1]}</span></button>`).join('')}</div>`}
 function goSec(t){const H=$('homeV'),B=$('secBar');if(!H)return;
  if(t=='home'){if(window.DMAP&&DMAP.open)dmClose();document.querySelectorAll('#out>[data-p]').forEach(p=>p.hidden=true);H.hidden=false;B.hidden=true;window.scrollTo(0,0);return}
- const b=document.querySelector(`.bnav [data-tab="${t}"]`);if(b)b.click()}
+ const b=document.querySelector(`.bnav [data-tab="${t}"]`);if(!b)return;
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(t=='0'&&!H.hidden&&!reduce){H.classList.add('hv-zoom');setTimeout(()=>{b.click();H.classList.remove('hv-zoom');const M=$('dm');if(M){if($('dmHome'))$('dmHome').click();M.classList.remove('dm-burst');void M.offsetWidth;M.classList.add('dm-burst');setTimeout(()=>M.classList.remove('dm-burst'),1800)}},520);return}
+ b.click()}
 function homeInit(X){const H=$('homeV');if(!H)return;H.innerHTML=homeHTML(X);const sm=document.querySelector('#out .samp');if(sm)H.prepend(sm);
  $('hvPlay').onclick=()=>{const r=$('replay');if(r)r.click()};
  H.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goSec(b.dataset.go));
