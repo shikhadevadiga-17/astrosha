@@ -1589,7 +1589,7 @@ p i,li i,.it-g i,.note i,.sd-book i{font-family:Caveat,cursive;font-style:normal
 @media (prefers-reduced-motion:reduce){.mv-orb,.mv-in .mv-m,.mv-in .mv-hd,.mv-in .mv-tip,.mv-in .mv-dock,.mv-in .mv-bar,.hv.mv-back>*{animation:none!important}}
 .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* v55 quieter name ring and tags */
-.hv-nm{fill:#b9b2c8!important;opacity:.42!important}
+.hv-nm{fill:#d6cfe2!important;opacity:.62!important}
 .hv-tag{color:rgba(225,219,236,.58)!important;border-color:rgba(255,255,255,.12)!important;background:rgba(18,17,32,.4)!important;box-shadow:none!important;font-weight:500!important}
 .hv-tag.t-m{color:rgba(225,219,236,.5)!important}
 .hv-tag.t-b{color:rgba(225,219,236,.45)!important}
@@ -4459,7 +4459,7 @@ function navPlace(){const nav=document.querySelector('#out>.bnav, #out .bnav');i
 const HV_W=[['0','Discover yourself again','#7E9CC8',['#9DBBE6','#4A6A9E']],['1','2027 unfolded','#E3A06C',['#F6C27A','#D8603F']],['3','The council','#8FB89A',['#A9D6B0','#3F7F6E']],['2','Cosmic connections','#B5A7D8',['#D3B8EE','#8A4F8F']]];
 const HV_T={0:'Discover yourself again',1:'2027 unfolded',3:'The council',2:'Cosmic connections'};
 function homeHTML(X){const nm=(X.nm||X.f.name||'You').split(' ')[0].toUpperCase();let ring='';while(ring.length<96)ring+=nm+' ✦ ';
- const tags=heroTags(X).slice(0,5),TD=['f','m','f','b','m'];
+ const tags=heroTags(X).slice(0,6),TD=['f','m','f','b','m','b'];
  const pl=(c,gr,i)=>{const id='hvg'+i;let rg='';for(let r=31;r>4;r-=4.2)rg+=`<circle cx="60" cy="60" r="${r.toFixed(1)}"/>`;
   return`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${gr[0]}"/><stop offset="1" stop-color="${gr[1]}"/></linearGradient></defs><g transform="rotate(-18 60 60)"><ellipse cx="60" cy="60" rx="52" ry="15" fill="none" stroke="${c}" stroke-opacity=".4" stroke-width="1.6"/></g><circle cx="60" cy="60" r="35" fill="url(#${id})"/><g fill="none" stroke="#fff" stroke-width=".7" opacity=".24">${rg}</g><circle cx="60" cy="60" r="35" fill="none" stroke="#fff" stroke-opacity=".18"/><clipPath id="${id}k"><rect x="0" y="60" width="120" height="60"/></clipPath><g transform="rotate(-18 60 60)"><ellipse cx="60" cy="60" rx="52" ry="15" fill="none" stroke="${c}" stroke-opacity=".9" stroke-width="1.8" clip-path="url(#${id}k)"/><circle cx="108.9" cy="65.1" r="3.6" fill="#f3eee6"/></g><circle cx="60" cy="60" r="41" fill="none" stroke="rgba(243,238,230,.28)" stroke-width="1.2" stroke-dasharray="2 4" class="hv-p0"/><circle cx="60" cy="60" r="41" fill="none" stroke="${gr[0]}" stroke-width="2.6" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="0 999" class="hv-pa"/></svg>`};
  const NP=[[13,40],[34,80],[66,80],[87,40]];
