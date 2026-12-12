@@ -1594,6 +1594,17 @@ p i,li i,.it-g i,.note i,.sd-book i{font-family:Caveat,cursive;font-style:normal
 .hv-tag.t-m{color:rgba(225,219,236,.5)!important}
 .hv-tag.t-b{color:rgba(225,219,236,.45)!important}
 .hv-tag.grab{color:#f3eee6!important;border-color:rgba(255,255,255,.4)!important}
+/* v57 universe dock + full-page worlds */
+.mv-hd{margin-top:18px}
+.mv-dock>div{gap:6px;align-items:flex-start}
+.mv-o{width:78px}
+.mv-od{width:52px;height:52px}
+.mv-ud{border-radius:50%;overflow:hidden;background:radial-gradient(circle,rgba(255,255,255,.07),rgba(255,255,255,.02) 70%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.mv-ud svg{width:100%;height:100%;transform:scale(1.15)}
+.mv-u{color:#f3eee6}
+.mv-sep{flex:none;width:1px;height:48px;margin:2px 6px 0;background:linear-gradient(transparent,rgba(255,255,255,.18),transparent)}
+body.mv-full #out .ah{display:none}
+body.mv-full .secbar{margin-top:0;padding-top:max(14px,env(safe-area-inset-top))}
 </style>
 </head>
 <body>
@@ -4546,10 +4557,9 @@ function mvSysHTML(t){const w=mvW(t),M=MV[t],S=mvSeen(),[n,N]=mvCount(t),core=do
  const mo=M.map((m,i)=>{const a=-Math.PI/2+i*2*Math.PI/M.length,x=50+37*Math.cos(a),y=50+37*Math.sin(a),on=S.has(t+':'+m[0]);
   return`<button type="button" class="mv-m${on?' on':''}" data-mk="${m[0]}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;--fx:${(50-x)*3.6}px;--fy:${(50-y)*3.6}px;--md:${i*70+140}ms;--c:${w[2]}"><span class="mv-d">${mvDisc(w[3],on,'mvd'+t+i,m[0])}</span><span class="mv-l">${m[1]}</span><span class="sr-only">${on?' (explored)':' (not explored yet)'}</span></button>`}).join('');
  const dock=HV_W.filter(x=>x[0]!=t).map(x=>`<button type="button" class="mv-o" data-go="${x[0]}" style="--c:${x[2]}"><span class="mv-od">${document.querySelector(`#homeV .hv-w[data-go="${x[0]}"] .hv-wo`).innerHTML.replace(/hvg(\d)/g,'hvgd$1')}</span><span>${x[1]}</span></button>`).join('');
- return`<div class="mv-bar"><button type="button" id="mvHome" aria-label="Back to your universe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>Your universe</span></div>
- <div class="mv-hd"><h2>${w[1]}</h2><p>${n} of ${N} explored${n==N?' · all found':''}</p></div>
+ return`<div class="mv-hd"><h2>${w[1]}</h2><p>${n} of ${N} explored${n==N?' · all found':''}</p></div>
  <div class="mv-st" style="--c:${w[2]}"><svg class="mv-orb" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="37" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".3" stroke-dasharray=".6 1.6"/></svg><button type="button" class="mv-core" aria-label="Fold the moons away">${core}</button>${mo}</div>
- <p class="mv-tip">Tap a moon to step inside</p><div class="mv-dock"><small>Other worlds</small><div>${dock}</div></div>`}
+ <p class="mv-tip">Tap a moon to step inside</p><div class="mv-dock"><div><button type="button" class="mv-o mv-u" id="mvHome"><span class="mv-od mv-ud">${HVX?archArt(HVX):''}</span><span>Your universe</span></button><i class="mv-sep" aria-hidden="true"></i>${dock}</div></div>`}
 function mvTap(t,el){if(!MV[t].length){mvOpen(t,null,el.querySelector('.hv-wo'));return}mvSys(t,el.querySelector('.hv-wo'),true)}
 function mvSys(t,fromEl,anim){const H=$('homeV');const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const fr=fromEl?fromEl.getBoundingClientRect():null;
@@ -4559,11 +4569,11 @@ function mvSys(t,fromEl,anim){const H=$('homeV');const reduce=matchMedia('(prefe
    C.style.transition='none';C.style.transform=`translate(${dx}px,${dy}px) scale(${sc})`;void C.offsetWidth;C.style.transition='transform .6s cubic-bezier(.2,.8,.2,1)';C.style.transform=''}
   $('mvHome').onclick=mvHome;C.onclick=mvHome;
   Y.querySelectorAll('.mv-m').forEach(b=>b.onclick=()=>{const m=MV[t].find(x=>x[0]==b.dataset.mk);mvOpen(t,m,b.querySelector('.mv-d'))});
-  Y.querySelectorAll('.mv-o').forEach(b=>b.onclick=()=>mvTap(b.dataset.go,{querySelector:()=>b.querySelector('.mv-od')}))};
+  Y.querySelectorAll('.mv-o[data-go]').forEach(b=>b.onclick=()=>mvTap(b.dataset.go,{querySelector:()=>b.querySelector('.mv-od')}))};
  if(anim&&!H.classList.contains('hv-sys')&&!reduce){H.classList.add('mv-leave');setTimeout(build,320)}else build()}
 function mvHome(){const H=$('homeV'),Y=$('hvSys');const t=MVS.t;MVS.t=null;H.classList.remove('hv-sys','mv-leave');if(Y)Y.remove();H.classList.add('mv-back');setTimeout(()=>H.classList.remove('mv-back'),700);mvProg();window.scrollTo(0,0);
  const b=document.querySelector(`#homeV .hv-w[data-go="${t}"]`);if(b)b.focus({preventScroll:true})}
-function mvReset(){MVS.hid.forEach(e=>e.hidden=false);MVS.hid=[];const H=$('homeV');if(H)H.classList.remove('hv-sys','mv-leave');const Y=$('hvSys');if(Y)Y.remove();MVS.t=null}
+function mvReset(){document.body.classList.remove('mv-full');MVS.hid.forEach(e=>e.hidden=false);MVS.hid=[];const H=$('homeV');if(H)H.classList.remove('hv-sys','mv-leave');const Y=$('hvSys');if(Y)Y.remove();MVS.t=null}
 function mvZ(){let z=$('mvZ');if(!z){z=document.createElement('div');z.id='mvZ';z.setAttribute('aria-hidden','true');document.body.appendChild(z)}return z}
 function mvOpen(t,m,fromEl){const w=mvW(t),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;mvMark(m?t+':'+m[0]:'p'+t);MVS.m=m;MVS.pt=t;
  const r=fromEl.getBoundingClientRect(),z=mvZ(),D=Math.max(r.width,40),cx=r.left+r.width/2,cy=r.top+r.height/2,sc=2.3*Math.hypot(innerWidth,innerHeight)/D;
@@ -4578,11 +4588,11 @@ function mvShow(t,m){const H=$('homeV'),B=$('secBar'),w=mvW(t);MVS.hid.forEach(e
   document.querySelectorAll('[data-dp]').forEach(x=>x.hidden=+x.dataset.dp!==o.p);const D=P.querySelector(`[data-dp="${o.p}"]`);
   if(o.sel){const T=D.querySelector(o.sel);if(T){let n=T;while(n&&n!==D){[...n.parentElement.children].forEach(c=>{if(c!==n)hide(c)});n=n.parentElement}}}}
  if(m&&t=='1'){[...P.children].forEach(c=>{if(c.dataset.yp==null)hide(c)});P.querySelectorAll('[data-yp]').forEach(x=>x.hidden=+x.dataset.yp!==m[2].y)}
- B.hidden=false;B.style.setProperty('--c',w[2]);$('secT').innerHTML=m?`<small class="mv-bk">${w[1]}</small>${m[1]}`:w[1];$('secBack').setAttribute('aria-label',m?'Back to '+w[1]:'Back to your universe');$('secBack').onclick=mvBack;
+ document.body.classList.add('mv-full');B.hidden=false;B.style.setProperty('--c',w[2]);$('secT').innerHTML=m?`<small class="mv-bk">${w[1]}</small>${m[1]}`:w[1];$('secBack').setAttribute('aria-label',m?'Back to '+w[1]:'Back to your universe');$('secBack').onclick=mvBack;
  window.scrollTo(0,0);requestAnimationFrame(()=>{try{inkFit()}catch(e){}try{hmFocus()}catch(e){}});$('secBack').focus({preventScroll:true})}
 function mvBack(){const t=MVS.pt,m=MVS.m,w=mvW(t),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
  MVS.hid.forEach(e=>e.hidden=false);MVS.hid=[];document.querySelectorAll('#out>[data-p]').forEach(p=>p.hidden=true);if($('dview'))$('dview').hidden=true;
- const H=$('homeV');H.hidden=false;$('secBar').hidden=true;
+ document.body.classList.remove('mv-full');const H=$('homeV');H.hidden=false;$('secBar').hidden=true;
  if(m){mvSys(t,null,false)}else{mvHome()}
  mvProg();window.scrollTo(0,0);if(reduce)return;
  const tg=m?document.querySelector(`#hvSys .mv-m[data-mk="${m[0]}"] .mv-d`):document.querySelector(`#homeV .hv-w[data-go="${t}"] .hv-wo`);if(!tg)return;
