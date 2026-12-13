@@ -1631,6 +1631,10 @@ a.btn#wa2:hover,a.btn#waCard:hover{border-color:rgba(255,255,255,.4)!important}
 /* v70 */
 .hv-orb .hv-play{font-size:12px!important;gap:2px!important;width:92px!important}
 .hv-orb .hv-play svg{width:11px!important;height:11px!important}
+/* v71: each Discover moon shows only its own part */
+body[data-mv="manual"] #meBox>.me-unl,body[data-mv="manual"] #meBox>.cel2,body[data-mv="manual"] #meBox>.fp,
+body[data-mv="lucky"] #meBox>section.hm,body[data-mv="lucky"] #meBox>.cel2,
+body[data-mv="celeb"] #meBox>section.hm,body[data-mv="celeb"] #meBox>.me-unl{display:none!important}
 </style>
 </head>
 <body>
@@ -4606,14 +4610,14 @@ function mvSys(t,fromEl,anim){const H=$('homeV');const reduce=matchMedia('(prefe
  if(anim&&!H.classList.contains('hv-sys')&&!reduce){H.classList.add('mv-leave');setTimeout(build,320)}else build()}
 function mvHome(){const H=$('homeV'),Y=$('hvSys');const t=MVS.t;MVS.t=null;H.classList.remove('hv-sys','mv-leave');if(Y)Y.remove();H.classList.add('mv-back');setTimeout(()=>H.classList.remove('mv-back'),700);mvProg();window.scrollTo(0,0);
  const b=document.querySelector(`#homeV .hv-w[data-go="${t}"]`);if(b)b.focus({preventScroll:true})}
-function mvReset(){document.body.classList.remove('mv-full');MVS.hid.forEach(e=>e.hidden=false);MVS.hid=[];const H=$('homeV');if(H)H.classList.remove('hv-sys','mv-leave');const Y=$('hvSys');if(Y)Y.remove();MVS.t=null}
+function mvReset(){document.body.dataset.mv='';document.body.classList.remove('mv-full');MVS.hid.forEach(e=>e.hidden=false);MVS.hid=[];const H=$('homeV');if(H)H.classList.remove('hv-sys','mv-leave');const Y=$('hvSys');if(Y)Y.remove();MVS.t=null}
 function mvZ(){let z=$('mvZ');if(!z){z=document.createElement('div');z.id='mvZ';z.setAttribute('aria-hidden','true');document.body.appendChild(z)}return z}
 function mvOpen(t,m,fromEl){const w=mvW(t),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;mvMark(m?t+':'+m[0]:'p'+t);MVS.m=m;MVS.pt=t;
  const r=fromEl.getBoundingClientRect(),z=mvZ(),D=Math.max(r.width,40),cx=r.left+r.width/2,cy=r.top+r.height/2,sc=2.3*Math.hypot(innerWidth,innerHeight)/D;
  z.style.cssText=`left:${cx-D/2}px;top:${cy-D/2}px;width:${D}px;height:${D}px;background:repeating-radial-gradient(circle,transparent 0 6px,rgba(255,255,255,.1) 6px 7px),linear-gradient(140deg,${w[3][0]},${w[3][1]});transition:none;transform:scale(1);opacity:1;display:block`;
  const show=()=>{mvShow(t,m);if(reduce){z.style.display='none';return}z.style.transition='opacity .4s ease';z.style.opacity=0;setTimeout(()=>{z.style.display='none'},420)};
  if(reduce){show();return}void z.offsetWidth;z.style.transition='transform .62s cubic-bezier(.65,0,.25,1)';z.style.transform=`scale(${sc})`;setTimeout(show,600)}
-function mvShow(t,m){const H=$('homeV'),B=$('secBar'),w=mvW(t);MVS.hid.forEach(e=>e.hidden=false);MVS.hid=[];
+function mvShow(t,m){document.body.dataset.mv=m?m[0]:'';const H=$('homeV'),B=$('secBar'),w=mvW(t);MVS.hid.forEach(e=>e.hidden=false);MVS.hid=[];
  const tb=document.querySelector(`.bnav [data-tab="${t}"]`);if(tb)tb.click();if(window.DMAP)DMAP.open=false;
  const P=document.querySelector(`#out>[data-p="${t}"]`);document.querySelectorAll('#out>[data-p]').forEach(p=>p.hidden=p!==P);H.hidden=true;
  const hide=e=>{if(e&&!e.hidden){e.hidden=true;MVS.hid.push(e)}};
@@ -4624,7 +4628,7 @@ function mvShow(t,m){const H=$('homeV'),B=$('secBar'),w=mvW(t);MVS.hid.forEach(e
  if(m&&t=='1'){[...P.children].forEach(c=>{if(c.dataset.yp==null)hide(c)});P.querySelectorAll('[data-yp]').forEach(x=>x.hidden=+x.dataset.yp!==m[2].y)}
  document.body.classList.add('mv-full');B.hidden=false;B.style.setProperty('--c',w[2]);$('secT').innerHTML=m?`<small class="mv-bk">${w[1]}</small>${m[1]}`:w[1];$('secBack').setAttribute('aria-label',m?'Back to '+w[1]:'Back to your universe');$('secBack').onclick=mvBack;
  window.scrollTo(0,0);requestAnimationFrame(()=>{try{inkFit()}catch(e){}try{hmFocus()}catch(e){}});$('secBack').focus({preventScroll:true})}
-function mvBack(){const t=MVS.pt,m=MVS.m,w=mvW(t),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function mvBack(){document.body.dataset.mv='';const t=MVS.pt,m=MVS.m,w=mvW(t),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
  MVS.hid.forEach(e=>e.hidden=false);MVS.hid=[];document.querySelectorAll('#out>[data-p]').forEach(p=>p.hidden=true);if($('dview'))$('dview').hidden=true;
  document.body.classList.remove('mv-full');const H=$('homeV');H.hidden=false;$('secBar').hidden=true;
  if(m){mvSys(t,null,false)}else{mvHome()}
