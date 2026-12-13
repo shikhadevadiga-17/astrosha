@@ -4635,22 +4635,20 @@ const SP_EL=[['#F7C948','#F2A04A','#E8643C'],['#C9D99A','#9DB06E','#7E9A55'],['#
 function hvSpiral(X){spiralRun(document.querySelector('#homeV .hv-sp'),X)}
 function spiralRun(cv,X){if(!cv)return;const g=cv.getContext('2d'),W=640,C=W/2;
  let sd=(+X.f.d)*7919+(+X.f.m)*104729+(+X.f.y)*31;const r=()=>((sd=Math.imul(sd^sd>>>15,2246822507)+0x6d2b79f5|0)>>>0)/4294967296;
- const pct=X.S8.made.pct,ks=[0,1,2,3].sort((a,b)=>pct[b]-pct[a]),ph0=r()*6.283,D=[];
- const R0=62,R1=272,TURN=6.283*1.15,L=5;
- for(let arm=0;arm<2;arm++){const main=ks[arm],base=ph0+arm*Math.PI;
-  for(let l=0;l<L;l++){let v=.02+l*.012;const lo=(l-(L-1)/2);
-   while(v<1){const rad=R0+(R1-R0)*v+lo*(4+v*13),sz=(.9+Math.pow(v,1.25)*4.6)*(1-Math.abs(lo)*.12);
-    const end=Math.min(1,v/.08)*(v>.86?Math.max(.2,1-(v-.86)*5.5):1);
-    const kk=r()<.72?main:ks[Math.floor(r()*4)];
-    D.push({th:base+v*TURN+lo*.02,rad,s:sz*end,c:SP_EL[kk][Math.floor(r()*3)],p:r()*6.28,w:1.4+r()*.9,j:.8+r()*.4,v});
-    const dr=(R1-R0)+TURN*rad*1.0;v+=Math.max(.004,(sz*2.6+2)/dr)}}}
- const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
- const draw=now=>{if(!document.body.contains(cv))return;if(cv.getClientRects().length){const t=red?0:now/1000;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,W);
-  const rot=t*.07,br=1+.015*Math.sin(t*.6);
-  for(const d of D){if(d.s<.45)continue;const th=d.th+rot+Math.sin(t*.4+d.v*3)*.015,rr=d.rad*br,ca=Math.cos(th),sa=Math.sin(th);
-   const tw=.6+.4*Math.abs(Math.sin(t*1.3+d.p));g.globalAlpha=(.45+.5*d.v)*tw*.9;g.fillStyle=d.c;
-   g.setTransform(-sa,ca,-ca,-sa,C+rr*ca,C+rr*sa);g.beginPath();g.ellipse(0,0,d.s*d.j*d.w,d.s*d.j,0,0,6.283);g.fill()}
-  g.setTransform(1,0,0,1,0,0)}
+ const VX=[['#F0A83E','#E7962F'],['#33A383','#2B9177'],['#3BBCC8','#2FA9B8'],['#5A55B8','#4C49A6']];
+ const pct=X.S8.made.pct,ks=[0,1,2,3].sort((a,b)=>pct[a]-pct[b]),tot=ks.reduce((a,k)=>a+pct[k],0)||1,ph0=r()*6.283,N=17,RG=[];
+ const bandOf=u=>{let x=u*tot;for(const k of ks){if((x-=pct[k])<=0)return k}return ks[3]};
+ for(let i=0;i<N;i++){const u=i/(N-1),rad=60+250*Math.pow(u,1.15),smax=1.2+6.2*Math.pow(u,1.4),smin=.8+1.5*u,sp=Math.max(6.5,smax*2.6),n=Math.max(20,Math.round(6.283*rad/sp));
+  RG.push({u,rad,smax,smin,n,k:bandOf(u),ph:ph0+i*.36+(r()-.5)*.08,wd:1.35+.35*r(),rot:0})}
+ const win=d=>{d=Math.atan2(Math.sin(d),Math.cos(d));const x=Math.abs(d)/1;return x>=1?0:.5+.5*Math.cos(Math.PI*x)};
+ const red=matchMedia('(prefers-reduced-motion:reduce)').matches;let last=0;
+ const draw=now=>{if(!document.body.contains(cv))return;const t=red?0:now/1000,dt=Math.min(.05,t-last||0);last=t;
+  if(cv.getClientRects().length){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,W);
+   for(const R of RG){R.rot+=dt*(.07+.05*(1-R.u));const col=VX[R.k];
+    for(let j=0;j<R.n;j++){const th=j/R.n*6.283+R.rot,d=th-R.ph;
+     const m=Math.max(win(d/R.wd*1.15),win((d-Math.PI)/R.wd*1.15));const s=R.smin+(R.smax-R.smin)*Math.pow(m,1.3);
+     g.globalAlpha=(.55+.45*m)*(.6+.4*R.u);g.fillStyle=m>.5?col[0]:col[1];g.beginPath();g.arc(C+R.rad*Math.cos(th),C+R.rad*Math.sin(th),s,0,6.283);g.fill()}}
+   g.globalAlpha=1}
   if(!red)requestAnimationFrame(draw)};
  requestAnimationFrame(draw);if(red)draw(0)}
 
