@@ -1746,6 +1746,44 @@ body[data-mv="manual"] #meBox .hm-w{display:none}
 body[data-mv="manual"]{overscroll-behavior:none}
 .hmd .hmd-h .hmd-q{font-family:inherit;font-weight:400;letter-spacing:0;text-transform:none}
 .hmd-strip{margin-bottom:14px}
+/* v82: You in action flip deck */
+.sd-tg{display:flex;justify-content:flex-end;margin:0 0 4px}
+.sd-tg .ss-score{display:none}
+.sit-c{perspective:1200px;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important}
+.sit-c::before{display:none}
+.sit-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+.sit-c.fl .sit-in{transform:rotateY(180deg)}
+.sit-f{position:absolute;inset:0;box-sizing:border-box;border-radius:24px;padding:20px 20px 16px;background:var(--bx);border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.sit-f::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 88% 10%,transparent 0 10px,rgba(255,255,255,.045) 10px 11px);pointer-events:none}
+.sit-b{transform:rotateY(180deg)}
+.sit-ic{background:none!important}
+.sit-ic .dd{width:52px;height:52px}
+.sit-big{margin:auto 0;font-size:clamp(25px,7vw,31px);line-height:1.18;font-weight:600;color:#f3eee6;letter-spacing:-.01em;position:relative}
+.sit-hint{display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(243,238,230,.72);margin:0;position:relative}
+.sit-hint svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sit-k{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,238,230,.6);margin-bottom:8px}
+.sit-who{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font-size:13.5px;color:rgba(243,238,230,.85);cursor:pointer;position:relative}
+.sit-who>span:nth-child(2){flex:1;min-width:0}
+.sit-who .hmd-go{margin:0}
+.sit-pt{display:flex}
+.sit-av{width:30px!important;height:30px!important;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 2px var(--bx)}
+.sit-av+.sit-av{margin-left:-8px}
+.hmd-z.off .hmd-p{opacity:.35}
+.hmd.tight .sit-big{font-size:23px}
+/* v82: You in action detail page, in the card's colour */
+.sitx .sit-k{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,238,230,.6);margin:0 0 -6px}
+.sx-who{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(243,238,230,.88)}
+.sx-who small{display:block;font-size:12px;color:rgba(243,238,230,.6);margin-top:2px}
+.sx-who .sit-av{width:34px!important;height:34px!important}
+.sx-who.sm .sit-av{width:26px!important;height:26px!important}
+.sx-alt,.sx-now{border-radius:16px;background:rgba(255,255,255,.06);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.sx-alt p,.sx-now p{margin:0;font-size:15px;line-height:1.5;color:#f3eee6}
+.sitx .it-g .sit-pt{flex:none;margin-top:1px}
+.sitx .it-g .sit-av{width:26px!important;height:26px!important;box-shadow:0 0 0 2px var(--sheet)}
+.sx-lb{display:block;font-size:12px;color:rgba(243,238,230,.55);margin:2px 0 4px}
+.sitx .sd-why summary{color:rgba(243,238,230,.75)}
+html,body{overflow-x:clip}
+.hmd{overflow-x:clip;overflow-clip-margin:0;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%)}
 </style>
 </head>
 <body>
@@ -4134,22 +4172,7 @@ function sitRender(X){const box=$('sitBox');if(!box)return;const mine=fbMine(X);
  const D=STOP.map(([id])=>sitData(X,id));
  const tog=`<div class="sv-tog" role="group" aria-label="Card layout"><button data-sview="stack" aria-pressed="${sitView=='stack'}" aria-label="Swipe cards"><svg viewBox="0 0 28 24"><path d="M8 3h12v18H8zM4 6v12M24 6v12"/></svg></button><button data-sview="grid" aria-pressed="${sitView=='grid'}" aria-label="Grid of cards"><svg viewBox="0 0 24 24"><path d="M3 4h4v4H3zM3 10h4v4H3zM3 16h4v4H3zM10 6h11M10 12h11M10 18h11"/></svg></button></div>`;
  const score=`<p class="ss-score">${rated.length?`<b>Council score:</b> ${hits} spot on · ${some} sometimes · ${miss} missed <span>(${rated.length} of 12)</span>`:'Tell us if we got you right. Your answers sharpen the readings.'}</p>`;
- if(sitView=='stack'){const id=STOP[sitOpen][0],d=D[sitOpen],w=sitTarget(d);
-  box.innerHTML=`<div class="ss-top">${score}${tog}</div><div class="ss-track" id="ssT" tabindex="0" aria-label="Everyday situations, swipe sideways">${STOP.map(([id],i)=>sitCard(X,id,i,D[i])).join('')}</div>
-  <div class="ss-pos"><button class="ib" id="sPrev" aria-label="Previous card"><svg viewBox="0 0 22 22"><path d="M14 4 7 11l7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><span id="sPos">${sitOpen+1} / 12</span><button class="ib" id="sNext" aria-label="Next card"><svg viewBox="0 0 22 22"><path d="m8 4 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
-  <div id="ssV">${voteBar(id,w,w=='p'?d.r.v:d.r.a)}</div>${sStat(id,w=='p'?d.p:d.a)}`;
-  const T=$('ssT'),cards=[...T.children],mark=i=>{cards.forEach((c,j)=>{c.classList.toggle('on',j==i);c.classList.toggle('pv',j<i)});if(i!=sitOpen){sitOpen=i;$('sPos').textContent=`${i+1} / 12`;const d=D[i],w=sitTarget(d);$('ssV').innerHTML=voteBar(STOP[i][0],w,w=='p'?d.r.v:d.r.a)}};
-  const go=(i,sm)=>{i=(i+12)%12;T.scrollTo({left:cards[i].offsetLeft-(T.clientWidth-cards[i].offsetWidth)/2,behavior:sm&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'});mark(i)};
-  
-  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let raf=0;
-  const paint=()=>{raf=0;const c=T.scrollLeft+T.clientWidth/2;let b=0,bd=1e9;cards.forEach((x,j)=>{const w=x.offsetWidth+12,dx=(x.offsetLeft+x.offsetWidth/2-c)/w,a=Math.min(Math.abs(dx),1.4),sg=Math.sign(dx);if(Math.abs(dx)<bd){bd=Math.abs(dx);b=j}
-   x.style.transform=RM?'':`translateY(${(a*a*14).toFixed(1)}px) rotate(${(sg*Math.min(a,1)*5).toFixed(2)}deg) scale(${(1-Math.min(a,1)*.1).toFixed(3)})`;
-   x.style.opacity=(1-Math.min(a,1)*.25).toFixed(3);x.style.setProperty('--a',Math.min(a,1).toFixed(3))});
-   if(b!=sitOpen||!cards[b].classList.contains('on'))mark(b)};
-  T.onscroll=()=>{if(!raf)raf=requestAnimationFrame(paint)};go(sitOpen);cards.forEach((c,j)=>{c.classList.toggle('on',j==sitOpen);c.classList.toggle('pv',j<sitOpen)});requestAnimationFrame(paint);window.addEventListener('resize',()=>{if(!raf)raf=requestAnimationFrame(paint)});
-  cards.forEach((c,j)=>c.addEventListener('click',e=>{if(e.target.closest('button'))return;if(j!=sitOpen)go(j,1);else sitDetail(X,j)}));
-  T.onkeydown=e=>{if(e.key=='ArrowRight'){e.preventDefault();go(sitOpen+1,1)}if(e.key=='ArrowLeft'){e.preventDefault();go(sitOpen-1,1)}};
-  $('sPrev').onclick=()=>go(sitOpen-1,1);$('sNext').onclick=()=>go(sitOpen+1,1);
+ if(sitView=='stack'){box.innerHTML=`<div class="ss-top sd-tg">${tog}</div><div class="hmd sitd" id="sitD"></div>`;sitDeck(X,$('sitD'),D)
  }else{
   box.innerHTML=`<div class="ss-top">${score}${tog}</div><div class="sg2">${STOP.map(([id,t,q],i)=>{const d=D[i],g=sysG(d.p.sys),r=d.r,best=r.v==null?null:Math.max(r.v,r.a??-1),txt=d.showAlt&&r.v===0?d.a:d.p;
    return`<button class="sg2-c" data-sd="${i}" style="--sc:${DISCC[g][1]}">${sitIco(i,g)}${best!=null?`<span class="bdg b${best}" aria-label="${['Missed','Sometimes','That\'s me'][best]}">${['✕','~','✓'][best]}</span>`:''}<b>${t}</b><span class="sg2-t">${sitMode==3?esc(q):esc(first1(RT[txt.t][txt.i][sitMode]))}</span></button>`}).join('')}</div>`;
@@ -4161,20 +4184,25 @@ function sitRender(X){const box=$('sitBox');if(!box)return;const mine=fbMine(X);
   const ak=e.target.closest('[data-askc]');if(ak)sitAsk(ak.dataset.askc)};
  if(!$('sitDet').hidden&&$('sitDet').dataset.i!=null)sitDetail(X,+$('sitDet').dataset.i,1)}
 function sitAsk(t){$('sitDet').hidden=true;document.body.style.overflow='';document.querySelector('[data-tab="3"]').click();$('askQ').value=`My "${t}" reading didn't fit me. What do you each see instead?`;$('askQ').focus()}
-function sitDetail(X,i,keep){const S=$('sitDet'),[id,t,qq]=STOP[i],d=sitData(X,id),w=sitTarget(d),g=sysG(d.p.sys),sc=S.scrollTop;
+function sitDetail(X,i,keep){const S=$('areaSheet'),[id,t,qq]=STOP[i],d=sitData(X,id),w=sitTarget(d),g=sysG(d.p.sys),sc=S.scrollTop,bg=SITBG(g);
  const groups=[];d.all.forEach(c=>{const k=c.t+':'+c.i,gg=sysG(c.sys);let o=groups.find(x=>x.k==k);if(!o)groups.push(o={k,q:c,gs:[],labels:[]});if(!o.gs.includes(gg))o.gs.push(gg);o.labels.push(`${c.label} · ${valName(c.t,c.i)}${c.sys?' ('+c.sys+')':''}`)});
- const bkG=groups.find(o=>o.labels.some(l=>/^Sun sign/.test(l)&&/\(Western\)/.test(l)));S.dataset.i=i;S.style.setProperty('--sc',DISCC[g][1]);
- S.innerHTML=`<div class="sd-scr"><div class="sd-top"><button class="ib" id="sdBack" aria-label="Back to all situations"><svg viewBox="0 0 22 22"><path d="M19 11H4M9 5l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>${i+1} of 12</span><span class="sd-nav"><button class="ib" data-sdg="${i-1}" aria-label="Previous situation"><svg viewBox="0 0 22 22"><path d="M14 4 7 11l7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="ib" data-sdg="${i+1}" aria-label="Next situation"><svg viewBox="0 0 22 22"><path d="m8 4 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></span></div>
- ${discH(g,sIco(i))}<h2>${t}</h2><p class="ss-q">${qq}</p>${d.swapped?`<p class="sw">Readers with this placement said the usual reading often misses, so we lead with the second opinion.</p>`:''}
- <div class="sd-main${d.showAlt&&d.r.v===0&&sitMode<3?' dim':''}"><p class="ss-t">${sTxt(id,d.p)}</p><div class="ss-who">${gDots(d.gp)}<span>says ${gNames(d.gp)}</span></div><small class="src">${sSrc(d.p)}</small>${sStat(id,d.p)}</div>
- ${d.showAlt?`<div class="ss-alt"><small class="k">${sitMode==3?'Second opinion comes from':'Second opinion'}</small><p class="ss-t sm">${sTxt(id,d.a)}</p><div class="ss-who">${gDots(d.ga)}<span>says ${gNames(d.ga)}</span></div><small class="src">${sSrc(d.a)}</small>${sStat(id,d.a)}</div>`:''}
- ${SIT_NOW[id]?`<div class="sd-now"><small class="k">Right now, at ${ageOf(X)}</small><p>${SIT_NOW[id][stageOf(X)]}</p></div>`:''}<h4 class="sd-h">Who mentioned it</h4><div class="sd-gl">${groups.map(o=>`<div class="sd-g">${gDots(o.gs)}<div><b>${gNames(o.gs)}</b><small>${o.labels.join('; ')}</small><p>${sitMode==3?esc(RT[o.q.t][o.q.i][0]):esc(RT[o.q.t][o.q.i][sitMode])}</p>${sitMode==3?'':`<details class="sd-why"><summary>Why they say this</summary><p>${learnText(o.q,id)}</p></details>`}${sitDeep(X,id,o)}${o===bkG?sitBook(X,id):''}</div></div>`).join('')}${!bkG&&sitBook(X,id)?`<div class="sd-g">${gDots(['w'])}<div><b>Stella</b><small>Sun sign · ${SG[X.wsI]} (Western)</small>${sitBook(X,id)}</div></div>`:''}</div>
- ${d.r.v===0&&d.r.a===0?`<p class="sw">Thanks, that helps. Tell the Council what fits better. <button class="linkb" data-askc="${t}">Ask the Council</button></p>`:''}</div>
- <div class="sd-vb">${d.showAlt&&d.r.v===0&&sitMode<3?'<small>Second opinion: does this one fit?</small>':''}${voteBar(id,w,w=='p'?d.r.v:d.r.a)}</div>`;
- if(S.hidden){S.hidden=false;document.body.style.overflow='hidden'}S.querySelector('.sd-scr').scrollTop=keep?sc:0;
- const close=()=>{S.hidden=true;S.innerHTML='';delete S.dataset.i;document.body.style.overflow='';const b=document.querySelector(`[data-sd="${i}"]`);if(b)b.focus()};
- $('sdBack').onclick=close;S.onkeydown=e=>{if(e.key=='Escape')close()};
- S.onclick=e=>{const v=e.target.closest('[data-sv]');if(v){sitVote(X,v.dataset.sv,v.dataset.w,+v.dataset.v);sitRender(X);return}const n=e.target.closest('[data-sdg]');if(n){sitDetail(X,(+n.dataset.sdg+12)%12);return}const ak=e.target.closest('[data-askc]');if(ak)sitAsk(ak.dataset.askc)};
+ const bkG=groups.find(o=>o.labels.some(l=>/^Sun sign/.test(l)&&/\(Western\)/.test(l)));
+ const lead=w=='a'?d.a:d.p,leadG=w=='a'?d.ga:d.gp,other=w=='a'?d.p:(d.showAlt?d.a:null),otherG=w=='a'?d.gp:d.ga;
+ const vb=voteBar(id,w,w=='p'?d.r.v:d.r.a).replace('class="ss-vote"','class="ss-vote as-votes"');
+ S.innerHTML=`<div class="scr sitx"><div class="rv-top"><button class="ib" id="sdBack" aria-label="Back to You in action"><svg viewBox="0 0 22 22"><path d="M19 11H4M9 5l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="as-k">${t}</span></div>
+ <p class="ar-q">${qq}</p>${w=='a'?'<small class="sit-k">Second opinion</small>':''}<h2 class="ar-h">${sTxt(id,lead)}</h2>
+ <div class="sx-who">${sitPort(leadG)}<span>says ${gNames(leadG)}<small>${sSrc(lead)}</small></span></div>${sStat(id,lead)}
+ ${d.swapped?`<p class="sw">Readers with this placement said the usual reading often misses, so we lead with the second opinion.</p>`:''}
+ ${vb}
+ ${other?`<div class="sx-alt"><small class="sit-k">${w=='a'?'First reading':'Second opinion'}</small><p>${sTxt(id,other)}</p><div class="sx-who sm">${sitPort(otherG)}<span>says ${gNames(otherG)}</span></div></div>`:''}
+ ${d.r.v===0&&d.r.a===0?`<p class="sw">Thanks, that helps. Tell the Council what fits better. <button class="linkb" data-askc="${t}">Ask the Council</button></p>`:''}
+ ${SIT_NOW[id]?`<div class="sx-now"><small class="sit-k">Right now, at ${ageOf(X)}</small><p>${SIT_NOW[id][stageOf(X)]}</p></div>`:''}
+ <h4 class="it-h">What each guru says</h4><div class="it-gl">${groups.map(o=>`<div class="it-g on">${sitPort(o.gs)}<div><b>${gNames(o.gs)}</b><small class="sx-lb">${o.labels.join('; ')}</small><p>${sitMode==3?esc(RT[o.q.t][o.q.i][0]):esc(RT[o.q.t][o.q.i][sitMode])}</p>${sitMode==3?'':`<details class="sd-why"><summary>Why they say this</summary><p>${learnText(o.q,id)}</p></details>`}${sitDeep(X,id,o)}${o===bkG?sitBook(X,id):''}</div></div>`).join('')}</div>
+ <button class="it-next" id="sdNext">${i<STOP.length-1?`<span><small>Next</small>${STOP[i+1][1]}</span>`:'<span><small>Done</small>Back to You in action</span>'}<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h14M13 5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
+ S.style.background=bg;S.style.setProperty('--sheet',bg);S.hidden=false;document.body.style.overflow='hidden';S.scrollTop=keep?sc:0;
+ const close=()=>{S.hidden=true;S.innerHTML='';S.style.background='';document.body.style.overflow='';sitOpen=i;sitRender(X)};
+ $('sdBack').onclick=close;$('sdNext').onclick=()=>{if(i<STOP.length-1){sitOpen=i+1;sitDetail(X,i+1)}else close()};
+ S.onclick=e=>{const v=e.target.closest('[data-sv]');if(v){sitVote(X,v.dataset.sv,v.dataset.w,+v.dataset.v);sitFlip.add(i);sitDetail(X,i,1);return}const ak=e.target.closest('[data-askc]');if(ak){close();sitAsk(ak.dataset.askc)}};
  if(!keep)$('sdBack').focus()}
 
 // ---- Chetan D. Narain, "What's Your Sun Sign?" (our own summaries), tied to situations ----
@@ -4842,6 +4870,57 @@ function hmDeck(X,box,I){const W=$('hmd')||box.querySelector('.hmd');if(!W)retur
  const fit=()=>{if(!st.getClientRects().length)return;const vh=(window.visualViewport?visualViewport.height:innerHeight);const h=Math.max(420,vh-W.getBoundingClientRect().top-(document.scrollingElement.scrollTop?0:0));W.style.height=h+'px';const ch=st.offsetHeight;W.classList.toggle('tight',ch<400);W.classList.toggle('tiny',ch<330)};
  W.hmFit=fit;fit();addEventListener('resize',fit);
  paint();requestAnimationFrame(()=>{fit();lay(0,false)});setTimeout(fit,700);setTimeout(fit,1400);try{new IntersectionObserver(es=>{if(es[0].isIntersecting){fit();setTimeout(fit,450);setTimeout(fit,900)}}).observe(st)}catch(_){}let lw=0;try{new ResizeObserver(()=>{const w=cards[0].offsetWidth;if(w&&w!==lw){lw=w;lay(0,false)}}).observe(st)}catch(_){}}
+
+// ===== v82: You in action as a flip deck (same frame as the Human manual) =====
+const sitFlip=new Set();const SITBG=g=>`color-mix(in srgb, ${DISCC[g][1]} 46%, #15141f)`;
+function sitDeck(X,W,D){const N=STOP.length,VC=['#9CC9A0','#E8B86A','#E58A8A'];sitOpen=Math.max(0,Math.min(N-1,sitOpen));
+ const best=r=>r.v==null?null:Math.max(r.v,r.a??-1);
+ D.forEach((d,i)=>{if(best(d.r)!=null)sitFlip.add(i)});
+ const arr='<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h14M13 5l6 6-6 6"/></svg>';
+ const card=(i)=>{const[id,t,qq]=STOP[i],d=D[i],g=sysG(d.p.sys),w=sitTarget(d),q=w=='a'?d.a:d.p,gs=w=='a'?d.ga:d.gp,b=best(d.r);
+  const hd=(back)=>`<div class="hmd-h"><span class="hmd-ic sit-ic">${discH(g,sIco(i),'sm')}</span><span><small>${i+1} of ${N}${back&&b!=null?`<span class="hmd-v"><em style="background:${VC[2-b]}">${VICO[2-b]}</em></span>`:''}</small><b>${t}</b>${back?`<span class="hmd-q">${qq}</span>`:''}</span></div>`;
+  return`<article class="hmd-c sit-c${sitFlip.has(i)?' fl':''}" data-i="${i}" style="--bx:${SITBG(g)}" aria-label="${esc(t)}"><div class="sit-in">
+  <div class="sit-f">${hd(0)}<p class="sit-big">${qq}</p><p class="sit-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4h-4"/></svg>Tap to reveal</p></div>
+  <div class="sit-f sit-b">${hd(1)}<div class="hmd-b">${w=='a'?`<small class="sit-k">Second opinion</small>`:''}<h4>${sTxt(id,q)}</h4></div>
+  <button type="button" class="sit-who" data-det="${i}">${sitPort(gs)}<span>says ${gNames(gs)}</span><span class="hmd-go">${arr}</span></button></div></div></article>`};
+ W.innerHTML=`<div class="hmd-st" id="sitSt">${STOP.map((_,i)=>card(i)).join('')}</div>
+ <div class="hmd-strip" id="sitStrip" aria-label="Situations">${STOP.map(([id,t],i)=>{const g=sysG(D[i].p.sys),b=best(D[i].r);return`<button type="button" class="hmd-si${b!=null?' done':''}" data-i="${i}" aria-label="${esc(t)}">${sIco(i)}<i style="background:${b!=null?VC[2-b]:''}">${b!=null?VICO[2-b]:''}</i></button>`}).join('')}</div>
+ <p class="hmd-ask" id="sitAsk"></p>
+ <div class="hmd-z" id="sitZ">${VOTES.map((l,i)=>`<button type="button" class="hmd-p" data-v="${i}" style="--vc:${VC[i]}"><span>${VICO[i]}</span><b>${l}</b></button>`).join('')}</div>`;
+ const st=$('sitSt'),cards=[...st.children],strip=$('sitStrip'),piles=[...$('sitZ').children],ask=$('sitAsk');
+ const learn=sitMode==3;
+ const state=()=>{const f=cards[sitOpen].classList.contains('fl');$('sitZ').classList.toggle('off',!f||learn);ask.textContent=learn?'Learn mode explains each reading. Switch tone to vote.':f?'Help us understand if we got this right':'Tap the card to see what the gurus think'};
+ const lay=(dx=0,anim=true)=>{const w=cards[0].offsetWidth+14;cards.forEach((c,i)=>{const o=i-sitOpen;c.style.transition=anim?'':'none';c.style.transform=`translateX(${o*w+dx}px) scale(${o?0.9:1})`;c.style.opacity=Math.abs(o)>1?0:o?.45:1;c.style.pointerEvents=o?'none':'';c.style.zIndex=o?1:2});
+  [...strip.children].forEach((b,i)=>b.classList.toggle('cur',i==sitOpen));const sb=strip.children[sitOpen];if(sb)strip.scrollTo({left:sb.offsetLeft-strip.clientWidth/2+sb.offsetWidth/2,behavior:anim?'smooth':'auto'});state()};
+ const go=i=>{sitOpen=Math.max(0,Math.min(N-1,i));lay()};
+ strip.onclick=e=>{const b=e.target.closest('.hmd-si');if(b)go(+b.dataset.i)};
+ const flip=c=>{c.classList.toggle('fl');const i=+c.dataset.i;c.classList.contains('fl')?sitFlip.add(i):sitFlip.delete(i);state()};
+ const vote=ti=>{const i=sitOpen,[id]=STOP[i],d=D[i],w=sitTarget(d),v=2-ti,cur=w=='p'?d.r.v:d.r.a;if(cur!==v)sitVote(X,id,w,v);
+  const nd=sitData(X,id),stay=nd.showAlt&&nd.r.v===0&&nd.r.a==null&&!!nd.a;sitFlip.add(i);
+  setTimeout(()=>{if(!stay&&i<N-1)sitOpen=i+1;sitRender(X)},stay?120:300)};
+ piles.forEach((p,i)=>p.onclick=()=>{if(learn)return;const c=cards[sitOpen];if(!c.classList.contains('fl')){flip(c);return}vote(i)});
+ const pileAt=(x,y)=>piles.find(p=>{const r=p.getBoundingClientRect();return x>=r.left-8&&x<=r.right+8&&y>=r.top-50&&y<=r.bottom+12});
+ cards.forEach(c=>{let sx,sy,dx=0,dy=0,down=false,mode=null;
+  c.addEventListener('pointerdown',e=>{if(+c.dataset.i!==sitOpen)return;down=true;mode=null;sx=e.clientX;sy=e.clientY;dx=dy=0});
+  c.addEventListener('pointermove',e=>{if(!down)return;dx=e.clientX-sx;dy=e.clientY-sy;
+   if(!mode&&Math.hypot(dx,dy)>8){mode=Math.abs(dx)>Math.abs(dy)*1.1?'h':(dy>0&&c.classList.contains('fl')&&!learn)?'v':'x';try{c.setPointerCapture(e.pointerId)}catch(_){}if(mode!='x')c.classList.add('drag')}
+   if(mode=='h'){e.preventDefault();lay(dx,false)}
+   if(mode=='v'){e.preventDefault();c.style.transition='none';c.style.transform=`translate(${dx}px,${dy}px) rotate(${dx*.04}deg) scale(.86)`;const p=pileAt(e.clientX,e.clientY);piles.forEach(q=>q.classList.toggle('hot',q===p))}});
+  c.addEventListener('touchmove',e=>{if(down&&mode)e.preventDefault()},{passive:false});
+  c.addEventListener('pointerup',e=>{if(!down)return;down=false;c.classList.remove('drag');
+   if(!mode){if(c.classList.contains('fl')&&e.target.closest('.sit-who')){const k=+c.dataset.i;morphOpen(c,c.style.getPropertyValue('--bx'),()=>sitDetail(X,k));return}flip(c);return}
+   if(mode=='h'){const w=c.offsetWidth*.22;go(dx<-w?sitOpen+1:dx>w?sitOpen-1:sitOpen);return}
+   if(mode=='x'){lay();return}
+   const p=pileAt(e.clientX,e.clientY);piles.forEach(q=>q.classList.remove('hot'));
+   if(p){const pr=p.getBoundingClientRect(),cr=c.getBoundingClientRect();c.style.transition='transform .35s cubic-bezier(.4,0,.2,1),opacity .35s';c.style.transform=`translate(${dx+pr.left+pr.width/2-(cr.left+cr.width/2)}px,${dy+pr.top+pr.height/2-(cr.top+cr.height/2)}px) scale(.1)`;c.style.opacity=0;vote(+p.dataset.v)}else lay()});
+  c.addEventListener('pointercancel',()=>{down=false;c.classList.remove('drag');lay()});
+  c.addEventListener('keydown',e=>{if(e.key=='Enter')flip(c)})});
+ W.tabIndex=-1;W.addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(sitOpen+1);if(e.key=='ArrowLeft')go(sitOpen-1)});
+ const fit=()=>{if(!st.getClientRects().length)return;const vh=(window.visualViewport?visualViewport.height:innerHeight);W.style.height=Math.max(420,vh-W.getBoundingClientRect().top)+'px';const ch=st.offsetHeight;W.classList.toggle('tight',ch<400);W.classList.toggle('tiny',ch<330)};
+ fit();addEventListener('resize',fit);requestAnimationFrame(()=>{fit();lay(0,false)});setTimeout(fit,700);
+ try{new IntersectionObserver(es=>{if(es[0].isIntersecting){fit();setTimeout(fit,450);setTimeout(fit,900)}}).observe(st)}catch(_){}
+ let lw=0;try{new ResizeObserver(()=>{const w=cards[0].offsetWidth;if(w&&w!==lw){lw=w;lay(0,false)}}).observe(st)}catch(_){}}
+const sitPort=gs=>`<span class="sit-pt">${gs.slice(0,3).map(g=>avH({v:'p',w:'s',c:'m',n:'n'}[g],'av sit-av')).join('')}</span>`;
 /*ENDRINGS*/
 }
 
