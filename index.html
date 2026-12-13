@@ -1732,6 +1732,20 @@ body[data-mv="manual"] #meBox .hm-w{display:none}
 .hmd.tight .hmd-q{font-size:13px;margin-bottom:6px}
 .hmd.tiny .hmd-q{display:none}
 .hmd.tiny .hmd-b{padding-top:10px}
+/* v81: targets pinned to the bottom, question under the title, drag works on touch */
+.hmd{display:flex;flex-direction:column;box-sizing:border-box;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+.hmd-st{flex:1 1 auto;height:auto!important;min-height:280px;max-height:600px;touch-action:none}
+.hmd-c{touch-action:none;-webkit-touch-callout:none}
+.hmd-strip,.hmd-ask{flex:none}
+.hmd-z{flex:none;margin-top:auto;padding-top:6px}
+.hmd-ask{margin:auto 0 14px}
+.hmd-strip{padding-top:16px}
+.hmd-h .hmd-q{display:block;font-style:normal;font-size:13.5px;line-height:1.35;color:rgba(243,238,230,.66);margin:6px 0 0}
+.hmd.tiny .hmd-q{display:block}
+.hmd-b{padding-top:14px}
+body[data-mv="manual"]{overscroll-behavior:none}
+.hmd .hmd-h .hmd-q{font-family:inherit;font-weight:400;letter-spacing:0;text-transform:none}
+.hmd-strip{margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -4795,7 +4809,7 @@ const HM_IC={sup:'M13 2 4 14h7l-1 8 9-12h-7z',kry:'M12 2l6 7-6 13-6-13zM6 9h12M9
 const hmSv=(d,c)=>`<svg viewBox="0 0 24 24" aria-hidden="true"${c?` class="${c}"`:''}><path d="${d}"/></svg>`;
 function hmDeck(X,box,I){const W=$('hmd')||box.querySelector('.hmd');if(!W)return;const K=SHELVES[1][2],N=K.length;hmCur=Math.max(0,Math.min(N-1,hmCur));
  const VC=['#9CC9A0','#E8B86A','#E58A8A'];
- W.innerHTML=`<div class="hmd-st" id="hmdSt">${K.map((k,i)=>{const it=I[k];return`<article class="hmd-c" data-i="${i}" style="--bx:${itemBg(it,k)}" tabindex="-1" aria-label="${esc(it.k)}"><div class="hmd-h"><span class="hmd-ic">${hmSv(HM_IC[k]||HM_IC.sup)}</span><span><small>${i+1} of ${N}<span class="hmd-v"></span></small><b>${it.k}</b></span><span class="hmd-go" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M4 11h14M13 5l6 6-6 6"/></svg></span></div><div class="hmd-b"><p class="hmd-q">${it.q}</p><h4>${it.st}</h4><p class="hmd-s">${it.sub}</p></div></article>`}).join('')}</div>
+ W.innerHTML=`<div class="hmd-st" id="hmdSt">${K.map((k,i)=>{const it=I[k];return`<article class="hmd-c" data-i="${i}" style="--bx:${itemBg(it,k)}" tabindex="-1" aria-label="${esc(it.k)}"><div class="hmd-h"><span class="hmd-ic">${hmSv(HM_IC[k]||HM_IC.sup)}</span><span><small>${i+1} of ${N}<span class="hmd-v"></span></small><b>${it.k}</b><span class="hmd-q">${it.q}</span></span><span class="hmd-go" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M4 11h14M13 5l6 6-6 6"/></svg></span></div><div class="hmd-b"><h4>${it.st}</h4><p class="hmd-s">${it.sub}</p></div></article>`}).join('')}</div>
  <div class="hmd-strip" id="hmdStrip" role="tablist" aria-label="Manual lines">${K.map((k,i)=>`<button type="button" class="hmd-si" data-i="${i}" aria-label="${esc(I[k].k)}">${hmSv(HM_IC[k]||HM_IC.sup)}<i></i></button>`).join('')}</div>
  <p class="hmd-ask">Help us understand if we got this right</p>
  <div class="hmd-z" id="hmdZ">${VOTES.map((l,i)=>`<button type="button" class="hmd-p" data-v="${i}" style="--vc:${VC[i]}"><span>${VICO[i]}</span><b>${l}</b><small></small></button>`).join('')}</div>`;
@@ -4821,10 +4835,11 @@ function hmDeck(X,box,I){const W=$('hmd')||box.querySelector('.hmd');if(!W)retur
    const p=pileAt(e.clientX,e.clientY);piles.forEach(q=>q.classList.remove('hot'));
    if(p){const pr=p.getBoundingClientRect(),cr=c.getBoundingClientRect();c.style.transition='transform .35s cubic-bezier(.4,0,.2,1),opacity .35s';c.style.transform=`translate(${dx+pr.left+pr.width/2-(cr.left+cr.width/2)}px,${dy+pr.top+pr.height/2-(cr.top+cr.height/2)}px) scale(.1)`;c.style.opacity=0;vote(+p.dataset.v);setTimeout(()=>{lay(0,false);go(hmCur+1)},360)}
    else lay()};
+  c.addEventListener('touchmove',e=>{if(down&&mode)e.preventDefault()},{passive:false});
   c.addEventListener('pointerup',end);c.addEventListener('pointercancel',()=>{down=false;c.classList.remove('drag');lay()});
   c.addEventListener('keydown',e=>{if(e.key=='Enter'){const k=K[hmCur];openItem(X,k)}})});
  W.addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(hmCur+1);if(e.key=='ArrowLeft')go(hmCur-1)});
- const fit=()=>{if(!st.getClientRects().length)return;const vh=(window.visualViewport?visualViewport.height:innerHeight),top=st.getBoundingClientRect().top+(document.scrollingElement.scrollTop||0)-(st.closest('.mv-sc,.mv-full')?0:0),below=strip.offsetHeight+W.querySelector('.hmd-ask').offsetHeight+$('hmdZ').offsetHeight+30,res=matchMedia('(pointer:coarse)').matches?84:16;const h=Math.max(280,Math.min(560,vh-st.getBoundingClientRect().top-below-res));st.style.height=h+'px';W.classList.toggle('tight',h<400);W.classList.toggle('tiny',h<330)};
+ const fit=()=>{if(!st.getClientRects().length)return;const vh=(window.visualViewport?visualViewport.height:innerHeight);const h=Math.max(420,vh-W.getBoundingClientRect().top-(document.scrollingElement.scrollTop?0:0));W.style.height=h+'px';const ch=st.offsetHeight;W.classList.toggle('tight',ch<400);W.classList.toggle('tiny',ch<330)};
  W.hmFit=fit;fit();addEventListener('resize',fit);
  paint();requestAnimationFrame(()=>{fit();lay(0,false)});setTimeout(fit,700);setTimeout(fit,1400);try{new IntersectionObserver(es=>{if(es[0].isIntersecting){fit();setTimeout(fit,450);setTimeout(fit,900)}}).observe(st)}catch(_){}let lw=0;try{new ResizeObserver(()=>{const w=cards[0].offsetWidth;if(w&&w!==lw){lw=w;lay(0,false)}}).observe(st)}catch(_){}}
 /*ENDRINGS*/
