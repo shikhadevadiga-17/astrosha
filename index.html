@@ -1655,6 +1655,12 @@ body.mv-full #meBox section.hm{margin-top:22px}
 .wr-why summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .25s}
 .wr-why[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
 .wr-why p{color:rgba(243,238,230,.7);font-size:15px;line-height:1.55;margin:10px 0 0}
+/* v76: guru portraits */
+.wr-av{width:42px!important;height:42px!important;margin:0 auto 6px;border-radius:50%;overflow:hidden}
+.wr-id .wr-av{width:40px!important;height:40px!important}
+.wr-two>div{text-align:center}
+.lk-av{width:38px!important;height:38px!important;margin:0 0 6px;border-radius:50%;overflow:hidden}
+.av{overflow:hidden;border-radius:50%}
 </style>
 </head>
 <body>
@@ -3337,7 +3343,7 @@ const seenAdd=(X,id)=>{const s=seenGet(X);if(!s.includes(id)){s.push(id);try{loc
 const WCOL=['red','green','yellow','silver','gold','navy','pink','burgundy','purple','brown','electric blue','sea green'];
 const CCOL=['green','red','yellow','white and gold','blue and black'];
 function luckyHTML(X){const lk=LUCK[X.lord],nl=red(X.lp),opts=[['w','Stella',WCOL[X.wsI]],['v','Pandit-ji',lk[1].split(' and ')[0]],['c','Auntie Mei',CCOL[X.cE].split(' and ')[0]],['n','Numi',['red','orange','yellow','green','blue','indigo','violet','pink','gold'][nl-1]||'gold']];
- return `<p class="as-sub">Four gurus, four lucky colours. Spin for today's.</p><div class="lucky"><div><small>STELLA</small><b>${WCOL[X.wsI]}</b><span class="as-sub">${SG[X.wsI]} colour</span></div><div><small>PANDIT-JI</small><b>${lk[1]}</b><span class="as-sub">${lk[0]}s · ${GEM[X.lord]}</span></div><div><small>AUNTIE MEI</small><b>${CCOL[X.cE]}</b><span class="as-sub">${CEL[X.cE]} element</span></div><div><small>NUMI</small><b>number ${X.lp}</b><span class="as-sub">your life path</span></div></div><button class="go noarrow" id="spinBtn" style="margin-top:12px">Spin for today</button><p class="spin" id="spinOut" aria-live="polite"></p>`}
+ return `<p class="as-sub">Four gurus, four lucky colours. Spin for today's.</p><div class="lucky"><div>${avH('s','av lk-av')}<small>STELLA</small><b>${WCOL[X.wsI]}</b><span class="as-sub">${SG[X.wsI]} colour</span></div><div>${avH('p','av lk-av')}<small>PANDIT-JI</small><b>${lk[1]}</b><span class="as-sub">${lk[0]}s · ${GEM[X.lord]}</span></div><div>${avH('m','av lk-av')}<small>AUNTIE MEI</small><b>${CCOL[X.cE]}</b><span class="as-sub">${CEL[X.cE]} element</span></div><div>${avH('n','av lk-av')}<small>NUMI</small><b>number ${X.lp}</b><span class="as-sub">your life path</span></div></div><button class="go noarrow" id="spinBtn" style="margin-top:12px">Spin for today</button><p class="spin" id="spinOut" aria-live="polite"></p>`}
 // ---- DISCOVER v8: four strands, Wrapped-style story, shelves ----
 const EL4=['Fire','Earth','Air','Water'],EL4C=['#E0583A','#A3AB5E','#8FB8CC','#4F6FA8'];
 const AIM=['d','a','k','m'];// fire, earth, air, water -> dharma, artha, kama, moksha (Vedic house triplicities)
@@ -3737,11 +3743,11 @@ const cvw=s=>`<span class="cv">${s}</span>`;
 const adjOf=i=>SIGNL[i].split(': ').pop().replace(/ and /,', ').split(', ').slice(0,3).join(', ').replace(/, ([^,]*)$/,' and $1');
 function revealCards(X){const S=X.S8||(X.S8=strandsOf(X)),I=itemsOf(X),Q=X.Q8;X.VI=X.VI||{};Object.keys(I).forEach(k=>X.VI['d'+k]={gs:I[k].gs});
  const same=X.ss==X.wsI,ins=S.inst,madeBg=['#7A2E1E','#6B4E22','#284A5E','#22325A'][S.made.top];
- const id=(g,k,a,b)=>`<button type="button" class="wr-id" data-ink="${g}" aria-pressed="false"><i style="background:${g=='v'?`linear-gradient(135deg,${INKC.v} 50%,${INKC.v2} 50%)`:INKC[g]}"></i><small>${k}</small><b>${a}</b><span>${b}</span></button>`;
+ const id=(g,k,a,b)=>`<button type="button" class="wr-id" data-ink="${g}" aria-pressed="false">${avH({v:'p',w:'s',c:'m',n:'n'}[g],'av wr-av')}<small>${k}</small><b>${a}</b><span>${b}</span></button>`;
  return[
  {bg:WR_BG.intro,html:`<p class="as-k">Your cosmic DNA</p><h2>Four gurus looked at the sky ${cvw('the day you were born')}</h2><div class="wr-port" id="wrPort">${inkPortrait(X)}</div>
   <div class="wr-ids">${id('w','Western · Stella',`${SG[X.wsI]} Sun`,`${SG[X.tm]} Moon`)}${id('v','Vedic · Pandit-ji',`${SG[X.ms]} Moon`,`${NAK[X.nk][0]} star`)}${id('c','Chinese · Auntie Mei',`${CEL[X.cE]} ${CH[X.cA]}`,X.yang?'Yang':'Yin')}${id('n','Numerology · Numi',`Life path ${X.lp}`,LP[X.lp]?LP[X.lp][0]:'')}</div><p class="wr-foot">…and here's what they found.</p>`},
- {bg:WR_BG.sky,html:`<p class="as-k">Same sky, different map</p><h2>${same?`Both say ${cvw(SG[X.wsI])}`:`${cvw(SG[X.wsI])} for one,<br>${cvw(SG[X.ss])} for another`}</h2><div class="wr-two"><div><small>Stella · Western</small><b>${SG[X.wsI]} Sun</b><span>reads the seasons</span></div><div><small>Pandit-ji · Vedic</small><b>${SG[X.ss]} Sun</b><span>reads the real stars</span></div></div><p class="wr-lead">${same?`That's why ${SG[X.wsI]} shows up so clearly in you: you're ${adjOf(X.wsI)}, and both maps agree.`:`That's why you can feel like two people: Stella's ${SG[X.wsI]} makes you ${adjOf(X.wsI)}, while Pandit-ji's ${SG[X.ss]} adds a ${adjOf(X.ss)} side underneath.`}</p><details class="wr-why"><summary>${same?'Why do they match?':'Why is it different?'}</summary><p>${same?'The Western zodiac follows the seasons; the Vedic one follows the actual stars, and the two have drifted about 24° apart. You were born far enough into your sign that both maps still land on the same one. Not everyone gets that.':'The Western zodiac follows the seasons; the Vedic one follows the actual stars. Over 2,000 years they have drifted about 24° apart, so many people get two Sun signs. Neither is wrong: they are two maps of the same sky.'}</p></details>`},
+ {bg:WR_BG.sky,html:`<p class="as-k">Same sky, different map</p><h2>${same?`Both say ${cvw(SG[X.wsI])}`:`${cvw(SG[X.wsI])} for one,<br>${cvw(SG[X.ss])} for another`}</h2><div class="wr-two"><div>${avH('s','av wr-av')}<small>Stella · Western</small><b>${SG[X.wsI]} Sun</b><span>reads the seasons</span></div><div>${avH('p','av wr-av')}<small>Pandit-ji · Vedic</small><b>${SG[X.ss]} Sun</b><span>reads the real stars</span></div></div><p class="wr-lead">${same?`That's why ${SG[X.wsI]} shows up so clearly in you: you're ${adjOf(X.wsI)}, and both maps agree.`:`That's why you can feel like two people: Stella's ${SG[X.wsI]} makes you ${adjOf(X.wsI)}, while Pandit-ji's ${SG[X.ss]} adds a ${adjOf(X.ss)} side underneath.`}</p><details class="wr-why"><summary>${same?'Why do they match?':'Why is it different?'}</summary><p>${same?'The Western zodiac follows the seasons; the Vedic one follows the actual stars, and the two have drifted about 24° apart. You were born far enough into your sign that both maps still land on the same one. Not everyone gets that.':'The Western zodiac follows the seasons; the Vedic one follows the actual stars. Over 2,000 years they have drifted about 24° apart, so many people get two Sun signs. Neither is wrong: they are two maps of the same sky.'}</p></details>`},
  {bg:madeBg,html:`<p class="as-k">Made of</p><h2>You're ${cvw(S.made.pct[S.made.top]+'%')} ${EL4[S.made.top].toLowerCase()}</h2><p class="wr-p">${I.made.sub}</p><div class="elbox">${elemViz(X,'all')}</div>`},
  {bg:WR_BG.sup,glow:2,html:`<p class="as-k">Superpower</p><h2>${Q.sup.st}</h2><p class="as-k" style="margin-top:4vh">And your cosmic contradiction</p><h2>${Q.con.st}</h2>`},
  {bg:WR_BG.wat,glow:1,html:`<p class="as-k">Watch outs</p><h2>${Q.wat.st}</h2><p class="wr-p">${Q.wat.sub}</p>`},
@@ -3871,12 +3877,12 @@ const _reset=reset;reset=function(){_reset();$('dk').checked=false;$('tRough').h
 // ---- "Meet the 4 gurus" → "Analyzing your Cosmic DNA" intro, plays while the reading is computed ----
 function intro8(work){const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(reduce){setTimeout(work,400);return}
- const R=56,C=[195,330],L=[['v','Vedic','Pandit-ji',150,-1,'#F3D9C4'],['w','Western','Stella',258,1,'#C9D8E0'],['c','Chinese zodiac','Auntie Mei',366,-1,'#F7C9CF'],['n','Numerology','Numi',474,1,'#E9B7D3']];
+ const R=56,C=[195,330],L=[['w','Western','Stella',150,1,'#C9D8E0'],['v','Vedic','Pandit-ji',258,-1,'#F3D9C4'],['c','Chinese zodiac','Auntie Mei',366,1,'#F7C9CF'],['n','Numerology','Numi',474,-1,'#E9B7D3']];
  const POS={v:[188,250],w:[276,300],c:[214,392],n:[116,320]},a=R*.7071;
- const disc=k=>`<circle r="${R}" fill="${k=='v'?'#E3A06C':k=='w'?'#455A68':k=='n'?'#7A3A5E':'url(#i8c)'}"/>${k=='v'?`<path d="M${a} ${-a}A${R} ${R} 0 0 1 ${-a} ${a}Z" fill="#B9533F"/>`:''}<path d="${ringPath(0,0,R+8,4.5)}" fill="none" stroke="#fff" stroke-width=".7" opacity=".24"/>`;
+ const disc=k=>`<circle r="${R}" fill="${k=='v'?'#E3A06C':k=='w'?'#455A68':k=='n'?'#7A3A5E':'url(#i8c)'}"/>${k=='v'?`<path d="M${a} ${-a}A${R} ${R} 0 0 1 ${-a} ${a}Z" fill="#B9533F"/>`:''}<path d="${ringPath(0,0,R+8,4.5)}" fill="none" stroke="#fff" stroke-width=".7" opacity=".24"/><g class="i8ch" clip-path="url(#i8clip)">${guruSVG({v:'p',w:'s',c:'m',n:'n'}[k]).replace('<svg ',`<svg x="${-R}" y="${-R}" width="${2*R}" height="${2*R}" `)}</g>`;
  const el=document.createElement('div');el.id='i8';el.setAttribute('role','status');
  el.innerHTML=`<h2 class="i8t" id="i8t1">Meet the 4 gurus…</h2><h2 class="i8t" id="i8t2" aria-hidden="true">Analyzing your<br>Cosmic DNA…</h2>
- <svg class="i8s" viewBox="0 0 390 660" aria-hidden="true"><defs><linearGradient id="i8c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DE5F5E"/><stop offset="1" stop-color="#E9985A"/></linearGradient><radialGradient id="i8bgg"><stop offset="0" stop-color="#EE9A4A" stop-opacity=".22"/><stop offset=".55" stop-color="#9B4D79" stop-opacity=".1"/><stop offset="1" stop-color="#181B27" stop-opacity="0"/></radialGradient></defs>
+ <svg class="i8s" viewBox="0 0 390 660" aria-hidden="true"><defs><clipPath id="i8clip"><circle r="${R}"/></clipPath><linearGradient id="i8c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DE5F5E"/><stop offset="1" stop-color="#E9985A"/></linearGradient><radialGradient id="i8bgg"><stop offset="0" stop-color="#EE9A4A" stop-opacity=".22"/><stop offset=".55" stop-color="#9B4D79" stop-opacity=".1"/><stop offset="1" stop-color="#181B27" stop-opacity="0"/></radialGradient></defs>
  <g transform="translate(${C[0]-172} ${C[1]-167})"><g class="as-wheel i8bg" id="i8bg">${wheelBG('i8bg')}</g></g>
  <line id="i8ln" x1="195" y1="0" x2="195" y2="576" stroke="#F3EBDD" stroke-width="1.2" stroke-dasharray="576" stroke-dashoffset="576"/>
  <g id="i8orb">${L.map(([k])=>`<g class="i8d" id="i8d${k}" style="opacity:0">${disc(k)}</g>`).join('')}</g>
@@ -3894,7 +3900,7 @@ function intro8(work){const reduce=matchMedia('(prefers-reduced-motion: reduce)'
  at(6300,()=>you.animate([{transform:tr(195,612,.2),opacity:0},{transform:tr(195,612,1.12),opacity:1,offset:.7},{transform:tr(195,612,1),opacity:1}],{duration:520,easing:'ease-out',fill:'forwards'}));
  // morph into the cluster
  at(7400,()=>{$i('i8t1').classList.remove('on');$i('i8t2').classList.add('on');$i('i8t1').setAttribute('aria-hidden','true');$i('i8t2').removeAttribute('aria-hidden');
-  $i('i8ln').animate([{opacity:1},{opacity:0}],{duration:350,fill:'forwards'});
+  $i('i8ln').animate([{opacity:1},{opacity:0}],{duration:350,fill:'forwards'});el.querySelectorAll('.i8ch').forEach(c=>c.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards'}));
   L.forEach(([k,,,y])=>{$i('i8lab'+k).animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'});$i('i8d'+k).animate([{transform:tr(195,y)},{transform:tr(...POS[k])}],{duration:1000,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'})});
   you.animate([{transform:tr(195,612)},{transform:tr(...C)}],{duration:1000,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'})});
  at(8400,()=>{el.classList.add('spin');$i('i8bg').classList.add('on')});
@@ -3993,7 +3999,7 @@ function cabRows(X){const dm=DMS[X.bz.ds],N=X.N,sgn=i=>i==null?null:glyph(ZG[i])
  const nn=v=>`<b class="dd-n">${v}</b>`;
  const Nm=[['Life path',X.lp,nn(X.lp),'Life path'],N?['Name',N.exp,nn(N.exp),'Name number']:null,N&&N.soul?['Soul urge',N.soul,nn(N.soul),'Soul urge']:null,N&&N.pers?['Personality',N.pers,nn(N.pers),'Personality number']:null,['Birthday',X.bday,nn(X.bday),'Birthday number'],['2027',X.py,nn(X.py),'Personal year 2027']];
  return[['w','Stella · Western','Your zodiac signs',W],['v','Pandit-ji · Vedic','Your stars and nature',V],['c','Auntie Mei · Chinese','Your animals and elements',C],['n','Numi · Numbers','Your numbers',Nm]].map(s=>[s[0],s[1],s[2],s[3].filter(Boolean)])}
-function cabinet2HTML(X){const id=(g,k,a,b)=>`<button type="button" class="wr-id" data-ink="${g}" aria-pressed="false"><i style="background:${g=='v'?`linear-gradient(135deg,${INKC.v} 50%,${INKC.v2} 50%)`:INKC[g]}"></i><small>${k}</small><b>${a}</b><span>${b}</span></button>`;
+function cabinet2HTML(X){const id=(g,k,a,b)=>`<button type="button" class="wr-id" data-ink="${g}" aria-pressed="false">${avH({v:'p',w:'s',c:'m',n:'n'}[g],'av wr-av')}<small>${k}</small><b>${a}</b><span>${b}</span></button>`;
  return`<div class="cab2"><div class="fp-h"><h3>Cosmic Cabinet</h3><p class="note">Four gurus looked at the sky the day you were born. Tap a guru to find their part of your portrait.</p></div>
  <div class="cab-port"><div class="wr-port">${inkPortrait(X)}</div>
  <div class="wr-ids">${id('w','Western · Stella',`${SG[X.wsI]} Sun`,`${SG[X.tm]} Moon`)}${id('v','Vedic · Pandit-ji',`${SG[X.ms]} Moon`,`${NAK[X.nk][0]} star`)}${id('c','Chinese · Auntie Mei',`${CEL[X.cE]} ${CH[X.cA]}`,X.yang?'Yang':'Yin')}${id('n','Numerology · Numi',`Life path ${X.lp}`,LP[X.lp]?LP[X.lp][0]:'')}</div></div>
