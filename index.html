@@ -1834,6 +1834,10 @@ body[data-mv="fp"] .fr-wrap .fr-svg{width:min(100%,340px,46vh)!important}
 body[data-mv="bc"] .dsh-t{margin-top:14px}
 .fr-wrap .fr-svg{overflow:visible}
 body[data-mv="fp"] .fr-wrap{padding-top:22px}
+.ch-av{width:30px!important;height:30px!important;border-radius:50%;overflow:hidden;flex:none;display:inline-block}
+.ch-b{align-items:center}
+.fr-pan.has{cursor:pointer}
+.fr-pan.has:focus-visible{outline:2px solid #F08A3C;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -4290,7 +4294,7 @@ function morphIn(A,ac,bgA){const H=$('replay');if(!H||!H.offsetParent||matchMedi
 
 // ===== Personality Fingerprint: three chapters =====
 let fpSel=null;
-const chapHead=(n,g,who,title,take)=>`<div class="ch-h"><div class="ch-b"><span>Chapter ${n}</span><i style="${g?`background:${GC[g]}`:'background:conic-gradient(#EBA46A 0 25%,#8FB2C2 0 50%,#E8746A 0 75%,#C27BA8 0)'}"></i><span>${who}</span></div><h3>${title}</h3><p class="ch-take">${take}</p></div>`;
+const chapHead=(n,g,who,title,take)=>`<div class="ch-h"><div class="ch-b"><span>Chapter ${n}</span>${g?avH({v:'p',w:'s',c:'m',n:'n'}[g],'av ch-av'):''}<i ${g?'hidden ':''}style="${g?`background:${GC[g]}`:'background:conic-gradient(#EBA46A 0 25%,#8FB2C2 0 50%,#E8746A 0 75%,#C27BA8 0)'}"></i><span>${who}</span></div><h3>${title}</h3><p class="ch-take">${take}</p></div>`;
 function fpChapters(X){const S=X.S8||(X.S8=strandsOf(X)),dm=DMS[X.bz.ds],cnt=X.bz.cnt,mx=Math.max(...cnt),top=cnt.indexOf(mx),low=cnt.indexOf(Math.min(...cnt)),tot=X.bz.tot,ff=X.bz.ff,ffMax=Math.max(...ff),ffTop=ff.indexOf(ffMax);
  const WEA=['green','sunny','rich in soil','full of stones','well watered'],LACK=['trees','sunshine','soil','stones','rain'],GW=['Trees','Sun','Soil','Stones','Rain'],ELM=['growth and kindness','warmth and visibility','stability and care','focus and principle','wisdom and flow'];
  const FFN=[['Your friends','Companion'],['What you grow','Output'],['What you harvest','Wealth'],['What pushes you','Influence'],['Your helpers','Resource']];
@@ -4323,7 +4327,7 @@ function fpRender(X,I,seen,dnaN){const B=$('fpBox');if(!B)return;const ks=SHELVE
  B.innerHTML=`<div class="fr-wrap">${fpRidges(X,I,seen)}</div>
  <div class="fr-dots" role="tablist" aria-label="Your six strands">${ks.map((k,i)=>{const sn=seen.includes('d'+k);return`<button role="tab" class="fr-dot${sn?' on':''}${fpSel==k?' sel':''}" data-frs="${k}" style="--c:${I[k].col}" aria-selected="${fpSel==k}" aria-label="${esc(I[k].k)}"><i></i></button>`}).join('')}<span>${dnaN} of 6 revealed</span></div>
  <div class="fr-pan${sel?' has':''}" style="--c:${sel?sel.col:'#8E86E0'}">${sel?`<small>${sel.k}</small><h4>${sel.st}</h4><p>${sel.sub}</p><button type="button" class="sit-who fr-go" data-fgo="1">${sel.gs&&sel.gs.length?`${sitPort(sel.gs)}<span>${sel.gs.length==4?'All 4 gurus agree':sel.gs.length+' of 4 gurus agree'}</span>`:'<span>See the details</span>'}<span class="hmd-go">${arr}</span></button>`:`<p class="fr-tip">${dnaN>=6?'Your fingerprint is complete. Tap any ridge to look again.':'Each ridge is one strand of you. Tap a ridge to reveal it.'}</p>`}</div>`;
- const fg=B.querySelector('[data-fgo]');if(fg)fg.onclick=()=>openItem(X,fpSel);
+ const fpn=B.querySelector('.fr-pan.has');if(fpn){fpn.setAttribute('role','button');fpn.tabIndex=0;fpn.onclick=()=>openItem(X,fpSel);fpn.onkeydown=e=>{if(e.key=='Enter')openItem(X,fpSel)}}
  const pickR=k=>{fpSel=k;seenAdd(X,'d'+k);X.VI=X.VI||{};X.VI['d'+k]={gs:I[k].gs};meRender(X)};
  B.querySelectorAll('[data-fr]').forEach(p=>p.onclick=()=>pickR(p.dataset.fr));
  B.querySelectorAll('[data-frs]').forEach(b=>b.onclick=()=>pickR(b.dataset.frs));
