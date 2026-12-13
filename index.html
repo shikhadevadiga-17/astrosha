@@ -4636,7 +4636,7 @@ function hvSpiral(X){spiralRun(document.querySelector('#homeV .hv-sp'),X)}
 function spiralRun(cv,X){if(!cv)return;const g=cv.getContext('2d'),W=640,C=W/2,K=300/158;
  let sd=(+X.f.d)*7919+(+X.f.m)*104729+(+X.f.y)*31;const r=()=>((sd=Math.imul(sd^sd>>>15,2246822507)+0x6d2b79f5|0)>>>0)/4294967296;
  const NS=[126,124,124,124,124,124,124,122,122,122,120,120,120,118,118,116,114,112,112,110,106,104,102,98,94,90];
- const ECOL=['rgb(246,202,44)','rgb(70,179,150)','rgb(65,204,214)','rgb(78,84,169)'];
+ const ECOL=EL4C;
  const pct=X.S8.made.pct,tot=pct.reduce((a,b)=>a+b,0)||1,ord=[0,1,2,3].sort((a,b)=>pct[b]-pct[a]);
  const VIS=15,cnt=ord.map(k=>pct[k]/tot*VIS),fl=cnt.map(Math.floor);let left=VIS-fl.reduce((a,b)=>a+b,0);
  cnt.map((c,i)=>[c-fl[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(left>0){fl[i]++;left--}});
