@@ -1838,6 +1838,27 @@ body[data-mv="fp"] .fr-wrap{padding-top:22px}
 .ch-b{align-items:center}
 .fr-pan.has{cursor:pointer}
 .fr-pan.has:focus-visible{outline:2px solid #F08A3C;outline-offset:2px}
+/* v87 body clock dial */
+.c3 .dsh-t{display:none}
+.bcl{margin-top:8px}
+.bc-svg{display:block;width:min(100%,320px,42vh);height:auto;margin:0 auto}
+.bc-svg [data-bk]{cursor:pointer}
+.bc-pn{border-radius:20px;padding:13px 16px;background:color-mix(in srgb,var(--pc) 28%,#1b1a28);border:1px solid rgba(255,255,255,.07);margin-top:6px;transition:background .3s}
+.bc-pn small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,238,230,.65)}
+.bc-pn b{display:block;font-size:17px;font-weight:600;margin:4px 0 2px;color:#f3eee6}
+.bc-pn p{margin:0;font-size:14px;line-height:1.45;color:rgba(243,238,230,.84)}
+.bc-tips{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.bc-tip{all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.bc-tip.sel{border-color:rgba(243,238,230,.35)}
+.bc-tip i{width:24px;height:24px;flex:none;border-radius:50%;border:1.5px solid #F3EEE6;display:grid;place-items:center;font-style:normal;font-size:11px}
+.bc-tip small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,238,230,.6)}
+.bc-tip b{font-size:14px;font-weight:500;color:#f3eee6}
+.bc-tip:focus-visible{outline:2px solid #F08A3C}
+.bcl .bc-svg{width:min(100%,300px,40vh)!important;height:auto!important;max-width:none!important}
+body[data-mv="bc"] .ch-n{margin:8px 0 4px}
+body[data-mv="bc"] .dsc{margin-top:10px}
+.bc-tip{padding:8px 12px}
+.bc-tip b{font-size:13.5px}
 </style>
 </head>
 <body>
@@ -4316,7 +4337,7 @@ function fpChapters(X){const S=X.S8||(X.S8=strandsOf(X)),dm=DMS[X.bz.ds],cnt=X.b
  <section class="chap c3">${chapHead(3,'v','Pandit-ji · Vedic','Your body clock',`You're ${DOSHAT[X.dosha][0]}: ${DOSHAT[X.dosha][1].split(':')[0]}.`)}
   <div class="dsc" aria-label="Your dosha is ${DOSHAT[X.dosha][0]}"><div class="dsc-bar">${['V','P','K'].map(k=>`<span class="${k==X.dosha?'on':''}">${k==X.dosha?'<em>You</em>':''}</span>`).join('')}</div><div class="dsc-l">${['V','P','K'].map((k,i)=>`<div class="${k==X.dosha?'on':''}"><b>${DOSHAT[k][0]}</b><small>${['Air and space','Fire','Earth and water'][i]}</small></div>`).join('')}</div></div>
   <p class="ch-n">${capF(DOSHAT[X.dosha][1].split(': ').slice(1).join(': ')||DOSHAT[X.dosha][1])} Ayurveda reads this from your birth star, ${NAK[X.nk][0]}.</p>
-  <div class="dsh-t">${['Your best time of day','Food that suits you','How you recharge'].map((t,i)=>`<div><small>${t}</small><b>${DT[X.dosha][i]}</b></div>`).join('')}</div></section>`}
+  <div class="bcl" id="bcl"></div><div class="dsh-t">${['Your best time of day','Food that suits you','How you recharge'].map((t,i)=>`<div><small>${t}</small><b>${DT[X.dosha][i]}</b></div>`).join('')}</div></section>`}
 function fpRidges(X,I,seen){const cx=160,cy=150,ks=SHELVES[0][2];
  const arc=(r,i)=>{const rx=r,ry=r*1.12,a0=(150+i*6)*Math.PI/180,a1=(390+i*4)*Math.PI/180,p=a=>`${(cx+rx*Math.cos(a)).toFixed(1)} ${(cy+ry*Math.sin(a)).toFixed(1)}`;return`M${p(a0)} A${rx} ${ry} 0 1 1 ${p(a1)}`};
  const thin=[0,1,2,3,4,5,6].map(i=>`<path d="${arc(18+i*21,i)}" class="fr-t"/>`).join('');
@@ -4336,7 +4357,7 @@ function fpGardenTxt(X){return X.GDT||[]}
 function fpWire(){const B=document.querySelector('.c2');if(!B)return;B.querySelectorAll('[data-gt]').forEach(t=>t.onclick=()=>{B.querySelectorAll('[data-gt]').forEach(x=>x.setAttribute('aria-selected',x===t));B.querySelectorAll('[data-gtp]').forEach(p=>p.hidden=p.dataset.gtp!==t.dataset.gt)});B.querySelectorAll('[data-gp]').forEach(b=>b.onclick=()=>{B.querySelectorAll('[data-gp]').forEach(x=>{x.setAttribute('aria-expanded',x===b);x.classList.toggle('sel',x===b)});$('gdTxt').innerHTML=`<p>${b._t}</p>`})}
 
 // ---- wire everything after strands exist ----
-function discWire(X){applyStage(X);bingoWire(X);y27Wire(X);sitRender(X);{const T=fpGardenTxt(X);document.querySelectorAll('.c2 [data-gp]').forEach(b=>{b._t=T[+b.dataset.gp]});fpWire();{const a=ageOf(X);let pi=a<17?0:a<33?1:a<49?2:3;if(pi==3&&!X.bz.P[3])pi=2;const d=document.querySelector(`.c2 [data-gp="${pi}"]`);if(d){d.classList.add('sel');d.setAttribute('aria-expanded','true');d.insertAdjacentHTML('beforeend','<em class="gd-here">You are here</em>');$('gdTxt').innerHTML=`<p>${d._t}</p>`}}}const H=$('heroBox');if(H){H.innerHTML=heroHTML(X);$('replay').onclick=()=>openReveal(X)}
+function discWire(X){applyStage(X);try{bcRender(X)}catch(e){}bingoWire(X);y27Wire(X);sitRender(X);{const T=fpGardenTxt(X);document.querySelectorAll('.c2 [data-gp]').forEach(b=>{b._t=T[+b.dataset.gp]});fpWire();{const a=ageOf(X);let pi=a<17?0:a<33?1:a<49?2:3;if(pi==3&&!X.bz.P[3])pi=2;const d=document.querySelector(`.c2 [data-gp="${pi}"]`);if(d){d.classList.add('sel');d.setAttribute('aria-expanded','true');d.insertAdjacentHTML('beforeend','<em class="gd-here">You are here</em>');$('gdTxt').innerHTML=`<p>${d._t}</p>`}}}const H=$('heroBox');if(H){H.innerHTML=heroHTML(X);$('replay').onclick=()=>openReveal(X)}
  
  $('dsub').onclick=e=>{const b=e.target.closest('[data-ds]');if(b)dsubGo(+b.dataset.ds)};
  $('dsub').onkeydown=e=>{if(e.key!='ArrowRight'&&e.key!='ArrowLeft')return;const i=(dsubI+(e.key=='ArrowRight'?1:3))%4;dsubGo(i);document.querySelector(`#dsub [data-ds="${i}"]`).focus()};
@@ -4982,6 +5003,40 @@ const sitPort=gs=>`<span class="sit-pt">${gs.slice(0,3).map(g=>avH({v:'p',w:'s',
 
 // ===== v85: celebrity twins live under Cosmic connections =====
 function celebRender(X){const B=$('cp3');if(!B||!X)return;B.innerHTML=celebListHTML(X);B.querySelectorAll('[data-celeb]').forEach(b=>b.onclick=()=>openCeleb(X,+b.dataset.celeb))}
+
+// ===== v87: body clock as a live Ayurvedic day dial =====
+const BC_D={V:{n:'Vata',c:'#8FB8CC'},P:{n:'Pitta',c:'#E0583A'},K:{n:'Kapha',c:'#8FA65E'}};
+const BC_W=[[2,'V'],[6,'K'],[10,'P'],[14,'V'],[18,'K'],[22,'P']];
+const BC_T={V:[11,12.5,21],P:[6.5,12.5,19.5],K:[15,12.5,7.5]};
+const BC_TX={V:['Late morning, once you have warmed up','Warm, cooked, comforting food','A calm routine and early nights'],P:['Early morning, before the day heats up','Cooling food, and never skipping a meal','Time near water, and a little less competition'],K:['Afternoon, once you get moving','Light, spicy, freshly cooked food','Movement, music and something new']};
+const BC_TL=['Your best time of day','Food that suits you','How you recharge'];
+const BC_MSG={
+ 6:{t:'Steady hours',V:'Lean on routine now: it calms your busy mind and sets up the day.',P:'Your best hours start here, before the day heats up. Do the thing that needs a clear head.',K:'You feel heaviest now. Get moving first, then settle in.'},
+ 10:{t:'Sharp hours',V:'Focus is easier now. Eat a warm, proper lunch so you don\'t run on fumes.',P:'Your fire peaks: appetite, focus and drive. Eat your main meal and take the big decision.',K:'Your most productive stretch. A light, spicy lunch keeps you bright.'},
+ 14:{t:'Airy hours',V:'Your hours: ideas flow and you\'re at your most inventive. Ground it with a warm drink and a short list.',P:'Good for brainstorming, but your fire burns fast, so don\'t skip a snack.',K:'Your best time of day: you\'re warmed up and moving. Try something new.'},
+ 18:{t:'Wind-down hours',V:'Slow the pace: a calm evening is what recharges you most.',P:'Cool off: time near water or a walk helps you let go of the day.',K:'Keep the evening light and moving: music and something new beat the sofa.'},
+ 22:{t:'Rest and repair',V:'Your body digests the day. Be asleep early; your nerves will thank you.',P:'Your fire turns to repair. Late-night work feels easy now but costs you tomorrow.',K:'Deep rest comes easily. Just don\'t oversleep the morning.'},
+ 2:{t:'Dream hours',V:'The lightest sleep, when your mind is busiest. Rising near the end feels easiest.',P:'Light sleep. Rising near the end of this window sets you up for your best hours.',K:'Light sleep. Waking before 6 keeps the morning heaviness away.'}};
+let bcSel=null,bcTimer=0;
+function bcRender(X){const B=$('bcl');if(!B)return;const me=X.dosha,c=BC_D[me].c,cx=160,cy=160;
+ const ang=h=>-Math.PI/2+h/24*2*Math.PI,pt=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+ const arc=(r,a0,a1)=>{const[x0,y0]=pt(r,a0),[x1,y1]=pt(r,a1);return`M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`};
+ const d=new Date(),hm=d.getHours()+d.getMinutes()/60,cur=BC_W.find(w=>((hm-w[0]+24)%24)<4);
+ let s='';for(let i=0;i<9;i++)s+=`<circle cx="${cx}" cy="${cy}" r="${(62*(1-i/9)).toFixed(1)}" fill="none" stroke="${c}" stroke-opacity="${(.18+.5*i/9).toFixed(2)}" stroke-width=".8"/>`;
+ BC_W.forEach((w,i)=>{const a0=ang(w[0])+.03,a1=ang(w[0]+4)-.03,mine=w[1]==me,sl=bcSel=='w'+i;
+  s+=`<g data-bk="w${i}"><path d="${arc(108,a0,a1)}" stroke="${BC_D[w[1]].c}" stroke-opacity="${mine?.95:.32}" stroke-width="${sl?26:mine?22:14}" fill="none"/><path d="${arc(108,a0,a1)}" stroke="transparent" stroke-width="40" fill="none"/></g>`;
+  const[lx,ly]=pt(108,(a0+a1)/2);s+=`<text x="${lx.toFixed(1)}" y="${(ly+3.5).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="${mine?'#1b1a28':'rgba(243,238,230,.75)'}" pointer-events="none">${BC_D[w[1]].n}</text>`});
+ [0,6,12,18].forEach(h=>{const[x,y]=pt(141,ang(h));s+=`<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="rgba(243,238,230,.55)">${['12 am','6 am','12 pm','6 pm'][h/6]}</text>`});
+ BC_T[me].forEach((t,i)=>{const[x,y]=pt(80,ang(t)),sl=bcSel=='t'+i;s+=`<g data-bk="t${i}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${sl?10:8}" fill="${sl?c:'#1b1a28'}" stroke="#F3EEE6" stroke-width="1.6"/><text x="${x.toFixed(1)}" y="${(y+3.5).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="${sl?'#1b1a28':'#F3EEE6'}">${i+1}</text><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="18" fill="transparent"/></g>`});
+ const a=ang(hm),[x1,y1]=pt(124,a);s+=`<path d="M${cx} ${cy}L${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="#F08A3C" stroke-width="2.4" stroke-linecap="round"/><circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="4.5" fill="#F08A3C"/><circle cx="${cx}" cy="${cy}" r="4" fill="#F08A3C"/>`;
+ s+=`<text x="${cx}" y="${cy+32}" text-anchor="middle" font-size="12" fill="#f3eee6">${BC_D[me].n}</text>`;
+ const fmt=x=>`${(x%12)||12} ${x%24<12?'am':'pm'}`;let pnl,pc;
+ if(bcSel&&bcSel[0]=='t'){const i=+bcSel.slice(1),th=BC_T[me][i],w=BC_W.find(w=>((th-w[0]+24)%24)<4);pnl=`<small>${BC_TL[i]} · around ${fmt(Math.floor(th))} · ${BC_D[w[1]].n} time</small><b>${BC_TX[me][i]}</b><p>${BC_MSG[w[0]][me]}</p>`;pc=BC_D[w[1]].c}
+ else{const w=bcSel?BC_W[+bcSel.slice(1)]:cur,m=BC_MSG[w[0]];pnl=`<small>${bcSel?'':'Right now · '}${fmt(w[0])} to ${fmt(w[0]+4)} · ${BC_D[w[1]].n} time</small><b>${w[1]==me?'Your hours':m.t}</b><p>${m[me]}</p>`;pc=BC_D[w[1]].c}
+ B.innerHTML=`<svg viewBox="0 0 320 320" class="bc-svg" role="img" aria-label="Your body clock: the day in six dosha windows">${s}</svg><div class="bc-pn" style="--pc:${pc}">${pnl}</div>
+ <div class="bc-tips">${BC_TL.map((t,i)=>`<button type="button" class="bc-tip${bcSel=='t'+i?' sel':''}" data-bk="t${i}"><i>${i+1}</i><span><small>${t}</small><b>${BC_TX[me][i]}</b></span></button>`).join('')}</div>`;
+ B.querySelectorAll('[data-bk]').forEach(g=>g.onclick=()=>{bcSel=bcSel==g.dataset.bk?null:g.dataset.bk;bcRender(X)});
+ clearInterval(bcTimer);bcTimer=setInterval(()=>{if(!bcSel&&B.getClientRects().length)bcRender(X)},60000)}
 /*ENDRINGS*/
 }
 
