@@ -4494,8 +4494,8 @@ function dmClose(){DMAP.open=false;(DMAP.hid||[]).forEach(c=>c.hidden=false);DMA
 function navPlace(){const nav=document.querySelector('#out>.bnav, #out .bnav');if(!nav)return;const P=document.querySelector('#out>[data-p]:not([hidden])');if(!P)return;const dh=P.querySelector(':scope>.dh');if(dh){if(dh.nextElementSibling!==nav)dh.after(nav)}else if(P.firstElementChild!==nav)P.prepend(nav)}
 
 // ===== Home: archetype, name orbit, and four connected worlds =====
-const HV_W=[['0','Discover yourself again','#6A9DBD',['#5C8FB0','#31637E']],['1','2027 unfolded','#4AC9C2',['#4AC9E2','#05A273']],['3','The council','#E3A06C',['#E3A06C','#9B4D79']],['2','Cosmic connections','#F06AA9',['#F06AA9','#CCAD3B']]];
-const HV_PF=[{fill:[[0,'#31637E']],st:'rgba(241,169,200,.35)'},{fill:[[0,'#4AC9E2'],[1,'#05A273']],dir:'v',st:'rgba(255,210,217,.3)'},{fill:[[0,'#5E7A8C'],[.37,'#DE6A5C'],[.71,'#E3A06C'],[1,'#9B4D79']],dir:'v',st:'rgba(241,169,200,.35)'},{fill:[[0,'#F06AA9'],[.5,'#F06AA9'],[.5,'#CCAD3B'],[1,'#CCAD3B']],dir:'d',st:'rgba(58,18,8,.35)'}];
+const HV_W=[['0','Discover yourself again','#8E86E0',['#8E86E0','#3F3F9A']],['1','2027 unfolded','#4AC9C2',['#4AC9E2','#05A273']],['3','The council','#E3A06C',['#E3A06C','#9B4D79']],['2','Cosmic connections','#F4916E',['#F4916E','#A58BDB']]];
+const HV_PF=[{fill:[[0,'#8E86E0'],[1,'#3F3F9A']],dir:'v',st:'rgba(220,215,255,.35)'},{fill:[[0,'#4AC9E2'],[1,'#05A273']],dir:'v',st:'rgba(255,210,217,.3)'},{fill:[[0,'#5E7A8C'],[.37,'#DE6A5C'],[.71,'#E3A06C'],[1,'#9B4D79']],dir:'v',st:'rgba(241,169,200,.35)'},{fill:[[0,'#F4916E'],[.5,'#F4916E'],[.5,'#A58BDB'],[1,'#A58BDB']],dir:'d',st:'rgba(40,20,60,.35)'}];
 const HV_T={0:'Discover yourself again',1:'2027 unfolded',3:'The council',2:'Cosmic connections'};
 function homeHTML(X){const nm=(X.nm||X.f.name||'You').split(' ')[0].toUpperCase();let ring='';while(ring.length<96)ring+=nm+' ✦ ';
  const tags=heroTags(X).slice(0,6),TD=['f','m','f','b','m','b'];
