@@ -1661,6 +1661,8 @@ body.mv-full #meBox section.hm{margin-top:22px}
 .wr-two>div{text-align:center}
 .lk-av{width:38px!important;height:38px!important;margin:0 0 6px;border-radius:50%;overflow:hidden}
 .av{overflow:hidden;border-radius:50%}
+/* v77 */
+.it-g .it-av{width:26px!important;height:26px!important;flex:none;margin-top:1px}
 </style>
 </head>
 <body>
@@ -3359,7 +3361,7 @@ const CE2W=[2,0,1,1,3];// Chinese element -> nearest of the four: Wood~Air, Fire
 const CE2AIM=['k','d','a','d','m'];// Wood growth, Fire propriety, Earth trust, Metal righteousness, Water wisdom
 const norm=v=>{const s=v.reduce((a,b)=>a+b,0)||1;return v.map(x=>x/s)};
 const topI=v=>v.indexOf(Math.max(...v));
-const GK=['v','w','c','n'];
+const GK=['w','v','c','n'];
 
 function strandsOf(X){
  // 1 · made of
@@ -3525,7 +3527,7 @@ function openCeleb(X,i){const L=celebAll(X),c=L[i],S=$('areaSheet'),first=c.n,me
  const verdict=celebVerdict(c);
  S.innerHTML=`<div class="scr"><div class="rv-top"><button class="ib" id="arBack" aria-label="Back to Discover"><svg viewBox="0 0 22 22"><path d="M19 11H4M9 5l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="as-k">Celebrity star twin</span></div>
  <p class="ar-q">${esc(me)} and <span class="cel-nm">${esc(c.n)}</span></p><div class="cb-big"><span class="cel2-p lg" style="--p:${c.pct}"><b>${c.pct}%</b></span><div><h2 class="ar-h">${verdict}</h2><p class="as-sub">Born ${c.d} ${MON[c.m-1]} ${c.y}</p></div></div>
- <h4 class="it-h">How each guru scored you</h4><div class="it-gl">${GK.map(g=>`<div class="it-g on"><span class="as-dot" style="background:${GC[g]}"></span><div><b>${GURU4[g].n} · ${GURU4[g].sys} <em>${c.g[g]} / 25</em></b><span class="cb-bar"><i style="width:${c.g[g]*4}%;background:${GC[g]}"></i></span><p>${G[g]}</p></div></div>`).join('')}</div>
+ <h4 class="it-h">How each guru scored you</h4><div class="it-gl">${GK.map(g=>`<div class="it-g on">${avH({v:'p',w:'s',c:'m',n:'n'}[g],'av it-av')}<div><b>${GURU4[g].n} · ${GURU4[g].sys} <em>${c.g[g]} / 25</em></b><span class="cb-bar"><i style="width:${c.g[g]*4}%;background:${GC[g]}"></i></span><p>${G[g]}</p></div></div>`).join('')}</div>
  <h4 class="it-h">You'd agree on</h4><ul class="cb-l ok">${ag.slice(0,3).map(t=>`<li>${t}</li>`).join('')}</ul>
  <h4 class="it-h">You'd clash on</h4><ul class="cb-l no">${cl.slice(0,3).map(t=>`<li>${t}</li>`).join('')}</ul>
  <button class="it-next" id="arNext">${i<L.length-1?`<span><small>Next twin</small>${esc(L[i+1].n)}</span>`:'<span><small>Done</small>Back to Discover</span>'}<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h14M13 5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
@@ -3639,7 +3641,7 @@ function spRows(X,sel,lim){const sp=X.S8.spec.slice(0,lim||99),x=q=>(10+q*320).t
   if(sel=='all'&&r.ks.length>1)g+=`<rect x="${x(r.mn)}" y="5" width="${Math.max(2,x(r.mx)-x(r.mn)).toFixed(1)}" height="12" rx="6" fill="currentColor" opacity=".14"/>`;
   if(has){g+=`<rect x="${Math.min(+x(p),170)}" y="9" width="${Math.abs(x(p)-170).toFixed(1)}" height="4" rx="2" fill="#EE9A4A"/>`;
    if(sel!='all')r.ks.filter(k=>k!=sel).forEach(k=>g+=`<circle cx="${x(r.g[k])}" cy="11" r="4" fill="${GC[k]}" opacity=".55"/>`);
-   g+=`<circle cx="${x(p)}" cy="11" r="8" fill="${sel=='all'?'#F3EBDD':GC[sel]}"/>`}
+   g+=`<rect x="${(+x(p)-1.3).toFixed(1)}" y="5" width="2.6" height="12" rx="1.3" fill="${sel=='all'?'#EE9A4A':GC[sel]}"/>`}
   g+='</svg>';
   return`<div class="sp-r${has?'':' off'}" aria-label="${has?spWord(p,r.a,r.b):'No view from '+GURU4[sel].n}"><div class="sp-lb"><span class="${has&&p<.5?'on':''}">${r.a}</span><span class="${has&&p>.5?'on':''}">${r.b}</span></div><div class="sp-tr">${g}</div></div>`}).join('')}
 function spViz(X,sel,lim){const i=ELS.findIndex(e=>e[0]==sel),n=X.S8.spec.length;
@@ -3788,7 +3790,7 @@ function openItem(X,k){const I=itemsOf(X),it=I[k],S=$('areaSheet'),V=vGet(X),ord
  S.innerHTML=`<div class="scr"><div class="rv-top"><button class="ib" id="arBack" aria-label="Back to Discover"><svg viewBox="0 0 22 22"><path d="M19 11H4M9 5l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="as-k">${it.k}</span></div>
  <p class="ar-q">${it.q}</p><h2 class="ar-h">${it.st}</h2><p class="as-sub" style="font-size:15px">${it.sub}</p>${it.viz||''}
  ${voteHTML('d'+k,V['d'+k])}${k=='cel'||k=='age'?'':`<details class="it-agree"><summary>${agreeHTML(it.gs)}<svg viewBox="0 0 22 22" aria-hidden="true"><path d="m6 8 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary>${it.why?`<p class="it-why">${it.why}</p>`:''}</details>`}
- ${it.g?`<h4 class="it-h">What each guru says</h4><div class="it-gl">${GK.filter(g=>it.g[g]).map(g=>`<div class="it-g${it.gs.includes(g)?' on':''}"><span class="as-dot" style="background:${GC[g]}"></span><div><b>${GURU4[g].n} · ${GURU4[g].sys}${it.gs.includes(g)?' <em>agrees</em>':''}</b><p>${it.g[g]}</p></div></div>`).join('')}</div>`:''}
+ ${it.g?`<h4 class="it-h">What each guru says</h4><div class="it-gl">${GK.filter(g=>it.g[g]).map(g=>`<div class="it-g${it.gs.includes(g)?' on':''}">${avH({v:'p',w:'s',c:'m',n:'n'}[g],'av it-av')}<div><b>${GURU4[g].n} · ${GURU4[g].sys}${it.gs.includes(g)?' <em>agrees</em>':''}</b><p>${it.g[g]}</p></div></div>`).join('')}</div>`:''}
  ${it.why&&(k=='age'||k=='cel')?`<h4 class="it-h">How we worked it out</h4><p class="it-why">${it.why}</p>`:''}
  <button class="it-next" id="arNext">${i<order.length-1?`<span><small>Next</small>${I[order[i+1]].k}</span>`:'<span><small>Done</small>Back to Discover</span>'}<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h14M13 5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
  S.style.background=itemBg(it,k);S.style.setProperty('--sheet',itemBg(it,k));S.hidden=false;S.scrollTop=0;document.body.style.overflow='hidden';wireVotes(S,X);
@@ -3879,10 +3881,10 @@ function intro8(work){const reduce=matchMedia('(prefers-reduced-motion: reduce)'
  if(reduce){setTimeout(work,400);return}
  const R=56,C=[195,330],L=[['w','Western','Stella',150,1,'#C9D8E0'],['v','Vedic','Pandit-ji',258,-1,'#F3D9C4'],['c','Chinese zodiac','Auntie Mei',366,1,'#F7C9CF'],['n','Numerology','Numi',474,-1,'#E9B7D3']];
  const POS={v:[188,250],w:[276,300],c:[214,392],n:[116,320]},a=R*.7071;
- const disc=k=>`<circle r="${R}" fill="${k=='v'?'#E3A06C':k=='w'?'#455A68':k=='n'?'#7A3A5E':'url(#i8c)'}"/>${k=='v'?`<path d="M${a} ${-a}A${R} ${R} 0 0 1 ${-a} ${a}Z" fill="#B9533F"/>`:''}<path d="${ringPath(0,0,R+8,4.5)}" fill="none" stroke="#fff" stroke-width=".7" opacity=".24"/><g class="i8ch" clip-path="url(#i8clip)">${guruSVG({v:'p',w:'s',c:'m',n:'n'}[k]).replace('<svg ',`<svg x="${-R}" y="${-R}" width="${2*R}" height="${2*R}" `)}</g>`;
+ const disc=k=>`<circle r="${R}" fill="${k=='v'?'#E3A06C':k=='w'?'#455A68':k=='n'?'#7A3A5E':'url(#i8c)'}"/>${k=='v'?`<path d="M${a} ${-a}A${R} ${R} 0 0 1 ${-a} ${a}Z" fill="#B9533F"/>`:''}<path d="${ringPath(0,0,R+8,4.5)}" fill="none" stroke="#fff" stroke-width=".7" opacity=".24"/><g class="i8ch" clip-path="url(#i8clip)">${guruSVG({v:'p',w:'s',c:'m',n:'n'}[k]).replace('<svg ',`<svg x="${-R*.8}" y="${-R*.8}" width="${1.6*R}" height="${1.6*R}" `)}</g>`;
  const el=document.createElement('div');el.id='i8';el.setAttribute('role','status');
  el.innerHTML=`<h2 class="i8t" id="i8t1">Meet the 4 gurus…</h2><h2 class="i8t" id="i8t2" aria-hidden="true">Analyzing your<br>Cosmic DNA…</h2>
- <svg class="i8s" viewBox="0 0 390 660" aria-hidden="true"><defs><clipPath id="i8clip"><circle r="${R}"/></clipPath><linearGradient id="i8c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DE5F5E"/><stop offset="1" stop-color="#E9985A"/></linearGradient><radialGradient id="i8bgg"><stop offset="0" stop-color="#EE9A4A" stop-opacity=".22"/><stop offset=".55" stop-color="#9B4D79" stop-opacity=".1"/><stop offset="1" stop-color="#181B27" stop-opacity="0"/></radialGradient></defs>
+ <svg class="i8s" viewBox="0 0 390 660" aria-hidden="true"><defs><clipPath id="i8clip"><circle r="${R*.8}"/></clipPath><linearGradient id="i8c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DE5F5E"/><stop offset="1" stop-color="#E9985A"/></linearGradient><radialGradient id="i8bgg"><stop offset="0" stop-color="#EE9A4A" stop-opacity=".22"/><stop offset=".55" stop-color="#9B4D79" stop-opacity=".1"/><stop offset="1" stop-color="#181B27" stop-opacity="0"/></radialGradient></defs>
  <g transform="translate(${C[0]-172} ${C[1]-167})"><g class="as-wheel i8bg" id="i8bg">${wheelBG('i8bg')}</g></g>
  <line id="i8ln" x1="195" y1="0" x2="195" y2="576" stroke="#F3EBDD" stroke-width="1.2" stroke-dasharray="576" stroke-dashoffset="576"/>
  <g id="i8orb">${L.map(([k])=>`<g class="i8d" id="i8d${k}" style="opacity:0">${disc(k)}</g>`).join('')}</g>
