@@ -4636,7 +4636,13 @@ function hvSpiral(X){spiralRun(document.querySelector('#homeV .hv-sp'),X)}
 function spiralRun(cv,X){if(!cv)return;const g=cv.getContext('2d'),W=640,C=W/2,K=300/158;
  let sd=(+X.f.d)*7919+(+X.f.m)*104729+(+X.f.y)*31;const r=()=>((sd=Math.imul(sd^sd>>>15,2246822507)+0x6d2b79f5|0)>>>0)/4294967296;
  const NS=[126,124,124,124,124,124,124,122,122,122,120,120,120,118,118,116,114,112,112,110,106,104,102,98,94,90];
- const COL=i=>i==0?'rgb(78,84,169)':i<6?'rgb(65,204,214)':i<12?'rgb(70,179,150)':'rgb(246,202,44)';
+ const ECOL=['rgb(246,202,44)','rgb(70,179,150)','rgb(65,204,214)','rgb(78,84,169)'];
+ const pct=X.S8.made.pct,tot=pct.reduce((a,b)=>a+b,0)||1,ord=[0,1,2,3].sort((a,b)=>pct[b]-pct[a]);
+ const VIS=15,cnt=ord.map(k=>pct[k]/tot*VIS),fl=cnt.map(Math.floor);let left=VIS-fl.reduce((a,b)=>a+b,0);
+ cnt.map((c,i)=>[c-fl[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(left>0){fl[i]++;left--}});
+ ord.forEach((k,i)=>{if(pct[k]>0&&fl[i]==0){const j=fl.indexOf(Math.max(...fl));fl[j]--;fl[i]=1}});
+ const seq=[];ord.forEach((k,i)=>{for(let n=0;n<fl[i];n++)seq.push(ECOL[k])});
+ const COL=i=>i<VIS?seq[VIS-1-i]:ECOL[ord[0]];
  const base=(-101+r()*0)*Math.PI/180+r()*6.283,RG=[];
  for(let i=0;i<26;i++){const rad=157.5*Math.pow(.9,i)*K,smax=7.1*Math.pow(.9,i),n=NS[i],h=n/2,dots=[];
   for(let j=0;j<n;j++){const f=(j%h)/h;dots.push([j/n*6.283,(smax*(1-f)+.2*f)/2*K])}
