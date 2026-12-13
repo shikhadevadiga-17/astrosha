@@ -1784,6 +1784,17 @@ body[data-mv="manual"]{overscroll-behavior:none}
 .sitx .sd-why summary{color:rgba(243,238,230,.75)}
 html,body{overflow-x:clip}
 .hmd{overflow-x:clip;overflow-clip-margin:0;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%)}
+/* v83 */
+.sg2-c{background:var(--bx)!important;border:1px solid rgba(255,255,255,.08)!important;overflow:hidden}
+.sg2-c::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 88% 10%,transparent 0 10px,rgba(255,255,255,.04) 10px 11px);pointer-events:none}
+.sg2-ic{width:44px;height:44px}
+.sg2-ic svg{width:22px;height:22px;fill:none;stroke:#f3eee6;stroke-width:1.5}
+.sg2-c .sg2-t{color:rgba(243,238,230,.78)!important}
+.hmd-c .hmd-ic svg path{fill:none}
+.hm-who{cursor:pointer}
+.hm-who .sit-av{box-shadow:0 0 0 2px var(--bx)}
+.hmd-c .hmd-b{padding-bottom:12px}
+.hmd-ic,.sg2-ic{color:#f3eee6}
 </style>
 </head>
 <body>
@@ -4175,7 +4186,7 @@ function sitRender(X){const box=$('sitBox');if(!box)return;const mine=fbMine(X);
  if(sitView=='stack'){box.innerHTML=`<div class="ss-top sd-tg">${tog}</div><div class="hmd sitd" id="sitD"></div>`;sitDeck(X,$('sitD'),D)
  }else{
   box.innerHTML=`<div class="ss-top">${score}${tog}</div><div class="sg2">${STOP.map(([id,t,q],i)=>{const d=D[i],g=sysG(d.p.sys),r=d.r,best=r.v==null?null:Math.max(r.v,r.a??-1),txt=d.showAlt&&r.v===0?d.a:d.p;
-   return`<button class="sg2-c" data-sd="${i}" style="--sc:${DISCC[g][1]}">${sitIco(i,g)}${best!=null?`<span class="bdg b${best}" aria-label="${['Missed','Sometimes','That\'s me'][best]}">${['✕','~','✓'][best]}</span>`:''}<b>${t}</b><span class="sg2-t">${sitMode==3?esc(q):esc(first1(RT[txt.t][txt.i][sitMode]))}</span></button>`}).join('')}</div>`;
+   return`<button class="sg2-c" data-sd="${i}" style="--sc:${DISCC[g][1]};--bx:${SITBG(g)}"><span class="hmd-ic sg2-ic">${sIco(i)}</span>${best!=null?`<span class="bdg b${best}" aria-label="${['Missed','Sometimes','That\'s me'][best]}">${['✕','~','✓'][best]}</span>`:''}<b>${t}</b><span class="sg2-t">${sitMode==3?esc(q):esc(first1(RT[txt.t][txt.i][sitMode]))}</span></button>`}).join('')}</div>`;
   box.querySelectorAll('[data-sd]').forEach(b=>b.onclick=()=>sitDetail(X,+b.dataset.sd));
  }
  box.querySelectorAll('[data-sview]').forEach(b=>b.onclick=()=>{sitView=b.dataset.sview;sitRender(X)});
@@ -4837,7 +4848,7 @@ const HM_IC={sup:'M13 2 4 14h7l-1 8 9-12h-7z',kry:'M12 2l6 7-6 13-6-13zM6 9h12M9
 const hmSv=(d,c)=>`<svg viewBox="0 0 24 24" aria-hidden="true"${c?` class="${c}"`:''}><path d="${d}"/></svg>`;
 function hmDeck(X,box,I){const W=$('hmd')||box.querySelector('.hmd');if(!W)return;const K=SHELVES[1][2],N=K.length;hmCur=Math.max(0,Math.min(N-1,hmCur));
  const VC=['#9CC9A0','#E8B86A','#E58A8A'];
- W.innerHTML=`<div class="hmd-st" id="hmdSt">${K.map((k,i)=>{const it=I[k];return`<article class="hmd-c" data-i="${i}" style="--bx:${itemBg(it,k)}" tabindex="-1" aria-label="${esc(it.k)}"><div class="hmd-h"><span class="hmd-ic">${hmSv(HM_IC[k]||HM_IC.sup)}</span><span><small>${i+1} of ${N}<span class="hmd-v"></span></small><b>${it.k}</b><span class="hmd-q">${it.q}</span></span><span class="hmd-go" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M4 11h14M13 5l6 6-6 6"/></svg></span></div><div class="hmd-b"><h4>${it.st}</h4><p class="hmd-s">${it.sub}</p></div></article>`}).join('')}</div>
+ W.innerHTML=`<div class="hmd-st" id="hmdSt">${K.map((k,i)=>{const it=I[k];return`<article class="hmd-c" data-i="${i}" style="--bx:${itemBg(it,k)}" tabindex="-1" aria-label="${esc(it.k)}"><div class="hmd-h"><span class="hmd-ic">${hmSv(HM_IC[k]||HM_IC.sup)}</span><span><small>${i+1} of ${N}<span class="hmd-v"></span></small><b>${it.k}</b><span class="hmd-q">${it.q}</span></span></div><div class="hmd-b"><h4>${it.st}</h4><p class="hmd-s">${it.sub}</p></div><div class="sit-who hm-who">${it.gs&&it.gs.length&&k!='cel'&&k!='age'?`${sitPort(it.gs)}<span>${it.gs.length==4?'All 4 gurus see it this way':it.gs.length+' of 4 gurus see it this way'}</span>`:'<span>See the details</span>'}<span class="hmd-go"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h14M13 5l6 6-6 6"/></svg></span></div></article>`}).join('')}</div>
  <div class="hmd-strip" id="hmdStrip" role="tablist" aria-label="Manual lines">${K.map((k,i)=>`<button type="button" class="hmd-si" data-i="${i}" aria-label="${esc(I[k].k)}">${hmSv(HM_IC[k]||HM_IC.sup)}<i></i></button>`).join('')}</div>
  <p class="hmd-ask">Help us understand if we got this right</p>
  <div class="hmd-z" id="hmdZ">${VOTES.map((l,i)=>`<button type="button" class="hmd-p" data-v="${i}" style="--vc:${VC[i]}"><span>${VICO[i]}</span><b>${l}</b><small></small></button>`).join('')}</div>`;
@@ -4878,7 +4889,7 @@ function sitDeck(X,W,D){const N=STOP.length,VC=['#9CC9A0','#E8B86A','#E58A8A'];s
  D.forEach((d,i)=>{if(best(d.r)!=null)sitFlip.add(i)});
  const arr='<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h14M13 5l6 6-6 6"/></svg>';
  const card=(i)=>{const[id,t,qq]=STOP[i],d=D[i],g=sysG(d.p.sys),w=sitTarget(d),q=w=='a'?d.a:d.p,gs=w=='a'?d.ga:d.gp,b=best(d.r);
-  const hd=(back)=>`<div class="hmd-h"><span class="hmd-ic sit-ic">${discH(g,sIco(i),'sm')}</span><span><small>${i+1} of ${N}${back&&b!=null?`<span class="hmd-v"><em style="background:${VC[2-b]}">${VICO[2-b]}</em></span>`:''}</small><b>${t}</b>${back?`<span class="hmd-q">${qq}</span>`:''}</span></div>`;
+  const hd=(back)=>`<div class="hmd-h"><span class="hmd-ic">${sIco(i)}</span><span><small>${i+1} of ${N}${back&&b!=null?`<span class="hmd-v"><em style="background:${VC[2-b]}">${VICO[2-b]}</em></span>`:''}</small><b>${t}</b>${back?`<span class="hmd-q">${qq}</span>`:''}</span></div>`;
   return`<article class="hmd-c sit-c${sitFlip.has(i)?' fl':''}" data-i="${i}" style="--bx:${SITBG(g)}" aria-label="${esc(t)}"><div class="sit-in">
   <div class="sit-f">${hd(0)}<p class="sit-big">${qq}</p><p class="sit-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4h-4"/></svg>Tap to reveal</p></div>
   <div class="sit-f sit-b">${hd(1)}<div class="hmd-b">${w=='a'?`<small class="sit-k">Second opinion</small>`:''}<h4>${sTxt(id,q)}</h4></div>
