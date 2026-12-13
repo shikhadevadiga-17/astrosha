@@ -1859,6 +1859,12 @@ body[data-mv="bc"] .ch-n{margin:8px 0 4px}
 body[data-mv="bc"] .dsc{margin-top:10px}
 .bc-tip{padding:8px 12px}
 .bc-tip b{font-size:13.5px}
+.bc-dial{position:relative}
+.bc-i{all:unset;cursor:pointer;position:absolute;right:2px;top:2px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);z-index:1}
+.bc-i svg{width:18px;height:18px;fill:none;stroke:#f3eee6;stroke-width:1.6;stroke-linecap:round}
+.bc-i:focus-visible{outline:2px solid #F08A3C}
+.bc-pn.bc-ex p{margin-top:6px;font-size:13.5px}
+.bc-k{font-weight:600;color:var(--k)}
 </style>
 </head>
 <body>
@@ -5017,7 +5023,7 @@ const BC_MSG={
  18:{t:'Wind-down hours',V:'Slow the pace: a calm evening is what recharges you most.',P:'Cool off: time near water or a walk helps you let go of the day.',K:'Keep the evening light and moving: music and something new beat the sofa.'},
  22:{t:'Rest and repair',V:'Your body digests the day. Be asleep early; your nerves will thank you.',P:'Your fire turns to repair. Late-night work feels easy now but costs you tomorrow.',K:'Deep rest comes easily. Just don\'t oversleep the morning.'},
  2:{t:'Dream hours',V:'The lightest sleep, when your mind is busiest. Rising near the end feels easiest.',P:'Light sleep. Rising near the end of this window sets you up for your best hours.',K:'Light sleep. Waking before 6 keeps the morning heaviness away.'}};
-let bcSel=null,bcTimer=0;
+let bcSel=null,bcTimer=0,bcInfo=false;
 function bcRender(X){const B=$('bcl');if(!B)return;const me=X.dosha,c=BC_D[me].c,cx=160,cy=160;
  const ang=h=>-Math.PI/2+h/24*2*Math.PI,pt=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
  const arc=(r,a0,a1)=>{const[x0,y0]=pt(r,a0),[x1,y1]=pt(r,a1);return`M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`};
@@ -5033,9 +5039,11 @@ function bcRender(X){const B=$('bcl');if(!B)return;const me=X.dosha,c=BC_D[me].c
  const fmt=x=>`${(x%12)||12} ${x%24<12?'am':'pm'}`;let pnl,pc;
  if(bcSel&&bcSel[0]=='t'){const i=+bcSel.slice(1),th=BC_T[me][i],w=BC_W.find(w=>((th-w[0]+24)%24)<4);pnl=`<small>${BC_TL[i]} · around ${fmt(Math.floor(th))} · ${BC_D[w[1]].n} time</small><b>${BC_TX[me][i]}</b><p>${BC_MSG[w[0]][me]}</p>`;pc=BC_D[w[1]].c}
  else{const w=bcSel?BC_W[+bcSel.slice(1)]:cur,m=BC_MSG[w[0]];pnl=`<small>${bcSel?'':'Right now · '}${fmt(w[0])} to ${fmt(w[0]+4)} · ${BC_D[w[1]].n} time</small><b>${w[1]==me?'Your hours':m.t}</b><p>${m[me]}</p>`;pc=BC_D[w[1]].c}
- B.innerHTML=`<svg viewBox="0 0 320 320" class="bc-svg" role="img" aria-label="Your body clock: the day in six dosha windows">${s}</svg><div class="bc-pn" style="--pc:${pc}">${pnl}</div>
+ const nm=BC_D[me].n;if(bcInfo){pnl=`<small>How to read your clock</small><p>Ayurveda splits every day into six four-hour windows, and they are the same for everyone: <span class="bc-k" style="--k:${BC_D.K.c}">Kapha</span> 6 to 10, <span class="bc-k" style="--k:${BC_D.P.c}">Pitta</span> 10 to 2 and <span class="bc-k" style="--k:${BC_D.V.c}">Vata</span> 2 to 6, once in the day and once at night. The orange hand is the time right now.</p><p>What changes is you. You're ${nm}, so the ${nm} windows are drawn brighter: those are the hours you feel most. In every other window, the note here tells you how that time of day lands for a ${nm} person, so the same hour reads differently for each of your family.</p><p>The numbered dots show when your tips work best: 1 your best time of day, 2 food, 3 recharge. Tap any window or dot to read it.</p>`;pc='#8E86E0'}
+ B.innerHTML=`<div class="bc-dial"><button type="button" class="bc-i" id="bcI" aria-label="${bcInfo?'Close the explanation':'How to read the clock'}" aria-expanded="${bcInfo}">${bcInfo?'<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M6 6l10 10M16 6 6 16"/></svg>':'<svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5"/><path d="M11 10v5.5"/><circle cx="11" cy="7" r=".6"/></svg>'}</button><svg viewBox="0 0 320 320" class="bc-svg" role="img" aria-label="Your body clock: the day in six dosha windows">${s}</svg></div><div class="bc-pn${bcInfo?' bc-ex':''}" style="--pc:${pc}">${pnl}</div>
  <div class="bc-tips">${BC_TL.map((t,i)=>`<button type="button" class="bc-tip${bcSel=='t'+i?' sel':''}" data-bk="t${i}"><i>${i+1}</i><span><small>${t}</small><b>${BC_TX[me][i]}</b></span></button>`).join('')}</div>`;
- B.querySelectorAll('[data-bk]').forEach(g=>g.onclick=()=>{bcSel=bcSel==g.dataset.bk?null:g.dataset.bk;bcRender(X)});
+ B.querySelectorAll('[data-bk]').forEach(g=>g.onclick=()=>{bcInfo=false;bcSel=bcSel==g.dataset.bk?null:g.dataset.bk;bcRender(X)});
+ $('bcI').onclick=()=>{bcInfo=!bcInfo;bcRender(X);$('bcI').focus()};
  clearInterval(bcTimer);bcTimer=setInterval(()=>{if(!bcSel&&B.getClientRects().length)bcRender(X)},60000)}
 /*ENDRINGS*/
 }
