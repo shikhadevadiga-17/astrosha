@@ -1667,6 +1667,46 @@ body.mv-full #meBox section.hm{margin-top:22px}
 .wr-why summary{color:rgba(225,219,236,.72)!important;font-size:13.5px!important;font-weight:600!important;gap:10px!important}
 .wr-why summary::after{width:6px!important;height:6px!important;border-right-width:1.5px!important;border-bottom-width:1.5px!important;opacity:.8}
 .wr-why p{font-size:14px!important}
+/* v79: manual deck */
+.hmd{margin-top:6px;user-select:none;-webkit-user-select:none}
+.hmd-top{display:flex;justify-content:flex-end;font-size:12.5px;color:rgba(225,219,236,.65);margin:0 2px 10px}
+.hmd-top b{color:#f3eee6;font-weight:600}
+.hmd-st{position:relative;height:min(470px,62vh);overflow:visible;touch-action:pan-y}
+.hmd-c{position:absolute;left:9%;top:0;width:82%;height:100%;box-sizing:border-box;border-radius:24px;padding:20px 20px 16px;background:var(--bx);border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s;cursor:grab;touch-action:pan-y}
+.hmd-c::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 88% 10%,transparent 0 10px,rgba(255,255,255,.045) 10px 11px);pointer-events:none}
+.hmd-c.drag{cursor:grabbing}
+.hmd-h{display:flex;align-items:center;gap:12px;position:relative}
+.hmd-h>span:nth-child(2){flex:1;min-width:0}
+.hmd-h small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,238,230,.6)}
+.hmd-h b{display:block;font-size:17px;font-weight:600;line-height:1.2;color:#f3eee6;margin-top:2px}
+.hmd-ic{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1)}
+.hmd-ic svg{width:26px;height:26px;fill:none;stroke:#f3eee6;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hmd-v em{width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
+.hmd-v svg{width:14px;height:14px;fill:none;stroke:#1b1a28;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hmd-b{margin-top:auto;margin-bottom:auto;padding-top:18px;position:relative}
+.hmd-q{font-size:14px;color:rgba(243,238,230,.68);margin:0 0 8px}
+.hmd-b h4{font-size:clamp(23px,6.6vw,28px);font-weight:600;line-height:1.18;color:#f3eee6;margin:0 0 12px;letter-spacing:-.01em}
+.hmd-s{font-size:14.5px;line-height:1.5;color:rgba(243,238,230,.8);margin:0}
+.hmd-more{display:flex;justify-content:flex-end;align-items:center;gap:6px;font-size:12.5px;color:rgba(243,238,230,.75);margin:0;border-top:1px solid rgba(255,255,255,.1);padding-top:11px;position:relative}
+.hmd-more svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hmd-strip{display:flex;gap:9px;overflow-x:auto;padding:16px 4px 6px;scrollbar-width:none;scroll-snap-type:x proximity}
+.hmd-strip::-webkit-scrollbar{display:none}
+.hmd-si{all:unset;flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);position:relative;cursor:pointer;scroll-snap-align:center}
+.hmd-si svg{width:20px;height:20px;fill:none;stroke:rgba(243,238,230,.75);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hmd-si.cur{border-color:#F08A3C;background:rgba(240,138,60,.14)}
+.hmd-si:focus-visible{outline:2px solid #F08A3C;outline-offset:2px}
+.hmd-si i{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center}
+.hmd-si i svg{width:10px;height:10px;stroke:#1b1a28;stroke-width:2.6}
+.hmd-ask{text-align:center;font-size:13px;color:rgba(225,219,236,.72);margin:12px 0 12px}
+.hmd-z{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-bottom:10px}
+.hmd-p{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.hmd-p span{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--vc);box-shadow:0 0 0 6px color-mix(in srgb,var(--vc) 14%,transparent);transition:transform .2s,box-shadow .2s}
+.hmd-p span svg{width:24px;height:24px;fill:none;stroke:#1b1a28;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hmd-p b{font-size:13px;font-weight:600;color:#f3eee6}
+.hmd-p small{font-size:11.5px;color:rgba(243,238,230,.55);margin-top:-4px}
+.hmd-p.hot span{transform:scale(1.14);box-shadow:0 0 0 10px color-mix(in srgb,var(--vc) 24%,transparent)}
+.hmd-p:focus-visible span{outline:2px solid #f3eee6;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.hmd-c{transition:none}}
 </style>
 </head>
 <body>
@@ -3815,10 +3855,10 @@ function meRender(X){const box=$('meBox');if(!box)return;const I=itemsOf(X),S=X.
  const shelf=([t,s,ks],h)=>`<section class="dz-shelf"><${h}>${t}</${h}><p class="as-sub">${s}</p><div class="dz-row">${ks.map(tile).join('')}</div></section>`;
  const mine=fbMine(X),rated=STOP.filter(([id])=>mine[id]&&mine[id].v!=null).length;
  const row=k=>{const it=I[k],sn=seen.includes('d'+k);return`<button class="hm-r${sn||hmOpen.has(k)?' peek':''}" data-it="${k}" style="--c:${it.col};--bx:${itemBg(it,k)}"><span class="hm-t"><b>${it.k}</b><span class="hm-q">${it.q}</span><span class="hm-x"><span><em>${it.st}</em><span class="hm-d"><span><small>${it.sub}</small></span></span></span></span></span><span class="hm-s">${V['d'+k]?vSym(V['d'+k]):sn?'':'<i>New</i>'}</span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="m8 4 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>`};
- box.innerHTML=`<section class="hm"><div class="hm-h"><h3>Your human manual</h3></div><div class="hm-l">${SHELVES[1][2].map(row).join('')}</div><p class="note hm-w">Warranty: lifetime, with regular snacks and appreciation. ${WARR[X.tm]}</p></section>
+ box.innerHTML=`<section class="hm"><div class="hm-h"><h3>Your human manual</h3></div><div class="hmd" id="hmd"></div><p class="note hm-w">Warranty: lifetime, with regular snacks and appreciation. ${WARR[X.tm]}</p></section>
  <div class="as-card me-unl"><h3>Lucky stuff</h3>${n>=3?luckyHTML(X):`<p class="as-sub lk">Open ${3-n} more line${3-n==1?'':'s'} of your manual to unlock four lucky colours, days and numbers.</p>`}</div>${celebListHTML(X)}`;
  box.querySelectorAll('[data-celeb]').forEach(b=>b.onclick=()=>openCeleb(X,+b.dataset.celeb));
- hmWire(box);
+ hmDeck(X,box,I);
  fpRender(X,I,seen,dnaN);
  box.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>{const k=b.dataset.it;if(b.classList.contains('hm-r'))morphOpen(b,itemBg(I[k],k),()=>openItem(X,k));else openItem(X,k)});
 
@@ -4723,6 +4763,43 @@ function hvMorph(X,SA,TA,ttl,bg,isL){const H=$('homeV');if(!H)return;const reduc
  if(isL&&TA&&TB&&ttl&&h1){const tt=h1.cloneNode(true);const cs=getComputedStyle(h1);tt.style.cssText=`position:fixed;z-index:61;margin:0;left:${TB.left}px;top:${TB.top}px;width:${TB.width}px;transform-origin:50% 0;pointer-events:none;font:${cs.font};color:${cs.color};text-align:center;letter-spacing:${cs.letterSpacing}`;document.body.append(tt);
   h1.style.opacity=0;const k=TA.height/TB.height;
   tt.animate([{transform:`translate(${TA.left+TA.width/2-(TB.left+TB.width/2)}px,${TA.top-TB.top}px) scale(${k})`},{transform:'none'}],{duration:T,easing:E,fill:'forwards'}).onfinish=()=>{h1.style.opacity='';requestAnimationFrame(()=>tt.remove())}}}
+
+// ===== v79: Human manual as a card deck: swipe between cards, drag down to sort, tap for details =====
+let hmCur=0;
+const HM_IC={sup:'M13 2 4 14h7l-1 8 9-12h-7z',kry:'M12 2l6 7-6 13-6-13zM6 9h12M9.5 9 12 22M14.5 9 12 22',vil:'M3 8c3-2.5 15-2.5 18 0 0 6.5-3.5 9.5-9 9.5S3 14.5 3 8zM8 10.5l2.5 1M16 10.5l-2.5 1',love:'M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z',tox:'M9 3h6M10 3v5.5l-5 8.5a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 17l-5-8.5V3M7.5 14h9',tal:'M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M17.7 6.3l-2.8 2.8M9.1 14.9l-2.8 2.8',mono:'M4 5h16v10.5H9.5L5 19.5V15.5H4zM8 9.5h8M8 12.5h5',wat:'M12 3.5 21.5 20h-19zM12 10v5M12 17.6v.4',con:'M12 3a9 9 0 1 0 0 18 4.5 4.5 0 0 1 0-9 4.5 4.5 0 0 0 0-9zM12 3a9 9 0 0 1 0 18',ego:'M15.5 3.5A8.5 8.5 0 1 0 20.5 16 7 7 0 0 1 15.5 3.5zM18 6.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z',age:'M6 3h12M6 21h12M7 3c0 5.5 10 6 10 9s-10 3.5-10 9M17 3c0 5.5-10 6-10 9s10 3.5 10 9'};
+const hmSv=(d,c)=>`<svg viewBox="0 0 24 24" aria-hidden="true"${c?` class="${c}"`:''}><path d="${d}"/></svg>`;
+function hmDeck(X,box,I){const W=$('hmd')||box.querySelector('.hmd');if(!W)return;const K=SHELVES[1][2],N=K.length;hmCur=Math.max(0,Math.min(N-1,hmCur));
+ const VC=['#9CC9A0','#E8B86A','#E58A8A'];
+ W.innerHTML=`<div class="hmd-top"><span><b id="hmdN">0</b> of ${N} sorted</span></div><div class="hmd-st" id="hmdSt">${K.map((k,i)=>{const it=I[k];return`<article class="hmd-c" data-i="${i}" style="--bx:${itemBg(it,k)}" tabindex="-1" aria-label="${esc(it.k)}"><div class="hmd-h"><span class="hmd-ic">${hmSv(HM_IC[k]||HM_IC.sup)}</span><span><small>${i+1} of ${N}</small><b>${it.k}</b></span><span class="hmd-v"></span></div><div class="hmd-b"><p class="hmd-q">${it.q}</p><h4>${it.st}</h4><p class="hmd-s">${it.sub}</p></div><p class="hmd-more">Tap for details <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h14M13 5l6 6-6 6"/></svg></p></article>`}).join('')}</div>
+ <div class="hmd-strip" id="hmdStrip" role="tablist" aria-label="Manual lines">${K.map((k,i)=>`<button type="button" class="hmd-si" data-i="${i}" aria-label="${esc(I[k].k)}">${hmSv(HM_IC[k]||HM_IC.sup)}<i></i></button>`).join('')}</div>
+ <p class="hmd-ask">Help us understand if we got this right</p>
+ <div class="hmd-z" id="hmdZ">${VOTES.map((l,i)=>`<button type="button" class="hmd-p" data-v="${i}" style="--vc:${VC[i]}"><span>${VICO[i]}</span><b>${l}</b><small></small></button>`).join('')}</div>`;
+ const st=$('hmdSt'),cards=[...st.children],strip=$('hmdStrip'),piles=[...$('hmdZ').children];
+ const paint=()=>{const V=vGet(X);let n=0;K.forEach((k,i)=>{const v=V['d'+k],vi=VOTES.indexOf(v);if(vi>=0)n++;const b=strip.children[i].querySelector('i');b.style.background=vi>=0?VC[vi]:'';b.innerHTML=vi>=0?VICO[vi]:'';strip.children[i].classList.toggle('done',vi>=0);cards[i].querySelector('.hmd-v').innerHTML=vi>=0?`<em style="background:${VC[vi]}">${VICO[vi]}</em>`:''});
+  $('hmdN').textContent=n;piles.forEach((p,i)=>p.querySelector('small').textContent=K.filter(k=>V['d'+k]==VOTES[i]).length)};
+ const lay=(dx=0,anim=true)=>{const w=cards[0].offsetWidth+14;cards.forEach((c,i)=>{const o=i-hmCur;c.style.transition=anim?'':'none';c.style.transform=`translateX(${o*w+dx}px) scale(${o?0.9:1})`;c.style.opacity=Math.abs(o)>1?0:o?.45:1;c.style.pointerEvents=o?'none':'';c.style.zIndex=o?1:2});
+  [...strip.children].forEach((b,i)=>b.classList.toggle('cur',i==hmCur));const sb=strip.children[hmCur];if(sb)strip.scrollTo({left:sb.offsetLeft-strip.clientWidth/2+sb.offsetWidth/2,behavior:anim?'smooth':'auto'})};
+ const go=i=>{hmCur=Math.max(0,Math.min(N-1,i));lay()};
+ strip.onclick=e=>{const b=e.target.closest('.hmd-si');if(b)go(+b.dataset.i)};
+ const vote=(vi)=>{const k=K[hmCur],V=vGet(X);V['d'+k]=VOTES[vi];vSet(X,V);seenAdd(X,'d'+k);paint();piles[vi].animate([{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:350})};
+ piles.forEach((p,i)=>p.onclick=()=>{vote(i);setTimeout(()=>go(hmCur+1),250)});
+ const pileAt=(x,y)=>piles.find(p=>{const r=p.getBoundingClientRect();return x>=r.left-8&&x<=r.right+8&&y>=r.top-50&&y<=r.bottom+12});
+ cards.forEach(c=>{let sx,sy,dx=0,dy=0,down=false,mode=null;
+  c.addEventListener('pointerdown',e=>{if(+c.dataset.i!==hmCur)return;down=true;mode=null;sx=e.clientX;sy=e.clientY;dx=dy=0});
+  c.addEventListener('pointermove',e=>{if(!down)return;dx=e.clientX-sx;dy=e.clientY-sy;
+   if(!mode&&Math.hypot(dx,dy)>8){mode=Math.abs(dx)>Math.abs(dy)*1.1?'h':dy>0?'v':null;if(mode){try{c.setPointerCapture(e.pointerId)}catch(_){}c.classList.add('drag')}else{down=false;return}}
+   if(mode=='h'){e.preventDefault();lay(dx,false)}
+   if(mode=='v'){e.preventDefault();c.style.transition='none';c.style.transform=`translate(${dx}px,${dy}px) rotate(${dx*.04}deg) scale(.86)`;const p=pileAt(e.clientX,e.clientY);piles.forEach(q=>q.classList.toggle('hot',q===p))}});
+  const end=e=>{if(!down)return;down=false;c.classList.remove('drag');
+   if(!mode){const k=K[hmCur];morphOpen(c,itemBg(I[k],k),()=>openItem(X,k));return}
+   if(mode=='h'){const w=c.offsetWidth*.22;go(dx<-w?hmCur+1:dx>w?hmCur-1:hmCur);return}
+   const p=pileAt(e.clientX,e.clientY);piles.forEach(q=>q.classList.remove('hot'));
+   if(p){const pr=p.getBoundingClientRect(),cr=c.getBoundingClientRect();c.style.transition='transform .35s cubic-bezier(.4,0,.2,1),opacity .35s';c.style.transform=`translate(${dx+pr.left+pr.width/2-(cr.left+cr.width/2)}px,${dy+pr.top+pr.height/2-(cr.top+cr.height/2)}px) scale(.1)`;c.style.opacity=0;vote(+p.dataset.v);setTimeout(()=>{lay(0,false);go(hmCur+1)},360)}
+   else lay()};
+  c.addEventListener('pointerup',end);c.addEventListener('pointercancel',()=>{down=false;c.classList.remove('drag');lay()});
+  c.addEventListener('keydown',e=>{if(e.key=='Enter'){const k=K[hmCur];openItem(X,k)}})});
+ W.addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(hmCur+1);if(e.key=='ArrowLeft')go(hmCur-1)});
+ paint();requestAnimationFrame(()=>lay(0,false));let lw=0;try{new ResizeObserver(()=>{const w=cards[0].offsetWidth;if(w&&w!==lw){lw=w;lay(0,false)}}).observe(st)}catch(_){}}
 /*ENDRINGS*/
 }
 
