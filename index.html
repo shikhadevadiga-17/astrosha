@@ -3620,7 +3620,7 @@ function yearHTML(X){const f=X.f,py=X.py,mv=MOVIE[py],jA=(4-X.wsI+12)%12,jB=(5-X
  const jh=(4-X.wsI+12)%12,st=stageOf(X),hi=[['Luck lands in',`${capF(HOUSEW[jh])}`,'Stella · Jupiter','w'],['Your focus',['School, friendships and finding your thing','Career, love and big decisions','Work, home and family life','Family, health and the things you love'][st],`At ${ageOf(X)+1}`,'n'],['Your long chapter',`${PN[X.md]}: ${DM[X.md]}`,'Pandit-ji · dasha','v'],['Your animal\'s year',CH27[X.cA],'Auntie Mei · Fire Goat','c']];
  return`<div class="dh"><h1 class="dh-n">2027</h1><p class="dh-t">Your year ahead, read by all four gurus</p></div>${yearHero(X)}
  ${chipRow('yrSeg',['Overview','At a glance','Life compass','Survival kit','From the future','Today','Playlist'],0,'dsub')}
- <div data-yp="0">${y27Over(X)}<div class="yr-vote"><p class="ar-q">Sound like your year?</p>${(X.VI=X.VI||{},X.VI.y27={gs:['v','w','c','n']},voteHTML('y27',vGet(X).y27))}</div></div>
+ <div data-yp="0">${y27Over(X)}</div>
  <div data-yp="1" hidden>${y27Story(X)}<div id="yOrbit">${y27Orbit(X)}</div><p class="note">Eclipse and Mercury dates from NASA and almanac tables; Vedic Jupiter and Saturn dates from published Panchang tables.</p></div>
  <div data-yp="2" hidden><div id="yComp">${y27Compass(X)}</div></div>
  <div data-yp="3" hidden>${y27Kit(X)}</div>
@@ -5761,7 +5761,7 @@ function y27Over(X){const D=y27Panel(X,1),rev=lsG(yK(X,'rev')),area=LC_A[D.top],
  <div class="yv-say" id="yvSay" aria-live="polite"><p class="yv-hint">Start with any guru.</p></div></section>
  ${deb}
  <section class="yv-df"><h3 class="lh3">What makes 2027 different, <span class="cv">for you</span></h3><p class="as-sub">Tap a tile to turn it over.</p><div class="yv-tg">${D.diff.map((d,i)=>`<button type="button" class="yv-t" data-ft="${i}" style="--g:${GC[d[0]]}" aria-expanded="false">${yvFront(d)}</button>`).join('')}</div></section>
- <section class="yv-chips"><h3 class="lh3">Your year in <span class="cv">three taps</span></h3><div class="yv-cg"><button type="button" data-ym="gl"><small>Best month</small><b>${MONF[X.best]}</b><span>See your year as a story ›</span></button><button type="button" data-ym="gl"><small>Go gently in</small><b>${MONF[X.low]}</b><span>See month by month ›</span></button><button type="button" data-ym="sk"><small>Pack for the year</small><b>Survival kit</b><span>Open your kit ›</span></button></div></section>`}
+ `}
 const yvFront=d=>`${yIco(d[0],1)}<small>${d[1]}</small><b>${d[2]}</b><em>Tap to turn over</em>`;
 const yvBack=d=>`<small>${d[1]} · ${d[2]}</small><p>${d[3]}</p><em>Tap to turn back</em>`;
 function yFlip(el,html,on){if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.innerHTML=html;el.classList.toggle('fl',on);return}
