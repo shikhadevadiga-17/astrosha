@@ -2282,6 +2282,54 @@ html,body{background:#1b1a2b!important;background-image:none!important}
 #ask .ob-why[open] .ob-info{animation:cnUp .35s cubic-bezier(.2,.8,.2,1)}
 #gender{flex-wrap:nowrap!important;gap:8px!important}
 #gender button{flex:0 1 auto;white-space:nowrap;padding:0 14px!important;font-size:14.5px!important;min-height:44px!important}
+/* v100: fingerprint */
+.fr-wrap{position:relative}
+.fp2{touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fp2 .fp2-r{fill:none;stroke:rgba(244,239,233,.2);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .45s,stroke-width .3s,opacity .3s;pointer-events:none}
+.fp2 .fp2-r.on{stroke:var(--c);opacity:.78}
+.fp2 .fp2-r.sel{stroke:var(--c);opacity:1;stroke-width:4.4;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--c) 60%,transparent))}
+.fp2 .fp2-r.pre{stroke-width:4;opacity:1}
+.fp2 .fp2-r:not(.on).pre{stroke:rgba(244,239,233,.55)}
+.fp2-scan{display:none}
+.fp2-hint .fp2-scan{display:block;animation:fpScan 3.2s ease-in-out infinite}
+@keyframes fpScan{0%{transform:translateY(0)}50%{transform:translateY(340px)}100%{transform:translateY(0)}}
+.fp2-hint .fp2-r{animation:fpIn .8s ease both;animation-delay:var(--d)}@keyframes fpIn{from{opacity:0}}
+.fp2-tap{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);padding:6px 12px;border-radius:999px;background:rgba(27,26,43,.85);border:1px solid rgba(243,238,230,.18);font-size:12.5px;color:#f3eee6;white-space:nowrap;pointer-events:none;animation:yvP 2.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.fp2-hint .fp2-scan,.fp2-tap{animation:none}}
+.fp2-next{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;min-height:44px;border-radius:999px;border:1px solid rgba(243,238,230,.18);font-size:14px;font-weight:600;color:#f3eee6}
+.fp2-next svg{width:18px;height:18px;color:#F08A3C}.fp2-next:focus-visible{outline:2px solid #F08A3C}
+.fr-dot{width:34px!important;height:34px!important}.fr-dots{gap:4px!important}.fr-dots span{white-space:nowrap}.fr-dot i{width:12px!important;height:12px!important}
+/* v100: lucky wheel */
+.lk2 .as-sub{margin:0 0 8px}
+.lw{display:flex;justify-content:center}
+.lw-btn{all:unset;cursor:pointer;width:min(100%,290px);display:block;-webkit-tap-highlight-color:transparent}
+.lw-btn:focus-visible{outline:2px solid #F08A3C;outline-offset:4px;border-radius:50%}
+.lw-svg{width:100%;display:block;overflow:visible}
+.lw-rot{transform-box:view-box;transform-origin:150px 150px}
+.lw-t{fill:rgba(255,255,255,.92);font:700 14px Manrope,sans-serif}
+.lw-hub{fill:#EE9A4A;font:700 20px Caveat,cursive}
+.lw-b{fill:#f3d9a0;opacity:.35}
+.lw-btn.spinning .lw-b{animation:lwB .45s steps(2) infinite}@keyframes lwB{50%{opacity:1}}
+.lw-btn:not(.spinning):hover .lw-svg{transform:scale(1.01)}
+.lw-out{min-height:72px;margin:6px 0 16px}
+.lw-hint{text-align:center;font-size:13.5px;color:rgba(243,238,230,.6);margin:10px 0}
+.lw-res{display:flex;align-items:center;gap:12px;padding:14px;border-radius:20px;background:color-mix(in srgb,var(--c) 18%,#22213a);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);animation:cnUp .45s cubic-bezier(.2,.8,.2,1)}
+.lw-sw{width:46px;height:46px;flex:none;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px #1b1a2b,0 0 0 5px color-mix(in srgb,var(--c) 60%,transparent)}
+.lw-res>div{flex:1;min-width:0}.lw-res small{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:rgba(243,238,230,.6)}
+.lw-res>div>b{display:block;font:700 30px/1 Caveat,cursive;color:#f3eee6;margin:2px 0 4px;text-transform:capitalize}
+.lw-res p{margin:0;font-size:13.5px;line-height:1.5;color:rgba(243,238,230,.8)}.lw-res p b{color:#EE9A4A}
+.lw-res em{display:block;margin-top:4px;font-style:normal;font-family:Manrope,sans-serif;font-size:12px;color:rgba(243,238,230,.55)}
+.lw-res .av{width:40px;height:40px;align-self:flex-start}
+.lk2-h{margin:4px 0 10px;font-size:19px;font-weight:500;color:#f3eee6}
+.lk2-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lk2-c{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.lk2-c .lk2-sw{display:flex!important;flex:none;margin-top:2px}.lk2-sw i{display:block;width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 2px #232237}.lk2-sw i+i{margin-left:-8px}
+.lk2-c small{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:rgba(243,238,230,.55)}
+.lk2-c b{display:block;font-size:15px;color:#f3eee6;text-transform:capitalize;margin:1px 0 2px}.lk2-c span{display:block;font-size:12px;line-height:1.4;color:rgba(243,238,230,.6)}
+.lk2-x{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.lk2-x>div{padding:12px 6px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);text-align:center}
+.lk2-x small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:rgba(243,238,230,.55)}
+.lk2-x b{display:block;font:700 21px/1.1 Caveat,cursive;color:#EE9A4A;margin:4px 0 2px;text-transform:capitalize}.lk2-x span{font-size:11.5px;color:rgba(243,238,230,.55)}
 </style>
 </head>
 <body>
@@ -3966,7 +4014,7 @@ const seenGet=X=>{try{return JSON.parse(localStorage.getItem(eKey(X)))||[]}catch
 const seenAdd=(X,id)=>{const s=seenGet(X);if(!s.includes(id)){s.push(id);try{localStorage.setItem(eKey(X),JSON.stringify(s))}catch(e){}}};
 const WCOL=['red','green','yellow','silver','gold','navy','pink','burgundy','purple','brown','electric blue','sea green'];
 const CCOL=['green','red','yellow','white and gold','blue and black'];
-function luckyHTML(X){const lk=LUCK[X.lord],nl=red(X.lp),opts=[['w','Stella',WCOL[X.wsI]],['v','Pandit-ji',lk[1].split(' and ')[0]],['c','Auntie Mei',CCOL[X.cE].split(' and ')[0]],['n','Numi',['red','orange','yellow','green','blue','indigo','violet','pink','gold'][nl-1]||'gold']];
+function luckyHTMLOld(X){const lk=LUCK[X.lord],nl=red(X.lp),opts=[['w','Stella',WCOL[X.wsI]],['v','Pandit-ji',lk[1].split(' and ')[0]],['c','Auntie Mei',CCOL[X.cE].split(' and ')[0]],['n','Numi',['red','orange','yellow','green','blue','indigo','violet','pink','gold'][nl-1]||'gold']];
  return `<p class="as-sub">Four gurus, four lucky colours. Spin for today's.</p><div class="lucky"><div>${avH('s','av lk-av')}<small>STELLA</small><b>${WCOL[X.wsI]}</b><span class="as-sub">${SG[X.wsI]} colour</span></div><div>${avH('p','av lk-av')}<small>PANDIT-JI</small><b>${lk[1]}</b><span class="as-sub">${lk[0]}s · ${GEM[X.lord]}</span></div><div>${avH('m','av lk-av')}<small>AUNTIE MEI</small><b>${CCOL[X.cE]}</b><span class="as-sub">${CEL[X.cE]} element</span></div><div>${avH('n','av lk-av')}<small>NUMI</small><b>number ${X.lp}</b><span class="as-sub">your life path</span></div></div><button class="go noarrow" id="spinBtn" style="margin-top:12px">Spin for today</button><p class="spin" id="spinOut" aria-live="polite"></p>`}
 // ---- DISCOVER v8: four strands, Wrapped-style story, shelves ----
 const EL4=['Fire','Earth','Air','Water'],EL4C=['#E0583A','#A3AB5E','#8FB8CC','#4F6FA8'];
@@ -4441,7 +4489,7 @@ function meRender(X){const box=$('meBox');if(!box)return;const I=itemsOf(X),S=X.
  box.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>{const k=b.dataset.it;if(b.classList.contains('hm-r'))morphOpen(b,itemBg(I[k],k),()=>openItem(X,k));else openItem(X,k)});
 
  if(dnaN>=6&&$('dnaPoster'))$('dnaPoster').onclick=async()=>{const m=$('posterMsg');try{if(!shareDl&&window.claude&&claude.use)shareDl=await claude.use('downloads');if(!shareDl){m.textContent='Saving isn\'t available here. Take a screenshot instead.';return}m.textContent='Drawing...';await shareDl.save({filename:`${(X.f.name.split(' ')[0]||'my').toLowerCase()}-cosmic-dna.png`,data:await dnaPNG(X)});m.textContent='Saved! Share it with the family.'}catch(e){m.textContent=e&&e.code=='declined'?'No problem, not saved.':'Could not save here. Take a screenshot instead.'}};
- if($('spinBtn'))$('spinBtn').onclick=()=>{const lk=LUCK[X.lord],c=[[GURU4.v.n,lk[1].split(' and ')[0]],[GURU4.w.n,WCOL[X.wsI]],[GURU4.c.n,CCOL[X.cE].split(' and ')[0]],[GURU4.n.n,'number '+X.lp]],p=c[Math.floor(Math.random()*4)];$('spinOut').textContent=`Today: ${p[1]}, says ${p[0]}`}}
+ if($('spinBtn'))luckyWire(X);if(0)$('spinBtn').onclick=()=>{const lk=LUCK[X.lord],c=[[GURU4.v.n,lk[1].split(' and ')[0]],[GURU4.w.n,WCOL[X.wsI]],[GURU4.c.n,CCOL[X.cE].split(' and ')[0]],[GURU4.n.n,'number '+X.lp]],p=c[Math.floor(Math.random()*4)];$('spinOut').textContent=`Today: ${p[1]}, says ${p[0]}`}}
 
 function openArea(X,i){const a=X.AR[i],S=$('areaSheet'),V=vGet(X);seenAdd(X,a.id);X.VI=X.VI||{};X.VI['a'+a.id]={gs:a.n||[]};
  const words=a.st.split(' '),last=words.pop();
@@ -4764,11 +4812,11 @@ function fpChapters(X){const S=X.S8||(X.S8=strandsOf(X)),dm=DMS[X.bz.ds],cnt=X.b
   <div class="dsc" aria-label="Your dosha is ${DOSHAT[X.dosha][0]}"><div class="dsc-bar">${['V','P','K'].map(k=>`<span class="${k==X.dosha?'on':''}">${k==X.dosha?'<em>You</em>':''}</span>`).join('')}</div><div class="dsc-l">${['V','P','K'].map((k,i)=>`<div class="${k==X.dosha?'on':''}"><b>${DOSHAT[k][0]}</b><small>${['Air and space','Fire','Earth and water'][i]}</small></div>`).join('')}</div></div>
   <p class="ch-n">${capF(DOSHAT[X.dosha][1].split(': ').slice(1).join(': ')||DOSHAT[X.dosha][1])} Ayurveda reads this from your birth star, ${NAK[X.nk][0]}.</p>
   <div class="bcl" id="bcl"></div><div class="dsh-t">${['Your best time of day','Food that suits you','How you recharge'].map((t,i)=>`<div><small>${t}</small><b>${DT[X.dosha][i]}</b></div>`).join('')}</div></section>`}
-function fpRidges(X,I,seen){const cx=160,cy=150,ks=SHELVES[0][2];
+function fpRidgesOld(X,I,seen){const cx=160,cy=150,ks=SHELVES[0][2];
  const arc=(r,i)=>{const rx=r,ry=r*1.12,a0=(150+i*6)*Math.PI/180,a1=(390+i*4)*Math.PI/180,p=a=>`${(cx+rx*Math.cos(a)).toFixed(1)} ${(cy+ry*Math.sin(a)).toFixed(1)}`;return`M${p(a0)} A${rx} ${ry} 0 1 1 ${p(a1)}`};
  const thin=[0,1,2,3,4,5,6].map(i=>`<path d="${arc(18+i*21,i)}" class="fr-t"/>`).join('');
  return`<svg viewBox="0 0 320 300" class="fr-svg" role="img" aria-label="Your fingerprint: six ridges, one per strand">${thin}${ks.map((k,i)=>`<path d="${arc(28+i*21,i)}" class="fr-hit" data-fr="${k}"/>`).join('')}${ks.map((k,i)=>{const sn=seen.includes('d'+k);return`<path d="${arc(28+i*21,i)}" class="fr${sn?' on':''}${fpSel==k?' sel':''}" data-fr="${k}" style="--c:${I[k].col}"/>`}).join('')}<circle cx="${cx}" cy="${cy}" r="6" fill="rgba(244,239,233,.5)"/></svg>`}
-function fpRender(X,I,seen,dnaN){const B=$('fpBox');if(!B)return;const ks=SHELVES[0][2];
+function fpRenderOld(X,I,seen,dnaN){const B=$('fpBox');if(!B)return;const ks=SHELVES[0][2];
  const sel=fpSel&&I[fpSel]?I[fpSel]:null;
  const arr='<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h14M13 5l6 6-6 6"/></svg>';
  B.innerHTML=`<div class="fr-wrap">${fpRidges(X,I,seen)}</div>
@@ -5871,6 +5919,70 @@ function y27Wire2(X){y27OverWire(X);y27DayWire(X);y27KitWire(X);y27StoryWire();y
 
 // v99: date pickers move on to the next one
 (function(){const nx={dd:'mm',mm:'yy'};Object.keys(nx).forEach(id=>{const a=$(id);if(!a)return;a.addEventListener('change',()=>{const b=$(nx[id]);if(!a.value||!b||b.value)return;setTimeout(()=>{try{b.focus({preventScroll:true})}catch(e){}try{if(b.showPicker)b.showPicker()}catch(e){}},60)})})})();
+// ===== v100: a real-looking fingerprint, tap anywhere =====
+const FP={cx:160,cy:156,r0:7,dr:5.4,N:25,sx:.76};
+function fpRidges(X,I,seen){const ks=SHELVES[0][2],{cx,cy,r0,dr,N,sx}=FP;let sd=(hsh((X.f&&X.f.name||'x')+X.nk)>>>0)||7;const rnd=()=>(sd=(sd*1103515245+12345)%2147483648)/2147483648;
+ const bandOf=j=>Math.min(5,Math.floor(j*6/N));let rid='';
+ for(let j=0;j<N;j++){const r=r0+j*dr,b=bandOf(j),k=ks[b],on=seen.includes('d'+k),sel=fpSel==k;
+  const gaps=[];const ng=j<2?1:1+Math.floor(rnd()*2.2);for(let g=0;g<ng;g++){const a=rnd()*360,w=(j<2?70:7+rnd()*9);gaps.push([a,a+w])}
+  const ph=rnd()*6.28,inGap=a=>gaps.some(([s,e])=>((a-s+720)%360)<(e-s));
+  let segs=[],cur=[];const st=j<4?3:2;
+  for(let a=0;a<=360;a+=st){if(inGap(a)){if(cur.length>1)segs.push(cur);cur=[];continue}
+   const t=a*Math.PI/180,m=1+.05*Math.sin(2*t+.7)+.025*Math.sin(3*t+ph)+(j<3?.12*Math.sin(t+ph):0);let x=cx+r*sx*m*Math.cos(t),y=cy+r*m*Math.sin(t);
+   if(y>cy&&j>10){y=cy+(y-cy)*(.94-.006*(j-10));x=cx+(x-cx)*(1+.01*(j-10))}if(y<cy)y=cy+(y-cy)*(1+.003*j);cur.push(x.toFixed(1)+' '+y.toFixed(1))}
+  if(cur.length>1)segs.push(cur);
+  rid+=`<path d="${segs.map(s=>'M'+s.join('L')).join('')}" class="fp2-r${on?' on':''}${sel?' sel':''}" data-b="${b}" style="--c:${I[k].col};--d:${(j*45)}ms"/>`}
+ const clip=`M160 6C214 6 262 56 264 150C266 232 224 298 160 298C96 298 54 232 56 150C58 56 106 6 160 6Z`;
+ return`<svg viewBox="0 0 320 304" class="fr-svg fp2" role="img" aria-label="Your fingerprint: six bands of ridges, one per strand. Tap anywhere on it."><defs><clipPath id="fp2c"><path d="${clip}"/></clipPath><linearGradient id="fp2s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+ <path d="${clip}" fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.06)"/><g clip-path="url(#fp2c)">${rid}<rect class="fp2-scan" x="20" y="-40" width="280" height="40" fill="url(#fp2s)"/></g><g class="fp2-fx"></g></svg>`}
+function fpBandAt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse()),dx=(q.x-FP.cx)/FP.sx,dy=q.y-FP.cy,rho=Math.hypot(dx,dy*(dy>0?1.15:1)),j=Math.round((rho-FP.r0)/FP.dr);if(j<-1||j>FP.N+2)return null;return[Math.max(0,Math.min(5,Math.floor(Math.max(0,Math.min(FP.N-1,j))*6/FP.N))),q]}
+function fpRender(X,I,seen,dnaN){const B=$('fpBox');if(!B)return;const ks=SHELVES[0][2];
+ const sel=fpSel&&I[fpSel]?I[fpSel]:null,si=sel?ks.indexOf(fpSel):-1;
+ const arr='<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h14M13 5l6 6-6 6"/></svg>';
+ const nxt=ks.find(k=>!seen.includes('d'+k))||ks[(si+1)%6];
+ B.innerHTML=`<div class="fr-wrap${dnaN==0?' fp2-hint':''}">${fpRidges(X,I,seen)}${dnaN==0?'<span class="fp2-tap" aria-hidden="true">Tap anywhere on your print</span>':''}</div>
+ <div class="fr-dots" role="tablist" aria-label="Your six strands">${ks.map((k,i)=>{const sn=seen.includes('d'+k);return`<button role="tab" class="fr-dot${sn?' on':''}${fpSel==k?' sel':''}" data-frs="${k}" style="--c:${I[k].col}" aria-selected="${fpSel==k}" aria-label="${esc(I[k].k)}"><i></i></button>`}).join('')}<span>${dnaN} of 6 revealed</span></div>
+ <div class="fr-pan${sel?' has':''}" style="--c:${sel?sel.col:'#8E86E0'}">${sel?`<small>${si+1} of 6 · ${sel.k}</small><h4>${sel.st}</h4><p>${sel.sub}</p><button type="button" class="sit-who fr-go" data-fgo="1">${sel.gs&&sel.gs.length?`${sitPort(sel.gs)}<span>${sel.gs.length==4?'All 4 gurus agree':sel.gs.length+' of 4 gurus agree'}</span>`:'<span>See the details</span>'}<span class="hmd-go">${arr}</span></button>`:`<p class="fr-tip">${dnaN>=6?'Your fingerprint is complete. Tap any part of it to look again.':'Your print has six bands, from the centre out. Each one is a strand of you.'}</p>`}</div>
+ <button type="button" class="fp2-next" id="fpNext">${seen.includes('d'+nxt)?'Next strand':'Reveal the next strand'}<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h14M13 5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+ const fpn=B.querySelector('.fr-pan.has');if(fpn){fpn.setAttribute('role','button');fpn.tabIndex=0;fpn.onclick=()=>openItem(X,fpSel);fpn.onkeydown=e=>{if(e.key=='Enter')openItem(X,fpSel)}}
+ const pickR=k=>{fpSel=k;seenAdd(X,'d'+k);X.VI=X.VI||{};X.VI['d'+k]={gs:I[k].gs};meRender(X);const s=document.querySelector('#fpBox .fp2');if(s&&!matchMedia('(prefers-reduced-motion: reduce)').matches)s.querySelectorAll('.fp2-r.sel').forEach((p,i)=>p.animate([{strokeWidth:2},{strokeWidth:6},{strokeWidth:4.4}],{duration:500,delay:i*60,easing:'ease-out'}))};
+ const svg=B.querySelector('.fp2');
+ svg.addEventListener('pointerdown',e=>{const r=fpBandAt(svg,e);if(!r)return;const[b,q]=r;svg.querySelectorAll('.fp2-r').forEach(p=>p.classList.toggle('pre',+p.dataset.b==b))});
+ svg.addEventListener('pointerleave',()=>svg.querySelectorAll('.fp2-r.pre').forEach(p=>p.classList.remove('pre')));
+ svg.addEventListener('click',e=>{const r=fpBandAt(svg,e);if(!r)return;const[b,q]=r;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const fx=svg.querySelector('.fp2-fx'),c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);c.setAttribute('r',4);c.setAttribute('fill','none');c.setAttribute('stroke',I[ks[b]].col);c.setAttribute('stroke-width',2);fx.append(c);c.animate([{r:4,opacity:1},{r:46,opacity:0}],{duration:520,easing:'ease-out'}).onfinish=()=>c.remove()}
+  setTimeout(()=>pickR(ks[b]),140)});
+ B.querySelectorAll('[data-frs]').forEach(b=>b.onclick=()=>pickR(b.dataset.frs));
+ $('fpNext').onclick=()=>pickR(nxt)}
+// ===== v100: Lucky stuff, with a real wheel =====
+const LKC={red:'#D9483B',green:'#4E9A5B',yellow:'#E8C34A',silver:'#C3C7CF',gold:'#D4A73C',navy:'#2B3F78',pink:'#E58FA8',burgundy:'#8A2A3E',purple:'#7A4FA0',brown:'#8A5A3B','electric blue':'#2F7BE6','sea green':'#2E8B76',orange:'#EE8A3A',indigo:'#4B4A9E',violet:'#8E5BC9',white:'#EDE8DF',blue:'#3C6FC1',black:'#26262E','deep blue':'#23366E','pastel pink':'#F2B8C6'};
+const lkHex=n=>{n=(n||'').trim().toLowerCase();return LKC[n]||LKC[n.split(' ').pop()]||'#C9A96E'};
+function lkSet(X){const lk=LUCK[X.lord]||LUCK.Ju,nl=red(X.lp);
+ return[['s','Stella',WCOL[X.wsI],`Your ${SG[X.wsI]} Sun's colour.`],['p','Pandit-ji',lk[1].split(' and ')[0],`Your ruling planet is ${PN[X.lord]}.`],['m','Auntie Mei',CCOL[X.cE].split(' and ')[0],`The colour of your ${CEL[X.cE]} element.`],['n','Numi',['red','orange','yellow','green','blue','indigo','violet','pink','gold'][nl-1]||'gold',`Life path ${X.lp} vibrates with it.`]]}
+function wheelSVG27(S){const cx=150,cy=150,R=128,n=8;let seg='',bul='';
+ for(let i=0;i<n;i++){const a0=(i/n)*2*Math.PI-Math.PI/2,a1=((i+1)/n)*2*Math.PI-Math.PI/2,c=lkHex(S[i%4][2]),[x0,y0]=[cx+R*Math.cos(a0),cy+R*Math.sin(a0)],[x1,y1]=[cx+R*Math.cos(a1),cy+R*Math.sin(a1)],am=(a0+a1)/2;
+  seg+=`<path d="M${cx} ${cy}L${x0.toFixed(1)} ${y0.toFixed(1)}A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${c}" stroke="#1b1a2b" stroke-width="2"/>`;
+  seg+=`<g transform="translate(${(cx+R*.66*Math.cos(am)).toFixed(1)} ${(cy+R*.66*Math.sin(am)).toFixed(1)}) rotate(${(am*180/Math.PI+90).toFixed(1)})"><circle r="15" fill="rgba(27,26,43,.25)"/><text y="5" text-anchor="middle" class="lw-t">${['S','P','M','N'][i%4]}</text></g>`}
+ for(let i=0;i<24;i++){const a=i/24*2*Math.PI;bul+=`<circle cx="${(cx+(R+9)*Math.cos(a)).toFixed(1)}" cy="${(cy+(R+9)*Math.sin(a)).toFixed(1)}" r="2.6" class="lw-b" style="animation-delay:${i*90}ms"/>`}
+ return`<svg viewBox="0 0 300 312" class="lw-svg" aria-hidden="true"><circle cx="${cx}" cy="${cy}" r="${R+16}" fill="#232237" stroke="rgba(255,255,255,.1)"/>${bul}<g class="lw-rot" id="lwRot">${seg}</g><circle cx="${cx}" cy="${cy}" r="30" fill="#1b1a2b" stroke="rgba(255,255,255,.18)" stroke-width="2"/><text x="${cx}" y="${cy+7}" text-anchor="middle" class="lw-hub">spin</text><path d="M${cx-13} 2L${cx+13} 2L${cx} 30Z" fill="#f3eee6" stroke="#1b1a2b" stroke-width="2.5" stroke-linejoin="round"/></svg>`}
+function luckyHTML(X){const S=lkSet(X),lk=LUCK[X.lord]||LUCK.Ju;
+ return`<div class="lk2"><p class="as-sub">Each guru has a lucky colour for you. Spin the wheel to see which one is on duty today.</p>
+ <div class="lw"><button type="button" class="lw-btn" id="spinBtn" aria-label="Spin for today's lucky colour">${wheelSVG27(S)}</button></div>
+ <div class="lw-out" id="spinOut" aria-live="polite"><p class="lw-hint">Tap the wheel to spin for today.</p></div>
+ <h4 class="lk2-h">Your lucky <span class="cv">set</span></h4>
+ <div class="lk2-g">${S.map(([g,n,c,w])=>{const parts=GK&&g?(g=='p'?lk[1]:g=='m'?CCOL[X.cE]:c).split(' and '):[c];return`<div class="lk2-c"><span class="lk2-sw">${parts.map(p=>`<i style="background:${lkHex(p)}"></i>`).join('')}</span><div><small>${n}</small><b>${g=='p'?lk[1]:g=='m'?CCOL[X.cE]:c}</b><span>${w}</span></div></div>`}).join('')}</div>
+ <div class="lk2-x"><div><small>Lucky day</small><b>${lk[0]}</b><span>Pandit-ji</span></div><div><small>Lucky number</small><b>${X.lp}</b><span>Numi</span></div><div><small>Lucky stone</small><b>${GEM[X.lord]?GEM[X.lord].split(' (')[0]:'pearl'}</b><span>Pandit-ji</span></div></div></div>`}
+let lwAng=0;
+function luckyWire(X){const b=$('spinBtn');if(!b||b.dataset.w)return;b.dataset.w=1;const S=lkSet(X),O=$('spinOut');
+ const today=()=>{const d=new Date(),k=d.toDateString();return{k,i:(hsh((X.f&&X.f.name||'')+k)>>>0)%4}};
+ const show=(i,again)=>{const[g,n,c,w]=S[i];let pd='';try{pd=dayData(X).pd}catch(e){}
+  O.innerHTML=`<div class="lw-res" style="--c:${lkHex(c)}"><span class="lw-sw"></span><div><small>Today's lucky colour</small><b>${c}</b><p>${n} is on duty today. ${w}${pd?` Pair it with the number <b>${pd}</b>, your personal day.`:''}</p>${again?'<em>Same answer. The wheel has spoken for today.</em>':''}</div>${avH(g,'av')}</div>`};
+ let spun=0;
+ b.onclick=()=>{if(b.disabled)return;const{i}=today(),seg=[i,i+4][Math.random()<.5?0:1],target=360-(seg*45+22.5);
+  const R=$('lwRot'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;lwAng=lwAng-(lwAng%360)+360*(rm?1:5)+target;
+  b.disabled=true;O.innerHTML='<p class="lw-hint">Spinning…</p>';R.style.transition=rm?'none':'transform 3.4s cubic-bezier(.15,.75,.15,1)';R.style.transform=`rotate(${lwAng}deg)`;
+  b.classList.add('spinning');setTimeout(()=>{b.disabled=false;b.classList.remove('spinning');show(i,spun++>0)},rm?50:3450)}}
+
 /*ENDRINGS*/
 }
 
