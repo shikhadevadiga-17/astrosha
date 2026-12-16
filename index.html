@@ -3506,7 +3506,7 @@ function yearHTML(X){const f=X.f,py=X.py,mv=MOVIE[py],jA=(4-X.wsI+12)%12,jB=(5-X
  <p>Auntie Mei said the <b>Fire Goat</b> would arrive on 6 February. For a ${CH[X.cA]} it was a year of ${GOAT27[X.cA][0].toLowerCase()}: ${lowF(GOAT27[X.cA][1])}</p>
  <p>And Stella? She'd point out that Jupiter spent the first half of the year in ${ZONE[jA].split(':')[0]}, then moved to ${ZONE[jB].split(':')[0]}. Remember that eclipse on 2 August? We still talk about it.</p>
  <p>Our best month was <b>${MONF[X.best]}</b>. ${MONF[X.low]} asked us to go gently, so we did. And yes, we finally did the side quest: <i>${lowF(quest)}</i>.</p>
- <p class="sign">With love, you<br><span>(from the future)</span></p><p class="ps">P.S. Lucky day: ${X.lk[0]}. Lucky colours: ${X.lk[1]}. Just in case.</p></div>`;
+ <p class="sign">With love, you<br><span>(from the future)</span></p><p class="ps">P.S. Lucky day: ${X.lk[0]}. Lucky colours: ${X.lk[1]}. Just in case.</p><p class="ps">P.P.S. Scroll down for our 2027 bingo card. That's how we got here: tick off one little adventure at a time.</p></div>`;
  const chips=[`Personal year ${py}: ${PMO[py][0].toLowerCase()}`,`${PN[X.md]} period`,`Fire Goat: ${GOAT27[X.cA][0].toLowerCase()}`];
  const glance=`<div class="cc"><small class="k">Year at a glance</small><h3>${esc(f.name.split(' ')[0]||'Your year')}${mv[0]}</h3><div class="vibe2">${chips.map(c=>`<span>${c}</span>`).join('')}</div><p>${PY[py]} ${fst(JUP[X.hs(4)])}</p>
  <div class="months">${X.sc.map((v,i)=>{const t=v>=1.5?'y':v>=-.5?'mint':'p',c=TH[t];return`<div class="mo" style="background:${c[0]};color:${c[1]}">${ch('circle',c[2],c[3],c[4],v>=1.5?2:v>=-.5?1:0)}${MON[i]}<small>${red(py+i+1)}</small></div>`}).join('')}</div>
