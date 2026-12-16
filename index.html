@@ -2143,6 +2143,8 @@ body.s-anal #anal{visibility:visible;transition:opacity .6s}
 .c3-p{width:46px;height:46px;flex:none}
 @media (prefers-reduced-motion:reduce){.cel3-l li,.cel3-hero g{animation:none}}
 .cel3 .c3-t em{font-family:inherit!important;font-weight:500}
+.mv-ud svg{width:100%;height:100%;display:block}
+#askNote:empty{display:none}
 </style>
 </head>
 <body>
@@ -3642,7 +3644,7 @@ function councilWire(X,CX){
  document.querySelectorAll('[data-tone]').forEach(b=>b.onclick=()=>{cTone=+b.dataset.tone;try{localStorage.setItem('jy-tone',cTone)}catch(e){}document.querySelectorAll('[data-tone]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
  $('sugg2').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.textContent=='Who am I, really?'){councilRender(CX,false);return}askCouncil(X,b.textContent)};
  $('askF').onsubmit=e=>{e.preventDefault();const q=$('askQ').value;$('askQ').value='';askCouncil(X,q)};
- (async()=>{try{if(window.claude&&claude.use){sampleFn=await claude.use('sample')}}catch(e){sampleFn=null}if(!sampleFn)$('askNote').textContent='Tip: in this view the council answers from your chart with ready-made lines.'})()}
+ (async()=>{try{if(window.claude&&claude.use){sampleFn=await claude.use('sample')}}catch(e){sampleFn=null}if(!sampleFn)$('askNote').textContent=''})()}
 
 // ---------- show ----------
 let isSample=false;
@@ -5113,7 +5115,7 @@ function mvSysHTML(t){const w=mvW(t),M=MV[t],S=mvSeen(),[n,N]=mvCount(t),core=do
  const dock=HV_W.filter(x=>x[0]!=t).map(x=>`<button type="button" class="mv-o" data-go="${x[0]}" style="--c:${x[2]}"><span class="mv-od">${document.querySelector(`#homeV .hv-w[data-go="${x[0]}"] .hv-wo`).innerHTML.replace(/hvg(\d)/g,'hvgd$1')}</span><span>${x[1]}</span></button>`).join('');
  return`<div class="mv-hd"><h2>${w[1]}</h2><p>${n} of ${N} explored${n==N?' · all found':''}</p></div>
  <div class="mv-st" style="--c:${w[2]}"><svg class="mv-orb" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="37" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".3" stroke-dasharray=".6 1.6"/></svg><button type="button" class="mv-core" aria-label="Fold the moons away">${core}</button>${mo}</div>
- <p class="mv-tip">Tap a moon to step inside</p><div class="mv-dock"><div><button type="button" class="mv-o mv-u" id="mvHome"><span class="mv-od mv-ud">${HVX?archArt(HVX):''}</span><span>Your universe</span></button><i class="mv-sep" aria-hidden="true"></i>${dock}</div></div>`}
+ <p class="mv-tip">Tap a moon to step inside</p><div class="mv-dock"><div><button type="button" class="mv-o mv-u" id="mvHome"><span class="mv-od mv-ud">${HVX?`<svg viewBox="0 0 120 120" aria-hidden="true">${discOf(60,60,56,HVX.S,{seed:HVX.S.k,spin:90})}</svg>`:''}</span><span>Your universe</span></button><i class="mv-sep" aria-hidden="true"></i>${dock}</div></div>`}
 function mvTap(t,el){if(!MV[t].length){mvOpen(t,null,el.querySelector('.hv-wo'));return}mvSys(t,el.querySelector('.hv-wo'),true)}
 function mvSys(t,fromEl,anim){const H=$('homeV');const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const fr=fromEl?fromEl.getBoundingClientRect():null;
