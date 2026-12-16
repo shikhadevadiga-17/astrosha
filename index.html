@@ -1981,7 +1981,6 @@ body[data-mv="bc"] .dsc{margin-top:10px}
 .duo-art.meeting .duo-a{transform:translateX(4px)}
 .duo-art.meeting .duo-b{transform:translateX(-4px)}
 .duo-art .duo-core{transition:r .6s .5s}
-.duo-art.meeting .duo-core{r:14px}
 .duo-names{display:flex;justify-content:center;align-items:baseline;gap:10px;margin:-4px 0 6px}
 .duo-names span{font-size:17px;font-weight:600;color:var(--ec)}
 .duo-names .duo-amp{color:rgba(243,238,230,.5);font-weight:400}
@@ -2077,6 +2076,16 @@ body[data-mv="bc"] .dsc{margin-top:10px}
 .cn-ban svg{width:44px;height:44px;flex:none}
 .cn-ban p{margin:0;font-size:13.5px;line-height:1.4;color:rgba(243,238,230,.85)}
 .cn-ban b{color:#f3eee6}
+.cn-relg small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,238,230,.55);margin:10px 0 6px}
+.cn-sheet .cn-relg small{text-align:center}
+.duo-meet{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 0!important;font-size:14px;color:#f3eee6!important}
+.duo-meet i{width:10px;height:10px;border-radius:50%;flex:none}
+.duo-miss{margin:4px 0 0!important;font-size:13px!important;color:rgba(243,238,230,.7)!important}
+.duo-art .duo-halo{transition:r .6s .5s}
+.duo-art.meeting .duo-halo{r:22px}
+.duo-art.meeting .duo-core{r:13px}
+.duo-arch .duo-meet{display:block!important;text-align:center}
+.duo-meet i{display:inline-block;vertical-align:middle;margin:-2px 8px 0 0}
 </style>
 </head>
 <body>
@@ -5281,25 +5290,32 @@ function bcRender(X){const B=$('bcl');if(!B)return;const me=X.dosha,nm=BC_D[me].
  clearInterval(bcTimer);bcTimer=setInterval(()=>{if(!bcSel&&B.getClientRects().length)bcRender(X)},60000)}
 // ===== v90: Cosmic connections: universe, duo, constellation, sharing =====
 const EC=['#E0583A','#A3AB5E','#8FB8CC','#4F6FA8'],ECN=['Fire','Earth','Air','Water'];
-const elOf=S=>S.w%4;
-const REL=[['rom','Romantic'],['fri','Friendship'],['sib','Siblings'],['par','Parent and child'],['work','Work'],['cur','Just curious']];
+const elMix=S=>{const c=[0,0,0,0];[S.w,S.t,S.m,S.ve,S.ma].forEach((v,i)=>{if(Number.isInteger(v))c[v%4]+=i==0?1.4:1});const t=c.reduce((a,b)=>a+b,0)||1;return c.map(v=>v/t)};
+const elOf=S=>{const m=elMix(S);return m.indexOf(Math.max(...m))};
+const REL=[['rom','Partner or spouse','f'],['par','Parent','f'],['chi','Child','f'],['sib','Sibling','f'],['gp','Grandparent or grandchild','f'],['cou','Cousin','f'],['inl','In-law','f'],['ofam','Other family','f'],['fri','Friend','o'],['work','Colleague','o'],['cur','Just curious','o']];
+const relChips=()=>`<div class="cn-relg"><small>Family</small><div class="cn-rel">${REL.filter(r=>r[2]=='f').map(r=>`<button type="button" data-rel="${r[0]}">${r[1]}</button>`).join('')}</div><small>Beyond family</small><div class="cn-rel">${REL.filter(r=>r[2]=='o').map(r=>`<button type="button" data-rel="${r[0]}">${r[1]}</button>`).join('')}</div></div>`;
+const isFam=r=>['par','chi','sib','gp','cou','inl','ofam'].includes(r);
+const SIT_ORDER={rom:[1,0,2,4,5,3],fam:[0,5,3,4,1,2],work:[3,0,4,2,5,1]};
 const relName=k=>(REL.find(r=>r[0]==k)||[0,''])[1];
 const SITE='https://astrosha.ae/';
 const shareURL=S=>SITE+'#c='+encC(S);
-let duoK=null,uniSel=null,consSel=null,uniAdd=false,cardT=0,cardI=0,mfgSel=0,duoSit=0;
+let duoK=null,uniSel=null,consSel=null,uniAdd=false,cardT=0,cardI=0,mfgSel=0,duoSit=null;
 const relGet=()=>{try{return JSON.parse(localStorage.getItem('as-rel')||'{}')}catch(e){return{}}};
 const relSet=(k,v)=>{const o=relGet();o[k]=v;try{localStorage.setItem('as-rel',JSON.stringify(o))}catch(e){}};
 const revGet=()=>{try{return JSON.parse(localStorage.getItem('as-rev')||'{}')}catch(e){return{}}};
 const revSet=k=>{const o=revGet();o[k]=1;try{localStorage.setItem('as-rev',JSON.stringify(o))}catch(e){}};
 
 // a disc made of cosmic dots, two soft spiral arms, in one element colour
-function dotDisc(cx,cy,R,col,o={}){const rings=o.rings||(R>40?9:R>22?6:4),seed=o.seed||0,spin=o.spin?` class="dd-spin" style="transform-origin:${cx}px ${cy}px;animation-duration:${o.spin}s"`:'';
+function dotDisc(cx,cy,R,col0,o={}){const rings=o.rings||(R>40?9:R>22?6:4),cl=Array.isArray(col0)?col0:null,col=cl?cl[0]:col0,seed=o.seed||0,spin=o.spin?` class="dd-spin" style="transform-origin:${cx}px ${cy}px;animation-duration:${o.spin}s"`:'';
  let g=`<g${spin}>`;
  for(let i=0;i<rings;i++){const r=R*(.22+.78*(i+1)/rings),n=Math.max(6,Math.round(2*Math.PI*r/(R>40?6.5:5)));
   for(let j=0;j<n;j++){const a=j/n*2*Math.PI+seed+i*.34,w=.5+.5*Math.cos(2*(a-i*.34-seed)),sz=(R>40?.6:.45)+w*(R>40?1.7:1.15)*(1-i/rings*.35);
-   g+=`<circle cx="${(cx+r*Math.cos(a)).toFixed(1)}" cy="${(cy+r*Math.sin(a)).toFixed(1)}" r="${sz.toFixed(2)}" fill="${col}" fill-opacity="${(.35+.6*w).toFixed(2)}"/>`}}
+   g+=`<circle cx="${(cx+r*Math.cos(a)).toFixed(1)}" cy="${(cy+r*Math.sin(a)).toFixed(1)}" r="${sz.toFixed(2)}" fill="${cl?cl[Math.min(i,cl.length-1)]:col}" fill-opacity="${(.35+.6*w).toFixed(2)}"/>`}}
  return g+`<circle cx="${cx}" cy="${cy}" r="${(R*.16).toFixed(1)}" fill="${col}"/></g>`}
 
+function discOf(cx,cy,R,S,o={}){const m=elMix(S),ord=[0,1,2,3].filter(i=>m[i]>0).sort((a,b)=>m[b]-m[a]),rings=o.rings||(R>40?9:R>22?6:4);let use=R<=22?ord.slice(0,2):ord;const tot=use.reduce((t,i)=>t+m[i],0);
+ let cnt=use.map(i=>Math.max(1,Math.floor(m[i]/tot*rings)));while(cnt.reduce((a,b)=>a+b,0)<rings){let bi=0,bv=-1;use.forEach((i,j)=>{const r=m[i]/tot*rings-cnt[j];if(r>bv){bv=r;bi=j}});cnt[bi]++}while(cnt.reduce((a,b)=>a+b,0)>rings){const j=cnt.indexOf(Math.max(...cnt));cnt[j]--}
+ const cols=[];use.forEach((i,j)=>{for(let k=0;k<cnt[j];k++)cols.push(EC[i])});return dotDisc(cx,cy,R,cols,{...o,rings})}
 // numerology chemistry, so all four gurus speak
 const LPG=[[1,5,7],[2,4,8],[3,6,9]];
 function numiCompat(a,b){const r=x=>x>9?(x==11?2:x==22?4:6):x;const A=r(a),B=r(b);
@@ -5316,6 +5332,9 @@ function duoArch(A,B){const top=o=>o.x.map((v,k)=>[Math.abs(v-.5),k]).sort((a,b)
  const name=ra==rb?`Two of a kind: ${ra.replace('The ','')}s`:`${ra} and ${rb.replace('The ','the ')}`;
  return{name,line:d[0][0]<.2?'So alike it\'s almost suspicious. You finish each other\'s sentences, and occasionally each other\'s snacks.':DUO_LINE[d[0][1]],big:d[0][1],small:d[d.length-1][1]}}
 
+const MEET=['You meet in fire: big energy, quick laughs and the occasional spark.','You meet in earth: loyal, practical and good at building things together.','You meet in air: endless conversation and a shared love of ideas.','You meet in water: feelings first, then plans.'];
+function duoEl(A,B){const a=elMix(A),b=elMix(B),sh=[0,1,2,3].sort((i,j)=>Math.min(b[j],a[j])-Math.min(b[i],a[i])||(a[j]+b[j])-(a[i]+b[i]))[0];let miss='';
+ for(let i=0;i<4;i++){if(a[i]==0&&b[i]>=.3){miss=`${esc(B.n)} brings the ${ECN[i].toLowerCase()} you're missing.`;break}if(b[i]==0&&a[i]>=.3){miss=`You bring the ${ECN[i].toLowerCase()} ${esc(B.n)} is missing.`;break}}return{sh,miss}}
 const MAGIC=['Between you, plans actually happen and still feel fun.','One of you keeps the peace, the other keeps the warmth: people feel safe around you two.','You balance courage with care, so you take the right risks.','You cover both sides of every party: the crowd and the quiet corner.','You bridge old and new: the family recipes survive, with a twist.','Ideas meet execution. Together you make the impossible sound like a reasonable weekend project.'];
 const FRIC=['One wants a plan, the other wants to see what happens. Choosing a restaurant could become a three-act drama.','One needs to talk it through, the other needs a minute. Silence is not always a sulk.','One says it straight, the other says it softly. Neither is wrong; agree on a volume.','One recharges with people, the other recharges alone. Leave the party at different times, guilt-free.','One loves "how we always do it", the other loves "what if". Take turns choosing.','One floats, the other anchors. Dreams need a deadline; deadlines need a dream.'];
 const GLUE=[['You both love a good plan and a tidy list.','You\'re both happy to wing it, together.'],['You both keep a cool head in a crisis.','You both lead with your heart.'],['You\'re both gentle and kind with each other.','You\'re both bold: nobody here is afraid of a challenge.'],['You both treasure quiet time and close company.','You both light up in a crowd.'],['You both value tradition and roots.','You\'re both curious about anything new.'],['You both keep your feet on the ground.','You both love a big dream.']];
@@ -5332,21 +5351,21 @@ async function conShare(X){const url=shareURL(X.S),txt=`Let's see how our stars 
  try{await navigator.clipboard.writeText(txt+' '+url);return 'Link copied. Paste it into WhatsApp or anywhere.'}catch(e){return 'Copy this link: '+url}}
 function qrSVG(text,size=200){try{const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),c=size/n;let d='';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))d+=`M${(k*c).toFixed(2)} ${(r*c).toFixed(2)}h${c.toFixed(2)}v${c.toFixed(2)}h-${c.toFixed(2)}z`;
  return`<svg viewBox="0 0 ${size} ${size}" class="qr" role="img" aria-label="QR code with your cosmic link"><rect width="${size}" height="${size}" fill="#f3eee6"/><path d="${d}" fill="#1b1a28"/></svg>`}catch(e){return''}}
-function idCard(X){const S=X.S,e=elOf(S);return`<div class="cid" style="--ec:${EC[e]}"><div class="cid-h"><svg viewBox="0 0 120 120" class="cid-d" aria-hidden="true">${dotDisc(60,60,52,EC[e],{seed:S.k,spin:90})}</svg><div><small>Astro Sha · cosmic ID</small><b>${esc(S.n)}</b><span>${MASH[S.w][S.a][0]}</span><em>${SG[S.w]} · ${CEL[S.e]} ${CH[S.a]} · Life path ${S.l}</em></div></div>
+function idCard(X){const S=X.S,e=elOf(S);return`<div class="cid" style="--ec:${EC[e]}"><div class="cid-h"><svg viewBox="0 0 120 120" class="cid-d" aria-hidden="true">${discOf(60,60,52,S,{seed:S.k,spin:90})}</svg><div><small>Astro Sha · cosmic ID</small><b>${esc(S.n)}</b><span>${MASH[S.w][S.a][0]}</span><em>${SG[S.w]} · ${CEL[S.e]} ${CH[S.a]} · Life path ${S.l}</em></div></div>
  <div class="cid-q">${qrSVG(shareURL(S))}<p>Scan with any phone camera to connect with ${esc(S.n)}.</p></div>
  <p class="cid-n">Your link shares your signs and traits, never your birth date, time or place.</p></div>`}
 
 // incoming links: #c=AFF-...
 function conCatchLink(){const m=(location.hash||'').match(/c=(AFF-[A-Za-z0-9_-]+)/);if(!m)return;try{localStorage.setItem('as-pending',m[1])}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 function conBanner(){let code;try{code=localStorage.getItem('as-pending')}catch(e){}const o=code&&decC(code),T=document.getElementById('top'),old=document.getElementById('cnBan');if(!o||!T){if(old)old.remove();return}if(old)return;
- const d=document.createElement('div');d.id='cnBan';d.className='cn-ban';d.setAttribute('role','status');d.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true">${dotDisc(24,24,20,EC[elOf(o)],{seed:o.k,spin:60})}</svg><p><b>${esc(o.n)} shared their cosmic code with you.</b> Do your reading and you'll see how your stars connect.</p>`;T.prepend(d)}
+ const d=document.createElement('div');d.id='cnBan';d.className='cn-ban';d.setAttribute('role','status');d.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true">${discOf(24,24,20,o,{seed:o.k,spin:60})}</svg><p><b>${esc(o.n)} shared their cosmic code with you.</b> Do your reading and you'll see how your stars connect.</p>`;T.prepend(d)}
 conCatchLink();addEventListener('hashchange',()=>{conCatchLink();conBanner();if(HVX)conPending(HVX)});setTimeout(conBanner,300);
 function conPending(X){let code;try{code=localStorage.getItem('as-pending')}catch(e){}if(!code||!X||isSample)return;const bn=document.getElementById('cnBan');if(bn)bn.remove();const o=decC(code);try{localStorage.removeItem('as-pending')}catch(e){}if(!o||pKey(o)==pKey(X.S))return;
  const S=sumOf(o),e=elOf(o),known=peopleGet().some(p=>pKey(p.S)==pKey(o));
  const M=document.createElement('div');M.className='cn-modal';M.setAttribute('role','dialog');M.setAttribute('aria-modal','true');M.setAttribute('aria-label','New connection');
- M.innerHTML=`<div class="cn-sheet" style="--ec:${EC[e]}"><svg viewBox="0 0 200 120" class="cn-meet" aria-hidden="true"><g class="cn-l">${dotDisc(62,60,44,EC[elOf(X.S)],{seed:X.S.k})}</g><g class="cn-r">${dotDisc(138,60,44,EC[e],{seed:o.k})}</g></svg>
+ M.innerHTML=`<div class="cn-sheet" style="--ec:${EC[e]}"><svg viewBox="0 0 200 120" class="cn-meet" aria-hidden="true"><g class="cn-l">${discOf(62,60,44,X.S,{seed:X.S.k})}</g><g class="cn-r">${discOf(138,60,44,o,{seed:o.k})}</g></svg>
  <small>${known?'Already in your universe':'A new star wants to connect'}</small><h3>${esc(o.n)}</h3><p>${MASH[o.w][o.a][0]} · ${SG[o.w]} · ${CEL[o.e]} ${CH[o.a]}</p>
- <p class="cn-q">What is ${esc(o.n)} to you?</p><div class="cn-rel">${REL.map(r=>`<button type="button" data-rel="${r[0]}">${r[1]}</button>`).join('')}</div>
+ <p class="cn-q">What is ${esc(o.n)} to you?</p>${relChips()}
  <div class="cn-act"><button type="button" class="cn-skip">Not now</button><button type="button" class="cn-go" disabled>Add to my universe</button></div></div>`;
  document.body.appendChild(M);let rel=null;const go=M.querySelector('.cn-go');
  M.querySelectorAll('[data-rel]').forEach(b=>b.onclick=()=>{rel=b.dataset.rel;M.querySelectorAll('[data-rel]').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=false});
@@ -5363,12 +5382,12 @@ function uniHTML(X,ppl){const me=sumOf(X.S),others=ppl.slice(1),cx=180,cy=180,R=
  let s=`<defs><radialGradient id="uniG"><stop offset="0" stop-color="${EC[elOf(X.S)]}" stop-opacity=".22"/><stop offset="1" stop-color="${EC[elOf(X.S)]}" stop-opacity="0"/></radialGradient></defs><circle cx="${cx}" cy="${cy}" r="120" fill="url(#uniG)"/>`;
  for(let i=0;i<60;i++){const a=i*2.39996,r=20+((i*53)%160);s+=`<circle cx="${(cx+r*Math.cos(a)).toFixed(1)}" cy="${(cy+r*Math.sin(a)).toFixed(1)}" r="${i%7?0.6:1}" fill="#f3eee6" fill-opacity="${i%5?.18:.4}"/>`}
  R.forEach((r,i)=>s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(243,238,230,${.16-i*.03})" stroke-dasharray="${i?'1 5':'2 4'}"/>`);
- s+=`<g class="uni-me">${dotDisc(cx,cy,34,EC[elOf(X.S)],{seed:X.S.k,spin:120})}<text x="${cx}" y="${cy+52}" text-anchor="middle" class="uni-t you">You</text></g>`;
+ s+=`<g class="uni-me">${discOf(cx,cy,34,X.S,{seed:X.S.k,spin:120})}<text x="${cx}" y="${cy+52}" text-anchor="middle" class="uni-t you">You</text></g>`;
  by.forEach((L,t)=>{const dur=[160,220,300][t];s+=`<g class="uni-orb" style="transform-origin:${cx}px ${cy}px;animation-duration:${dur}s">`;
   L.forEach(([p,i,c],j)=>{const a=-Math.PI/2+(j+.5)/L.length*2*Math.PI+t*.7,x=cx+R[t]*Math.cos(a),y=cy+R[t]*Math.sin(a),S=p.S,k=pKey(S),sel=uniSel==k;
    s+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${EC[elOf(S)]}" stroke-opacity="${sel?.7:.18}" stroke-width="${sel?1.6:1}" stroke-dasharray="2 4"/>
    <g class="uni-p${sel?' sel':''}" data-uk="${esc(k)}" tabindex="0" role="button" aria-label="${esc(S.n)}, ${c}% chemistry" style="transform-origin:${x.toFixed(1)}px ${y.toFixed(1)}px;animation-duration:${dur}s">
-   <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="26" fill="transparent"/>${sel?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="23" fill="none" stroke="${EC[elOf(S)]}" stroke-opacity=".7"/>`:''}${dotDisc(x,y,17,EC[elOf(S)],{seed:S.k})}
+   <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="26" fill="transparent"/>${sel?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="23" fill="none" stroke="${EC[elOf(S)]}" stroke-opacity=".7"/>`:''}${discOf(x,y,17,S,{seed:S.k})}
    <text x="${x.toFixed(1)}" y="${(y+31).toFixed(1)}" text-anchor="middle" class="uni-t">${esc(S.n)}</text></g>`});s+='</g>'});
  const sp=uniSel&&others.find(p=>pKey(p.S)==uniSel);let card='';
  if(sp){const S=sumOf(sp.S),C=chem(me,S),A=duoArch(me,S),rel=relGet()[uniSel];card=`<div class="uni-card" style="--ec:${EC[elOf(S)]}"><div class="uni-ch"><b>${esc(S.n)}</b><span>${rel?relName(rel)+' · ':''}${MASH[S.w][S.a][0]}</span></div>
@@ -5383,17 +5402,17 @@ function uniHTML(X,ppl){const me=sumOf(X.S),others=ppl.slice(1),cx=180,cy=180,R=
  <button type="button" id="uMan" aria-expanded="${uniAdd=='man'}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><b>Add by birthday</b><small>For family</small></button></div>
  <p class="note" id="uMsg" aria-live="polite"></p>
  ${uniAdd=='qr'?idCard(X):''}
- ${uniAdd=='code'?`<div class="cc uni-form"><label for="aCode">Paste their link or code</label><input id="aCode" placeholder="astrosha.ae/#c=AFF-…" autocomplete="off"><div class="cn-rel" id="uRel">${REL.map(r=>`<button type="button" data-rel="${r[0]}">${r[1]}</button>`).join('')}</div><button class="cn-go" id="aCodeBtn" type="button">Add to my universe</button><p class="note" id="aMsg" aria-live="polite"></p></div>`:''}
- ${uniAdd=='man'?`<div class="cc uni-form"><div class="addg"><label for="aName">Name</label><input id="aName" autocomplete="off" placeholder="e.g. Priya"><label for="aDate">Date of birth</label><input id="aDate" type="date" min="1925-01-01" max="2026-12-31"><label for="aTime">Birth time (optional)</label><input id="aTime" type="time"><label for="aCity">Town or city</label><input id="aCity" autocomplete="off" placeholder="e.g. Mumbai" list="aCityL"><datalist id="aCityL"></datalist></div><div class="cn-rel" id="uRel">${REL.map(r=>`<button type="button" data-rel="${r[0]}">${r[1]}</button>`).join('')}</div><button class="cn-go" id="aSave" type="button">Add to my universe</button><p class="note" id="aMsg" aria-live="polite"></p></div>`:''}</div>`}
+ ${uniAdd=='code'?`<div class="cc uni-form"><label for="aCode">Paste their link or code</label><input id="aCode" placeholder="astrosha.ae/#c=AFF-…" autocomplete="off"><div id="uRel">${relChips()}</div><button class="cn-go" id="aCodeBtn" type="button">Add to my universe</button><p class="note" id="aMsg" aria-live="polite"></p></div>`:''}
+ ${uniAdd=='man'?`<div class="cc uni-form"><div class="addg"><label for="aName">Name</label><input id="aName" autocomplete="off" placeholder="e.g. Priya"><label for="aDate">Date of birth</label><input id="aDate" type="date" min="1925-01-01" max="2026-12-31"><label for="aTime">Birth time (optional)</label><input id="aTime" type="time"><label for="aCity">Town or city</label><input id="aCity" autocomplete="off" placeholder="e.g. Mumbai" list="aCityL"><datalist id="aCityL"></datalist></div><div id="uRel">${relChips()}</div><button class="cn-go" id="aSave" type="button">Add to my universe</button><p class="note" id="aMsg" aria-live="polite"></p></div>`:''}</div>`}
 
 // ---------- The duo ----------
-function duoHTML(X,ppl){const others=ppl.slice(1);if(!others.length)return`<div class="duo-empty"><svg viewBox="0 0 200 120" aria-hidden="true">${dotDisc(70,60,40,EC[elOf(X.S)],{seed:X.S.k,spin:120})}<circle cx="130" cy="60" r="40" fill="none" stroke="rgba(243,238,230,.25)" stroke-dasharray="2 5"/></svg><h3>It takes two</h3><p>Add someone in Your universe, then come back to see how your stars connect.</p></div>`;
+function duoHTML(X,ppl){const others=ppl.slice(1);if(!others.length)return`<div class="duo-empty"><svg viewBox="0 0 200 120" aria-hidden="true">${discOf(70,60,40,X.S,{seed:X.S.k,spin:120})}<circle cx="130" cy="60" r="40" fill="none" stroke="rgba(243,238,230,.25)" stroke-dasharray="2 5"/></svg><h3>It takes two</h3><p>Add someone in Your universe, then come back to see how your stars connect.</p></div>`;
  let p=others.find(q=>pKey(q.S)==duoK)||others[0];duoK=pKey(p.S);const A=sumOf(X.S),B=sumOf(p.S),ea=elOf(A),eb=elOf(B),C=chem(A,B),AR=duoArch(A,B),rel=relGet()[duoK]||'',rev=!!revGet()[pKey(X.S)+'>'+duoK];
- const pick=`<div class="duo-pick" role="tablist" aria-label="Choose who to compare with">${others.map(q=>{const k=pKey(q.S);return`<button type="button" role="tab" aria-selected="${k==duoK}" data-dk="${esc(k)}"><svg viewBox="0 0 40 40" aria-hidden="true">${dotDisc(20,20,16,EC[elOf(q.S)],{seed:q.S.k})}</svg><span>${esc(q.S.n)}</span></button>`}).join('')}</div>`;
- const art=`<svg viewBox="0 0 300 170" class="duo-art${rev?' met':''}" aria-hidden="true"><g class="duo-a">${dotDisc(105,85,62,EC[ea],{seed:A.k,spin:140})}</g><g class="duo-b">${dotDisc(195,85,62,EC[eb],{seed:B.k+1,spin:160})}</g><circle cx="150" cy="85" r="${rev?14:0}" class="duo-core" fill="#f3eee6"/></svg>`;
+ const DE=duoEl(A,B);const pick=`<div class="duo-pick" role="tablist" aria-label="Choose who to compare with">${others.map(q=>{const k=pKey(q.S);return`<button type="button" role="tab" aria-selected="${k==duoK}" data-dk="${esc(k)}"><svg viewBox="0 0 40 40" aria-hidden="true">${discOf(20,20,16,q.S,{seed:q.S.k})}</svg><span>${esc(q.S.n)}</span></button>`}).join('')}</div>`;
+ const art=`<svg viewBox="0 0 300 170" class="duo-art${rev?' met':''}" aria-hidden="true"><g class="duo-a">${discOf(105,85,62,A,{seed:A.k,spin:140})}</g><g class="duo-b">${discOf(195,85,62,B,{seed:B.k+1,spin:160})}</g><circle cx="150" cy="85" r="${rev?22:0}" class="duo-halo" fill="${EC[DE.sh]}" fill-opacity=".25"/><circle cx="150" cy="85" r="${rev?13:0}" class="duo-core" fill="${EC[DE.sh]}"/></svg>`;
  const head=`<div class="duo-names"><span style="--ec:${EC[ea]}">You</span><span class="duo-amp">&amp;</span><span style="--ec:${EC[eb]}">${esc(B.n)}</span></div>
- <label class="duo-rel">Relationship<select id="duoRel"><option value="">Choose…</option>${REL.map(r=>`<option value="${r[0]}" ${rel==r[0]?'selected':''}>${r[1]}</option>`).join('')}</select></label>`;
- const reveal=rev?`<div class="duo-arch"><small>Your connection archetype</small><h3>${AR.name}</h3><p>${AR.line}</p><div class="duo-pc"><b>${C.all}%</b><span>${C.lab}</span></div></div>`:`<div class="duo-arch pre"><p>Two people, one cosmic connection. Ready to see yours?</p><button type="button" class="bc-go" id="duoRev">Reveal our chemistry<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h14M13 5l6 6-6 6"/></svg></button></div>`;
+ <label class="duo-rel">Relationship<select id="duoRel"><option value="">Choose…</option><optgroup label="Family">${REL.filter(r=>r[2]=='f').map(r=>`<option value="${r[0]}" ${rel==r[0]?'selected':''}>${r[1]}</option>`).join('')}</optgroup><optgroup label="Beyond family">${REL.filter(r=>r[2]=='o').map(r=>`<option value="${r[0]}" ${rel==r[0]?'selected':''}>${r[1]}</option>`).join('')}</optgroup></select></label>`;
+ const reveal=rev?`<div class="duo-arch"><small>Your connection archetype</small><h3>${AR.name}</h3><p>${AR.line}</p><p class="duo-meet"><i style="background:${EC[DE.sh]}"></i>${MEET[DE.sh]}</p>${DE.miss?`<p class="duo-miss">${DE.miss}</p>`:''}<div class="duo-pc"><b>${C.all}%</b><span>${C.lab}</span></div></div>`:`<div class="duo-arch pre"><p>Two people, one cosmic connection. Ready to see yours?</p><button type="button" class="bc-go" id="duoRev">Reveal our chemistry<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h14M13 5l6 6-6 6"/></svg></button></div>`;
  if(!rev)return pick+art+head+reveal;
  // spectrum
  const spec=`<h4 class="it-h">Same universe, different operating systems</h4><div class="duo-spec">${AXN.map((ax,k)=>{const a=A.x[k],b=B.x[k],lo=Math.min(a,b),hi=Math.max(a,b);return`<button type="button" class="ds-row" data-ax="${k}"><span class="ds-l"><i>${ax[0]}</i><i>${ax[1]}</i></span><span class="ds-t"><span class="ds-gap" style="left:${(lo*100).toFixed(1)}%;width:${((hi-lo)*100).toFixed(1)}%"></span><span class="ds-d" style="left:${(a*100).toFixed(1)}%;--ec:${EC[ea]}"></span><span class="ds-d" style="left:${(b*100).toFixed(1)}%;--ec:${EC[eb]}"></span></span></button>`}).join('')}</div>
@@ -5406,12 +5425,12 @@ function duoHTML(X,ppl){const others=ppl.slice(1);if(!others.length)return`<div 
  const mf=`<h4 class="it-h">The magic, the friction and the glue</h4><div class="mfg-t" role="tablist">${mfg.map((m,i)=>`<button type="button" role="tab" aria-selected="${i==mfgSel}" data-mf="${i}" style="--mc:${m[3]}"><svg viewBox="0 0 60 60" aria-hidden="true">${i==0?dotDisc(22,30,15,m[3],{seed:1})+dotDisc(38,30,15,m[3],{seed:2}):i==1?dotDisc(18,30,14,m[3],{seed:3})+dotDisc(42,30,14,m[3],{seed:4})+'<path d="M30 12l-5 16h8l-5 20" fill="none" stroke="#f3eee6" stroke-width="2"/>':dotDisc(30,30,20,m[3],{seed:5})}</svg><span>${m[0]}</span></button>`).join('')}</div>
  <div class="mfg-c" style="--mc:${mfg[mfgSel][3]}"><small>${mfg[mfgSel][0]}</small><b>${mfg[mfgSel][1]}</b><p>${mfg[mfgSel][2]}</p></div>`;
  // situations
- const sI=CMP[duoSit][1];const sit=`<h4 class="it-h">Same situation, two different humans</h4><div class="duo-sitp">${CMP.map((c,i)=>`<button type="button" aria-pressed="${i==duoSit}" data-ds="${i}">${c[0]}</button>`).join('')}</div>
+ const ord=rel=='rom'?SIT_ORDER.rom:isFam(rel)?SIT_ORDER.fam:rel=='work'?SIT_ORDER.work:[0,1,2,3,4,5];if(duoSit==null||!ord.includes(duoSit))duoSit=ord[0];const sI=CMP[duoSit][1];const sit=`<h4 class="it-h">Same situation, two different humans</h4><div class="duo-sitp">${ord.map(i=>`<button type="button" aria-pressed="${i==duoSit}" data-ds="${i}">${CMP[i][0]}</button>`).join('')}</div>
  <div class="duo-vs"><div style="--ec:${EC[ea]}"><small>You</small><p>${sitText(A.x,sI)}</p></div><div style="--ec:${EC[eb]}"><small>${esc(B.n)}</small><p>${sitText(B.x,sI)}</p></div></div><p class="duo-tog">${together(A,B,sI)}</p>`;
  // cards
- const T=Object.keys(CARDS),Q=CARDS[T[cardT]],q=Q[cardI%Q.length].replace('{a}',AXN[AR.big][B.x[AR.big]>=.5?1:0].toLowerCase()).replace('{b}',esc(B.n));
+ const T=Object.keys(CARDS),Q=CARDS[T[cardT]].map(x=>isFam(rel)&&/first met/.test(x)?'What\'s your favourite memory of us as a family?':rel=='work'&&/comforted/.test(x)?'What helps you most on a stressful workday?':x),q=Q[cardI%Q.length].replace('{a}',AXN[AR.big][B.x[AR.big]>=.5?1:0].toLowerCase()).replace('{b}',esc(B.n));
  const cards=`<h4 class="it-h">Questions you've never asked each other</h4><div class="duo-ct">${T.map((t,i)=>`<button type="button" aria-pressed="${i==cardT}" data-ct="${i}">${t}</button>`).join('')}</div>
- <div class="duo-card" id="duoCard" style="--ca:${EC[ea]};--cb:${EC[eb]}"><svg viewBox="0 0 120 70" aria-hidden="true">${dotDisc(46,35,26,EC[ea],{seed:A.k})}${dotDisc(74,35,26,EC[eb],{seed:B.k})}<circle cx="60" cy="35" r="9" fill="#f3eee6"/><text x="60" y="39.5" text-anchor="middle" font-size="13" font-weight="700" fill="#1b1a28">?</text></svg><p>${q}</p><span>${cardI%Q.length+1} of ${Q.length} · swipe or tap for the next</span></div>`;
+ <div class="duo-card" id="duoCard" style="--ca:${EC[ea]};--cb:${EC[eb]}"><svg viewBox="0 0 120 70" aria-hidden="true">${discOf(46,35,26,A,{seed:A.k})}${discOf(74,35,26,B,{seed:B.k})}<circle cx="60" cy="35" r="9" fill="#f3eee6"/><text x="60" y="39.5" text-anchor="middle" font-size="13" font-weight="700" fill="#1b1a28">?</text></svg><p>${q}</p><span>${cardI%Q.length+1} of ${Q.length} · swipe or tap for the next</span></div>`;
  return pick+art+head+reveal+spec+gur+mf+sit+cards}
 
 // ---------- Constellation ----------
@@ -5422,7 +5441,7 @@ function consHTML(X,ppl){if(ppl.length<2)return`<div class="duo-empty"><h3>Your 
  const ks=ppl.map(q=>pKey(q.S)),si=consSel?ks.indexOf(consSel):-1;let s='',lines='';
  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const c=chem(P[i],P[j]).all,on=si<0||si==i||si==j;lines+=`<line x1="${pts[i][0].toFixed(1)}" y1="${pts[i][1].toFixed(1)}" x2="${pts[j][0].toFixed(1)}" y2="${pts[j][1].toFixed(1)}" stroke="${c>=80?'#F08A3C':'rgba(243,238,230,.6)'}" stroke-opacity="${on?(c>=80?.75:.25):.05}" stroke-width="${(.6+(c-50)/14).toFixed(2)}" ${c<66?'stroke-dasharray="2 4"':''}/>`;
   if(si>=0&&(si==i||si==j))lines+=`<text x="${((pts[i][0]+pts[j][0])/2).toFixed(1)}" y="${((pts[i][1]+pts[j][1])/2-4).toFixed(1)}" text-anchor="middle" class="uni-t sm">${c}%</text>`}
- P.forEach((o,i)=>{const[x,y]=pts[i];s+=`<g class="uni-p${si==i?' sel':''}" data-ck="${esc(ks[i])}" tabindex="0" role="button" aria-label="${esc(o.n)}">${dotDisc(x,y,i==0?22:19,EC[elOf(o)],{seed:o.k,spin:i==0?120:0})}<circle cx="${x}" cy="${y}" r="28" fill="transparent"/><text x="${x.toFixed(1)}" y="${(y+36).toFixed(1)}" text-anchor="middle" class="uni-t">${i==0?'You':esc(o.n)}</text></g>`});
+ P.forEach((o,i)=>{const[x,y]=pts[i];s+=`<g class="uni-p${si==i?' sel':''}" data-ck="${esc(ks[i])}" tabindex="0" role="button" aria-label="${esc(o.n)}">${discOf(x,y,i==0?22:19,o,{seed:o.k,spin:i==0?120:0})}<circle cx="${x}" cy="${y}" r="28" fill="transparent"/><text x="${x.toFixed(1)}" y="${(y+36).toFixed(1)}" text-anchor="middle" class="uni-t">${i==0?'You':esc(o.n)}</text></g>`});
  const ec=[0,0,0,0];P.forEach(o=>ec[elOf(o)]++);const top=ec.indexOf(Math.max(...ec)),mixed=Math.max(...ec)/n<.45,[gn,gl]=mixed?['The Council of Beautiful Chaos',`${n} personalities. At least ${n+3} opinions. Somehow, it works.`]:GROUPN[top];
  const used=new Set(),aw=AWARDS.map(([k,hi,t])=>{const order=[...P.keys()].sort((a,b)=>hi?P[b].x[k]-P[a].x[k]:P[a].x[k]-P[b].x[k]);const w=order.find(i=>!used.has(i))??order[0];used.add(w);if(used.size>=n)used.clear();return[t,w]}).slice(0,Math.min(6,Math.max(3,n)));
  let card='';if(si>=0){const best=P.map((o,j)=>j==si?-1:chem(P[si],o).all),bj=best.indexOf(Math.max(...best));card=`<p class="cons-cap">${si==0?'You':esc(P[si].n)} ${si==0?'are':'is'} closest to <b>${bj==0?'you':esc(P[bj].n)}</b> (${best[bj]}%). Tap again to see everyone.</p>`}
@@ -5430,7 +5449,7 @@ function consHTML(X,ppl){if(ppl.length<2)return`<div class="duo-empty"><h3>Your 
  return`<div class="cons-head"><small>Group constellation</small><h3>${gn}</h3><p>${gl}</p></div>
  <svg viewBox="0 0 360 ${cy*2+20}" class="uni-svg cons-svg" role="group" aria-label="Your group constellation">${lines}${s}</svg>${card||'<p class="uni-hint">Tap anyone to see their brightest links. Orange lines mean strong chemistry.</p>'}
  <h4 class="it-h">Your group's elements</h4><div class="cons-el">${ec.map((c,i)=>c?`<span style="flex:${c};background:${EC[i]}"></span>`:'').join('')}</div><div class="duo-key">${ec.map((c,i)=>c?`<span><i style="background:${EC[i]}"></i>${ECN[i]} ${c}</span>`:'').join('')}</div>
- <h4 class="it-h">Cosmic awards</h4><div class="cons-aw">${aw.map(([t,w])=>`<div style="--ec:${EC[elOf(P[w])]}"><svg viewBox="0 0 40 40" aria-hidden="true">${dotDisc(20,20,16,EC[elOf(P[w])],{seed:P[w].k})}</svg><small>${t}</small><b>${w==0?'You':esc(P[w].n)}</b></div>`).join('')}</div>
+ <h4 class="it-h">Cosmic awards</h4><div class="cons-aw">${aw.map(([t,w])=>`<div style="--ec:${EC[elOf(P[w])]}"><svg viewBox="0 0 40 40" aria-hidden="true">${discOf(20,20,16,P[w],{seed:P[w].k})}</svg><small>${t}</small><b>${w==0?'You':esc(P[w].n)}</b></div>`).join('')}</div>
  <div class="duo-card cons-pr"><small>Conversation starter</small><p>${pr}</p><button type="button" class="cn-ghost" id="nextPrompt">Another one</button></div>`}
 
 // ---------- render + wiring ----------
@@ -5454,7 +5473,7 @@ function conV90(X,ppl){const me={S:X.S};
   try{const Y=profileOf(nf);personAdd(Y.S,nf);if(rp())relSet(pKey(Y.S),rp());uniAdd=false;uniSel=pKey(Y.S);R()}catch(e){$('aMsg').textContent='Could not read those details. Check the date.'}};
  // duo
  const D=$('cp1');D.querySelectorAll('[data-dk]').forEach(b=>b.onclick=()=>{duoK=b.dataset.dk;R()});
- if($('duoRel'))$('duoRel').onchange=e=>relSet(duoK,e.target.value);
+ if($('duoRel'))$('duoRel').onchange=e=>{relSet(duoK,e.target.value);duoSit=null;R()};
  if($('duoRev'))$('duoRev').onclick=()=>{const art=D.querySelector('.duo-art');art.classList.add('meeting');setTimeout(()=>{revSet(pKey(X.S)+'>'+duoK);R();const a=$('cp1').querySelector('.duo-arch');if(a)a.classList.add('pop')},1100)};
  const ppA=sumOf(X.S),pB=ppl.find(q=>pKey(q.S)==duoK);if(pB){const B=sumOf(pB.S);
   D.querySelectorAll('[data-ax]').forEach(b=>b.onclick=()=>{const k=+b.dataset.ax,a=ppA.x[k],c=B.x[k],ax=AXN[k],gap=Math.abs(a-c);D.querySelectorAll('.ds-row').forEach(x=>x.classList.toggle('on',x===b));
