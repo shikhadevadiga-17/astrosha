@@ -2086,6 +2086,31 @@ body[data-mv="bc"] .dsc{margin-top:10px}
 .duo-art.meeting .duo-core{r:13px}
 .duo-arch .duo-meet{display:block!important;text-align:center}
 .duo-meet i{display:inline-block;vertical-align:middle;margin:-2px 8px 0 0}
+.duo-sub{font-size:13.5px;color:rgba(243,238,230,.7);margin:-4px 0 10px}
+.pw-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pw{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:20px;background:color-mix(in srgb,var(--pc) 22%,#17161f);border:1px solid rgba(255,255,255,.07)}
+.pw svg{width:26px;height:26px;fill:none;stroke:var(--pc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px;filter:brightness(1.3)}
+.pw b{font-size:15px;color:#f3eee6;line-height:1.25}
+.pw small{font-size:12.5px;line-height:1.4;color:rgba(243,238,230,.72)}
+.mis-q{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.mis-q div{border-radius:18px;padding:12px 14px;background:color-mix(in srgb,var(--ec) 26%,#17161f);border:1px solid rgba(255,255,255,.07)}
+.mis-q small,.mis-step small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,238,230,.65)}
+.mis-q p{margin:6px 0 0;font-size:14px;line-height:1.45;color:#f3eee6}
+.mis-step{position:relative;margin-top:22px;text-align:center}
+.mis-step::before{content:"";position:absolute;left:50%;top:-18px;width:1px;height:14px;background:rgba(243,238,230,.3)}
+.mis-step.on{text-align:left;border-radius:18px;padding:14px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.mis-step.try.on{background:rgba(143,166,94,.16);border-color:rgba(143,166,94,.35)}
+.mis-step.pop{animation:cnUp .4s cubic-bezier(.2,.8,.2,1)}
+.mis-step p{margin:6px 0 0;font-size:14.5px;line-height:1.5;color:#f3eee6}
+.hm2{margin-top:8px;border-radius:24px;padding:16px 18px;background:color-mix(in srgb,var(--ec) 22%,#17161f);border:1px solid rgba(255,255,255,.08);animation:cnUp .35s}
+.hm2-h{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.hm2-h svg{width:64px;height:64px;flex:none}
+.hm2-h small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,238,230,.65)}
+.hm2-h b{font-size:22px;color:#f3eee6}
+.hm2-r{padding:12px 0;border-top:1px solid rgba(255,255,255,.1)}
+.hm2-r small{font-size:12.5px;font-weight:600;color:#f3eee6}
+.hm2-r p{margin:4px 0 0;font-size:14px;line-height:1.45;color:rgba(243,238,230,.82)}
+.hm2-n{margin:6px 0 0;font-size:12px;color:rgba(243,238,230,.55)}
 </style>
 </head>
 <body>
@@ -5431,7 +5456,22 @@ function duoHTML(X,ppl){const others=ppl.slice(1);if(!others.length)return`<div 
  const T=Object.keys(CARDS),Q=CARDS[T[cardT]].map(x=>isFam(rel)&&/first met/.test(x)?'What\'s your favourite memory of us as a family?':rel=='work'&&/comforted/.test(x)?'What helps you most on a stressful workday?':x),q=Q[cardI%Q.length].replace('{a}',AXN[AR.big][B.x[AR.big]>=.5?1:0].toLowerCase()).replace('{b}',esc(B.n));
  const cards=`<h4 class="it-h">Questions you've never asked each other</h4><div class="duo-ct">${T.map((t,i)=>`<button type="button" aria-pressed="${i==cardT}" data-ct="${i}">${t}</button>`).join('')}</div>
  <div class="duo-card" id="duoCard" style="--ca:${EC[ea]};--cb:${EC[eb]}"><svg viewBox="0 0 120 70" aria-hidden="true">${discOf(46,35,26,A,{seed:A.k})}${discOf(74,35,26,B,{seed:B.k})}<circle cx="60" cy="35" r="9" fill="#f3eee6"/><text x="60" y="39.5" text-anchor="middle" font-size="13" font-weight="700" fill="#1b1a28">?</text></svg><p>${q}</p><span>${cardI%Q.length+1} of ${Q.length} · swipe or tap for the next</span></div>`;
- return pick+art+head+reveal+spec+gur+mf+sit+cards}
+ 
+ // superpowers
+ const pw=POW.map(p=>[p,p[2](A,B)]).sort((x,y)=>y[1]-x[1]).slice(0,4);
+ const pows=`<h4 class="it-h">Your shared superpowers</h4><p class="duo-sub">Not just how compatible you are, but what you two are especially good at together.</p><div class="pw-g">${pw.map(([p],i)=>`<div class="pw" style="--pc:${[EC[ea],EC[eb],EC[DE.sh],EC[(DE.sh+1)%4]][i]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p[3]}"/></svg><b>${p[0]}</b><small>${p[1]}</small></div>`).join('')}</div>`;
+ // misunderstanding
+ const diffs=A.x.map((v,k)=>[Math.abs(v-B.x[k]),k]).sort((x,y)=>y[0]-x[0]).slice(0,3).map(d=>d[1]);if(misSel==null||!diffs.includes(misSel))misSel=diffs[0];
+ const M=MIS[misSel],aHi=A.x[misSel]>=B.x[misSel],qa=aHi?M[2]:M[1],qb=aHi?M[1]:M[2];
+ const mis=`<h4 class="it-h">Anatomy of a misunderstanding</h4><div class="duo-sitp">${diffs.map(k=>`<button type="button" aria-pressed="${k==misSel}" data-mis="${k}">${MIS[k][0]}</button>`).join('')}</div>
+ <div class="mis-q"><div style="--ec:${EC[ea]}"><small>You think</small><p>"${qa}"</p></div><div style="--ec:${EC[eb]}"><small>${esc(B.n)} thinks</small><p>"${qb}"</p></div></div>
+ <div class="mis-step${misStep>=1?' on':''}">${misStep>=1?`<small>What's actually different?</small><p>${M[3]}</p>`:`<button type="button" class="cn-ghost" data-mstep="1">What's actually different?</button>`}</div>
+ ${misStep>=1?`<div class="mis-step try${misStep>=2?' on':''}">${misStep>=2?`<small>Something to try together</small><p>${M[4]}</p>`:`<button type="button" class="cn-ghost" data-mstep="2">Something to try together</button>`}</div>`:''}`;
+ // human manuals for each other
+ const who=hmFor==0?B:A,wc=hmFor==0?EC[eb]:EC[ea],wn=hmFor==0?esc(B.n):'you',man=manualOf(who);
+ const hm=`<h4 class="it-h">Your human manual, for each other</h4><div class="duo-ct">${[`How to human with ${esc(B.n)}`,`How ${esc(B.n)} can human with you`].map((t,i)=>`<button type="button" aria-pressed="${i==hmFor}" data-hmf="${i}">${t}</button>`).join('')}</div>
+ <div class="hm2" style="--ec:${wc}"><div class="hm2-h"><svg viewBox="0 0 80 80" aria-hidden="true">${discOf(40,40,34,who,{seed:who.k,spin:120})}</svg><div><small>How to human with</small><b>${hmFor==0?esc(B.n):'You'}</b></div></div>${man.map(([h,t])=>`<div class="hm2-r"><small>${h}</small><p>${t}</p></div>`).join('')}<p class="hm2-n">${hmFor==0?`Share this with ${esc(B.n)}: they can tell you if we got it right.`:`This is what ${esc(B.n)} sees about you.`}</p></div>`;
+ return pick+art+head+reveal+spec+gur+mf+pows+mis+hm+sit+cards}
 
 // ---------- Constellation ----------
 const GROUPN=[['The Bonfire Council','Big energy, bigger opinions, and someone always volunteering for something.'],['The Steady Orchard','Calm, loyal and dependable. The family others call in an emergency.'],['The Big Ideas Club','A thousand ideas a minute. Somebody please write them down.'],['The Deep End Society','Feelings run deep, and so do the conversations.']];
@@ -5472,7 +5512,7 @@ function conV90(X,ppl){const me={S:X.S};
   const nf={name:nm,gender:'Prefer not to say',d,m,y,h:hh,mi,hasTime:!!tv,place:cv?label(h0):'Dubai, UAE',lat:h0.la,lon:h0.lo,tz:off??4};
   try{const Y=profileOf(nf);personAdd(Y.S,nf);if(rp())relSet(pKey(Y.S),rp());uniAdd=false;uniSel=pKey(Y.S);R()}catch(e){$('aMsg').textContent='Could not read those details. Check the date.'}};
  // duo
- const D=$('cp1');D.querySelectorAll('[data-dk]').forEach(b=>b.onclick=()=>{duoK=b.dataset.dk;R()});
+ const D=$('cp1');D.querySelectorAll('[data-dk]').forEach(b=>b.onclick=()=>{duoK=b.dataset.dk;misSel=null;misStep=0;R()});
  if($('duoRel'))$('duoRel').onchange=e=>{relSet(duoK,e.target.value);duoSit=null;R()};
  if($('duoRev'))$('duoRev').onclick=()=>{const art=D.querySelector('.duo-art');art.classList.add('meeting');setTimeout(()=>{revSet(pKey(X.S)+'>'+duoK);R();const a=$('cp1').querySelector('.duo-arch');if(a)a.classList.add('pop')},1100)};
  const ppA=sumOf(X.S),pB=ppl.find(q=>pKey(q.S)==duoK);if(pB){const B=sumOf(pB.S);
@@ -5481,6 +5521,9 @@ function conV90(X,ppl){const me={S:X.S};
   const C=chem(ppA,B),gm={0:'s',1:'p',2:'m',3:'n'};D.querySelectorAll('[data-dg]').forEach(b=>b.onclick=()=>{const v=C.v.find(x=>x[0]==gm[b.dataset.dg]);D.querySelectorAll('.dg').forEach(x=>x.classList.toggle('on',x===b));$('duoGT').textContent=`${GU[v[0]].n}: ${v[2]}`});
   D.querySelectorAll('[data-mf]').forEach(b=>b.onclick=()=>{mfgSel=+b.dataset.mf;R()});
   D.querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>{duoSit=+b.dataset.ds;R()});
+  D.querySelectorAll('[data-mis]').forEach(b=>b.onclick=()=>{misSel=+b.dataset.mis;misStep=0;R()});
+  D.querySelectorAll('[data-mstep]').forEach(b=>b.onclick=()=>{misStep=+b.dataset.mstep;R();const t=$('cp1').querySelectorAll('.mis-step.on');const l=t[t.length-1];if(l){l.classList.add('pop');l.scrollIntoView({block:'nearest',behavior:'smooth'})}});
+  D.querySelectorAll('[data-hmf]').forEach(b=>b.onclick=()=>{hmFor=+b.dataset.hmf;R()});
   D.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>{cardT=+b.dataset.ct;cardI=0;R()});
   const card=$('duoCard');if(card){let sx=null;const nx=dir=>{card.classList.add(dir<0?'out-l':'out-r');setTimeout(()=>{cardI=(cardI+(dir<0?1:-1)+50)%50;R();const c=$('duoCard');c.classList.add(dir<0?'in-r':'in-l');requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.remove('in-r','in-l')))},220)};
    card.addEventListener('pointerdown',e=>{sx=e.clientX});card.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;nx(Math.abs(dx)>40&&dx>0?1:-1)});card.tabIndex=0;card.setAttribute('role','button');card.onkeydown=e=>{if(e.key=='Enter'||e.key==' '||e.key=='ArrowRight'){e.preventDefault();nx(-1)}if(e.key=='ArrowLeft')nx(1)}}}
@@ -5488,6 +5531,28 @@ function conV90(X,ppl){const me={S:X.S};
  $('cp2').querySelectorAll('[data-ck]').forEach(g=>{const f=()=>{consSel=consSel==g.dataset.ck?null:g.dataset.ck;R()};g.onclick=f;g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f()}}});
  if($('nextPrompt'))$('nextPrompt').onclick=()=>{promptI++;R()}}
 
+
+// v92: superpowers, misunderstandings, human manuals
+const POW=[['Building something','Vision meets practical execution.',(a,b)=>Math.max(a.x[5]*(1-b.x[5]),b.x[5]*(1-a.x[5]))+Math.max(a.x[0],b.x[0])*.5,'M4 20h16M6 20V10l6-5 6 5v10M10 20v-5h4v5'],
+ ['Solving problems','Two very different ways of seeing the same issue.',(a,b)=>Math.abs(a.x[5]-b.x[5])+Math.abs(a.x[1]-b.x[1])*.6,'M9 3h6v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H3v-6a2 2 0 1 0 0-4V3z'],
+ ['Hosting people','Organisation meets entertainment.',(a,b)=>Math.max(a.x[3]*b.x[0],b.x[3]*a.x[0])+(a.x[3]+b.x[3])*.25,'M4 20l4-12 8 8zM14 4l1 3M18 6l-2 2M20 10l-3 1'],
+ ['Exploring the world','Curiosity meets preparation.',(a,b)=>Math.max(a.x[4]*b.x[0],b.x[4]*a.x[0])+(a.x[4]+b.x[4])*.25,'M12 3a9 9 0 1 0 .01 0M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'],
+ ['Supporting others','Empathy meets practical action.',(a,b)=>Math.max(a.x[1]*(1-b.x[5]),b.x[1]*(1-a.x[5]))+(a.x[1]+b.x[1])*.25,'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z'],
+ ['Creating new ideas','Imagination meets constructive challenge.',(a,b)=>Math.max(a.x[5]*b.x[2],b.x[5]*a.x[2])+(a.x[4]+b.x[4])*.3,'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.4.3.5.7.5 1.1h6c0-.4.1-.8.5-1.1A6 6 0 0 0 12 3z'],
+ ['Keeping traditions alive','The family stories are safe with you two.',(a,b)=>(2-a.x[4]-b.x[4])*.8,'M12 3v4M8 7h8M7 21V11h10v10M10 21v-5h4v5'],
+ ['Calm in a crisis','When everyone panics, you two make the plan.',(a,b)=>(2-a.x[1]-b.x[1])*.5+(a.x[0]+b.x[0])*.3,'M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7z']];
+const MIS=[['Making plans','Why do we need to plan everything? Can\'t we just see what happens?','How am I supposed to relax if I don\'t know what\'s happening?','One links freedom with fun. The other links preparation with peace of mind.','Agree on the essentials, then leave some time deliberately unplanned. Both of you get what you need.'],
+ ['When something goes wrong','Let\'s stay calm and just fix it.','Why aren\'t you more upset? Do you even care?','One shows care by staying steady. The other shows care by feeling it out loud.','Name the feeling first, then fix the problem. Thirty seconds of "that\'s rubbish" goes a long way.'],
+ ['Giving feedback','Why are you being so harsh about it?','I\'m just being honest. Why are you upset?','One hears directness as anger. The other hears softness as hiding something.','Ask first: "Do you want it straight or gently?" and respect the answer.'],
+ ['The weekend','I just want a quiet night in.','Everyone\'s going! Why don\'t you want to come?','One recharges alone, the other with people. Neither is rejecting the other.','Take turns: one social plan, one quiet plan. And leave parties at different times, guilt-free.'],
+ ['Family occasions','Why change what works? This is how we\'ve always done it.','Can\'t we try something different for once?','One finds comfort in tradition. The other finds joy in something new.','Keep the core ritual, and change one small thing each time.'],
+ ['Big decisions','That sounds lovely, but how would it actually work?','Why do you always shoot my ideas down?','One is testing the idea to make it real. The other hears it as a no.','Dream first for five minutes, then plan. Try "yes, and how" instead of "but".']];
+const HM_HAPPY=[['Surprise them with a last-minute adventure.','Stick to the plan you made together.'],['Give them calm, steady company.','Remember the little things they mentioned weeks ago.'],['Notice the quiet things they do for everyone.','Back their big ideas out loud.'],['Plan a cosy one-to-one, not a crowd.','Invite them along, always.'],['Keep the family rituals going with them.','Try something new together.'],['Help with something practical and real.','Dream big with them, without the "but".']];
+const HM_AVOID=[['Over-scheduling their free time.','Changing plans at the last minute without asking.'],['Pushing them to talk before they\'re ready.','Forgetting the dates that matter to them.'],['Raising your voice, even jokingly.','Beating around the bush: they\'d rather you said it.'],['Sharing their news before they do.','Cancelling on them at the last minute.'],['Brushing off the traditions they love.','"We\'ve always done it this way."'],['Vague plans with no details.','Dismissing their ideas as unrealistic.']];
+function manualOf(o){const r=o.x.map((v,k)=>[Math.abs(v-.5),k]).sort((a,b)=>b[0]-a[0]),p=k=>o.x[k]>=.5?1:0;
+ const stressed=o.x[1]>=.5?(o.x[3]>=.5?'Ask whether they want advice or just someone to listen, then get them out with people they love.':'Ask whether they want advice or simply someone to listen.'):(o.x[3]>=.5?'Give them a moment to think, then a distraction with friends.':'Offer some breathing room before revisiting the conversation.');
+ return[['When stressed',stressed],['To make them happy',HM_HAPPY[r[0][1]][p(r[0][1])]],['Avoid',HM_AVOID[r[1][1]][p(r[1][1])]]]}
+let misSel=null,misStep=0,hmFor=0;
 /*ENDRINGS*/
 }
 
