@@ -2111,6 +2111,11 @@ body[data-mv="bc"] .dsc{margin-top:10px}
 .hm2-r small{font-size:12.5px;font-weight:600;color:#f3eee6}
 .hm2-r p{margin:4px 0 0;font-size:14px;line-height:1.45;color:rgba(243,238,230,.82)}
 .hm2-n{margin:6px 0 0;font-size:12px;color:rgba(243,238,230,.55)}
+.duo-tabs{position:sticky;top:calc(env(safe-area-inset-top) + 76px);z-index:4;margin-top:26px;background:#22212d;box-shadow:0 6px 18px rgba(0,0,0,.35);scroll-margin-top:96px}
+.duo-pan{animation:cnUp .35s cubic-bezier(.2,.8,.2,1)}
+.duo-pan>.it-h:first-child{margin-top:18px}
+.duo-tabs{top:calc(max(14px,env(safe-area-inset-top)) + 54px)!important;box-shadow:0 -16px 0 6px #1b1a2b,0 8px 16px rgba(0,0,0,.35)!important}
+.duo-tabs button{white-space:nowrap;font-size:12.5px!important;padding:9px 4px!important}
 </style>
 </head>
 <body>
@@ -5417,7 +5422,7 @@ function uniHTML(X,ppl){const me=sumOf(X.S),others=ppl.slice(1),cx=180,cy=180,R=
  const sp=uniSel&&others.find(p=>pKey(p.S)==uniSel);let card='';
  if(sp){const S=sumOf(sp.S),C=chem(me,S),A=duoArch(me,S),rel=relGet()[uniSel];card=`<div class="uni-card" style="--ec:${EC[elOf(S)]}"><div class="uni-ch"><b>${esc(S.n)}</b><span>${rel?relName(rel)+' · ':''}${MASH[S.w][S.a][0]}</span></div>
   <div class="uni-cm"><span class="uni-pc">${C.all}%</span><span><b>${C.lab}</b><small>${C.agree} of 4 gurus see sparks · ${A.name}</small></span></div>
-  <div class="uni-btns"><button type="button" class="cn-go" data-duo="${esc(uniSel)}">See us together<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h14M13 5l6 6-6 6"/></svg></button>${sp.f?`<button type="button" class="cn-ghost" data-open2="${esc(uniSel)}">Their reading</button>`:''}<button type="button" class="cn-ghost" data-rm2="${esc(uniSel)}">Remove</button></div></div>`}
+  <div class="uni-btns"><button type="button" class="cn-go" data-duo="${esc(uniSel)}">See us together<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h14M13 5l6 6-6 6"/></svg></button><button type="button" class="cn-ghost" data-rm2="${esc(uniSel)}">Remove</button></div></div>`}
  return`<div class="uni"><p class="uni-sum">${others.length?`<b>${others.length}</b> ${others.length==1?'star orbits':'stars orbit'} you. The closer they are, the stronger your chemistry.`:'Your universe is quiet for now. Invite someone and watch them start to orbit you.'}</p>
  <svg viewBox="0 0 360 360" class="uni-svg" role="group" aria-label="Your universe">${s}</svg>${others.length?'<p class="uni-hint">Tap a star to see your chemistry.</p>':''}${card}
  <h4 class="it-h">Grow your universe</h4><div class="uni-add">
@@ -5471,7 +5476,9 @@ function duoHTML(X,ppl){const others=ppl.slice(1);if(!others.length)return`<div 
  const who=hmFor==0?B:A,wc=hmFor==0?EC[eb]:EC[ea],wn=hmFor==0?esc(B.n):'you',man=manualOf(who);
  const hm=`<h4 class="it-h">Your human manual, for each other</h4><div class="duo-ct">${[`How to human with ${esc(B.n)}`,`How ${esc(B.n)} can human with you`].map((t,i)=>`<button type="button" aria-pressed="${i==hmFor}" data-hmf="${i}">${t}</button>`).join('')}</div>
  <div class="hm2" style="--ec:${wc}"><div class="hm2-h"><svg viewBox="0 0 80 80" aria-hidden="true">${discOf(40,40,34,who,{seed:who.k,spin:120})}</svg><div><small>How to human with</small><b>${hmFor==0?esc(B.n):'You'}</b></div></div>${man.map(([h,t])=>`<div class="hm2-r"><small>${h}</small><p>${t}</p></div>`).join('')}<p class="hm2-n">${hmFor==0?`Share this with ${esc(B.n)}: they can tell you if we got it right.`:`This is what ${esc(B.n)} sees about you.`}</p></div>`;
- return pick+art+head+reveal+spec+gur+mf+pows+mis+hm+sit+cards}
+ const TABS=[['Our chemistry',gur+pows+mf],['Understanding us',mis+hm],['Playground',sit+cards]];if(duoTab>2)duoTab=0;
+ const tabs=`<div class="gd-tabs duo-tabs" role="tablist" aria-label="Explore your connection">${TABS.map((t,i)=>`<button type="button" role="tab" id="dtab${i}" aria-selected="${i==duoTab}" aria-controls="dpan" data-dt="${i}">${t[0]}</button>`).join('')}</div><div id="dpan" role="tabpanel" aria-labelledby="dtab${duoTab}" class="duo-pan">${TABS[duoTab][1]}</div>`;
+ return pick+art+head+reveal+spec+tabs}
 
 // ---------- Constellation ----------
 const GROUPN=[['The Bonfire Council','Big energy, bigger opinions, and someone always volunteering for something.'],['The Steady Orchard','Calm, loyal and dependable. The family others call in an emergency.'],['The Big Ideas Club','A thousand ideas a minute. Somebody please write them down.'],['The Deep End Society','Feelings run deep, and so do the conversations.']];
@@ -5524,6 +5531,8 @@ function conV90(X,ppl){const me={S:X.S};
   D.querySelectorAll('[data-mis]').forEach(b=>b.onclick=()=>{misSel=+b.dataset.mis;misStep=0;R()});
   D.querySelectorAll('[data-mstep]').forEach(b=>b.onclick=()=>{misStep=+b.dataset.mstep;R();const t=$('cp1').querySelectorAll('.mis-step.on');const l=t[t.length-1];if(l){l.classList.add('pop');l.scrollIntoView({block:'nearest',behavior:'smooth'})}});
   D.querySelectorAll('[data-hmf]').forEach(b=>b.onclick=()=>{hmFor=+b.dataset.hmf;R()});
+  D.querySelectorAll('[data-dt]').forEach(b=>{b.onclick=()=>{duoTab=+b.dataset.dt;R();const t=$('dtab'+duoTab);if(t){t.focus();const top=t.getBoundingClientRect().top;if(top<90||top>innerHeight-120)t.scrollIntoView({block:'start',behavior:'smooth'})}};
+   b.onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();duoTab=(duoTab+(e.key=='ArrowRight'?1:2))%3;R();$('dtab'+duoTab).focus()}}});
   D.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>{cardT=+b.dataset.ct;cardI=0;R()});
   const card=$('duoCard');if(card){let sx=null;const nx=dir=>{card.classList.add(dir<0?'out-l':'out-r');setTimeout(()=>{cardI=(cardI+(dir<0?1:-1)+50)%50;R();const c=$('duoCard');c.classList.add(dir<0?'in-r':'in-l');requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.remove('in-r','in-l')))},220)};
    card.addEventListener('pointerdown',e=>{sx=e.clientX});card.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;nx(Math.abs(dx)>40&&dx>0?1:-1)});card.tabIndex=0;card.setAttribute('role','button');card.onkeydown=e=>{if(e.key=='Enter'||e.key==' '||e.key=='ArrowRight'){e.preventDefault();nx(-1)}if(e.key=='ArrowLeft')nx(1)}}}
@@ -5552,7 +5561,7 @@ const HM_AVOID=[['Over-scheduling their free time.','Changing plans at the last 
 function manualOf(o){const r=o.x.map((v,k)=>[Math.abs(v-.5),k]).sort((a,b)=>b[0]-a[0]),p=k=>o.x[k]>=.5?1:0;
  const stressed=o.x[1]>=.5?(o.x[3]>=.5?'Ask whether they want advice or just someone to listen, then get them out with people they love.':'Ask whether they want advice or simply someone to listen.'):(o.x[3]>=.5?'Give them a moment to think, then a distraction with friends.':'Offer some breathing room before revisiting the conversation.');
  return[['When stressed',stressed],['To make them happy',HM_HAPPY[r[0][1]][p(r[0][1])]],['Avoid',HM_AVOID[r[1][1]][p(r[1][1])]]]}
-let misSel=null,misStep=0,hmFor=0;
+let misSel=null,misStep=0,hmFor=0,duoTab=0;
 /*ENDRINGS*/
 }
 
