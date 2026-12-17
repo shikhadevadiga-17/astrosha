@@ -2330,6 +2330,24 @@ html,body{background:#1b1a2b!important;background-image:none!important}
 .lk2-x>div{padding:12px 6px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);text-align:center}
 .lk2-x small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:rgba(243,238,230,.55)}
 .lk2-x b{display:block;font:700 21px/1.1 Caveat,cursive;color:#EE9A4A;margin:4px 0 2px;text-transform:capitalize}.lk2-x span{font-size:11.5px;color:rgba(243,238,230,.55)}
+/* v101: share sheet */
+.sh2{position:fixed;inset:0;z-index:300;display:flex;align-items:flex-end;justify-content:center}
+.sh2-bg{position:absolute;inset:0;background:rgba(10,9,18,.6);opacity:0;transition:opacity .28s;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.sh2-p{position:relative;width:100%;max-width:520px;max-height:92dvh;overflow-y:auto;box-sizing:border-box;padding:12px 20px calc(20px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:#1f1e31;border:1px solid rgba(255,255,255,.08);border-bottom:0;transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.sh2.in .sh2-bg{opacity:1}.sh2.in .sh2-p{transform:none}
+.sh2.out .sh2-bg{opacity:0}.sh2.out .sh2-p{transform:translateY(100%);transition-duration:.26s}
+.sh2-grab{display:block;width:40px;height:4px;border-radius:2px;background:rgba(243,238,230,.25);margin:0 auto 10px}
+.sh2-x{position:absolute;top:12px;right:14px}
+.sh2-k{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:rgba(243,238,230,.6)}
+.sh2-p h3{margin:2px 0 0;font-size:26px;font-weight:500;color:#f3eee6}
+.sh2 .cid{margin-top:12px}.sh2 .cid-q .qr{width:140px;height:140px}
+.sh2-a{margin-top:14px}.sh2-a .go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}.sh2-a .go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sh2-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.sh2-r>*{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:13px;font-weight:600;color:#f3eee6;text-align:center}
+.sh2-r svg{width:22px;height:22px;fill:none;stroke:#EE9A4A;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sh2-r>*:focus-visible{outline:2px solid #F08A3C}.sh2-r button:disabled{opacity:.5}
+.sh2-m{font-size:12.5px;line-height:1.5;color:rgba(243,238,230,.6);margin:12px 0 0;text-align:center;min-height:1.5em}
+@media(prefers-reduced-motion:reduce){.sh2-p,.sh2-bg{transition:none}}
 </style>
 </head>
 <body>
@@ -4629,7 +4647,7 @@ const TONE_EX=['"Mercury is being dramatic today. Text back anyway, just not in 
 function setTone(X,i){sitMode=i;cTone=i;try{localStorage.setItem('jy-tone',cTone)}catch(e){}document.querySelectorAll('[data-tone]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.tone==cTone));document.querySelectorAll('[data-rt]').forEach(el=>{const [k,j]=el.dataset.rt.split(':');el.textContent=RT[k][+j][sitMode]});sitRender(X);meRender(X)}
 function openProfile(X){const f=X.f,S=$('areaSheet'),ini=(f.name.trim()[0]||'S').toUpperCase(),t=f.hasTime?(()=>{const h=f.h%12||12;return`${h}:${String(f.mi).padStart(2,'0')} ${f.h<12?'am':'pm'}`})():f.tw?capF(TIMES[f.tw][2]):'Unknown';
  const G={Female:'Woman',Male:'Man'}[f.gender]||'Prefer not to say';
- const draw=()=>{S.innerHTML=`<div class="scr pf"><div class="rv-top"><button class="ib" id="arBack" aria-label="Back"><svg viewBox="0 0 22 22"><path d="M14 4 7 11l7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="pf-t">Profile</span><button class="ib" id="pfShare" aria-label="Share my card"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 7.5 12 4l4 3.5M6 12v7h12v-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+ const draw=()=>{S.innerHTML=`<div class="scr pf"><div class="rv-top"><button class="ib" id="arBack" aria-label="Back"><svg viewBox="0 0 22 22"><path d="M14 4 7 11l7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="pf-t">Profile</span><button class="ib" id="pfShare" aria-label="Share my cosmic ID"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 7.5 12 4l4 3.5M6 12v7h12v-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
  <div class="pf-h"><span class="pf-av">${MARK4}<b>${esc(ini)}</b></span><h2>${esc(f.name.split(' ')[0])||'You'}</h2></div>
  <h4 class="it-h">Reading tone</h4><div class="pf-seg" role="radiogroup" aria-label="Reading tone">${MODES.map((m,i)=>`<button role="radio" aria-checked="${i==sitMode}" data-pt="${i}">${m[0]}</button>`).join('')}</div>
  <p class="pf-d">${MODES[sitMode][1]}</p><div class="pf-ex"><small>Sounds like</small><p>${TONE_EX[sitMode]}</p></div>
@@ -4644,7 +4662,7 @@ function openProfile(X){const f=X.f,S=$('areaSheet'),ini=(f.name.trim()[0]||'S')
   const d=$('pfDel');if(d)d.onclick=()=>{if(d.dataset.sure){try{localStorage.removeItem('jy-last')}catch(e){}try{last=null;drawLast()}catch(e){}close();$('home').click()}else{d.dataset.sure=1;d.textContent='Tap again to delete for good'}};
   $('arBack').focus()};
  S.style.background='#1b1a2b';S.style.setProperty('--sheet','#1b1a2b');S.hidden=false;S.scrollTop=0;document.body.style.overflow='hidden';draw()}
-function aheadHTML(f){const ini=(f.name.trim()[0]||'S').toUpperCase();return`<header class="ah"><div class="ah-mark" role="button" tabindex="0" aria-label="Astro Sha, go home">${MARK4}</div><div class="ah-id"><b>${esc(f.name.split(' ')[0])||'Your stars'}</b><small>${f.d} ${MON[f.m-1]} ${f.y} · ${esc(String(f.place||'').split(',')[0])}</small></div><div class="ah-r"><button class="ah-ic" id="shareBtn" aria-label="Share my card"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 7.5 12 4l4 3.5M6 12v7h12v-7"/></svg></button><button class="ah-ic ah-me" id="meBtn" aria-label="Open my profile">${esc(ini)}</button></div></header>`}
+function aheadHTML(f){const ini=(f.name.trim()[0]||'S').toUpperCase();return`<header class="ah"><div class="ah-mark" role="button" tabindex="0" aria-label="Astro Sha, go home">${MARK4}</div><div class="ah-id"><b>${esc(f.name.split(' ')[0])||'Your stars'}</b><small>${f.d} ${MON[f.m-1]} ${f.y} · ${esc(String(f.place||'').split(',')[0])}</small></div><div class="ah-r"><button class="ah-ic" id="shareBtn" aria-label="Share my cosmic ID"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 7.5 12 4l4 3.5M6 12v7h12v-7"/></svg></button><button class="ah-ic ah-me" id="meBtn" aria-label="Open my profile">${esc(ini)}</button></div></header>`}
 const DSUB=['Decoded','In action','Underneath','In the stars'];
 let dsubI=0;
 function inkFit(){document.querySelectorAll('svg[data-fit]').forEach(sv=>{if(sv.dataset.done)return;const g=sv.firstElementChild;let b;try{b=g.getBBox()}catch(e){return}if(!b.width)return;const m=Math.max(b.width,b.height),p=m*.1;sv.setAttribute('viewBox',`${b.x+b.width/2-m/2-p} ${b.y+b.height/2-m/2-p} ${m+2*p} ${m+2*p}`);sv.dataset.done=1})}
@@ -5982,6 +6000,42 @@ function luckyWire(X){const b=$('spinBtn');if(!b||b.dataset.w)return;b.dataset.w
   const R=$('lwRot'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;lwAng=lwAng-(lwAng%360)+360*(rm?1:5)+target;
   b.disabled=true;O.innerHTML='<p class="lw-hint">Spinning…</p>';R.style.transition=rm?'none':'transform 3.4s cubic-bezier(.15,.75,.15,1)';R.style.transform=`rotate(${lwAng}deg)`;
   b.classList.add('spinning');setTimeout(()=>{b.disabled=false;b.classList.remove('spinning');show(i,spun++>0)},rm?50:3450)}}
+
+// ===== v101: share sheet built around your cosmic ID =====
+function shImg(svg,w,h){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace(/^<svg /,`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" `))})}
+async function idPNG(X){try{await document.fonts.ready}catch(e){}const S=X.S,e=elOf(S),W=1080,H=1560,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ x.fillStyle='#1b1a2b';x.fillRect(0,0,W,H);const g=x.createRadialGradient(W/2,430,0,W/2,430,640);g.addColorStop(0,EC[e]+'55');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ const disc=await shImg(`<svg viewBox="0 0 120 120">${discOf(60,60,56,S,{seed:S.k})}</svg>`,560,560);x.drawImage(disc,W/2-280,140,560,560);
+ x.textAlign='center';x.fillStyle='rgba(243,238,230,.6)';x.font='700 30px Manrope,sans-serif';x.fillText('A S T R O   S H A   ·   C O S M I C   I D',W/2,96);
+ x.fillStyle='#EE9A4A';x.font='700 120px Caveat,cursive';x.fillText(S.n,W/2,820);
+ x.fillStyle='#f3eee6';x.font='600 46px Manrope,sans-serif';x.fillText(MASH[S.w][S.a][0],W/2,900);
+ x.fillStyle='rgba(243,238,230,.7)';x.font='500 34px Manrope,sans-serif';x.fillText(`${SG[S.w]} · ${CEL[S.e]} ${CH[S.a]} · Life path ${S.l}`,W/2,960);
+ const qs=qrSVG(shareURL(S),300).replace(' class="qr"','');const q=await shImg(qs,600,600);
+ x.fillStyle='#f3eee6';const qx=W/2-170,qy=1030;x.beginPath();x.roundRect?x.roundRect(qx-16,qy-16,372,372,28):x.rect(qx-16,qy-16,372,372);x.fill();x.drawImage(q,qx,qy,340,340);
+ x.fillStyle='rgba(243,238,230,.75)';x.font='500 32px Manrope,sans-serif';x.fillText('Scan to see how our stars connect',W/2,1470);x.fillStyle='rgba(243,238,230,.45)';x.font='600 28px Manrope,sans-serif';x.fillText('astrosha.ae',W/2,1520);
+ return new Promise(r=>cv.toBlob(r,'image/png'))}
+function shOpen(X){X=X||HVX;if(!X||!X.S)return;let M=$('shSheet');if(M)M.remove();
+ M=document.createElement('div');M.id='shSheet';M.className='sh2';M.setAttribute('role','dialog');M.setAttribute('aria-modal','true');M.setAttribute('aria-label','Share your cosmic ID');
+ M.innerHTML=`<div class="sh2-bg" data-shx></div><div class="sh2-p"><span class="sh2-grab" aria-hidden="true"></span><button class="ib sh2-x" data-shx aria-label="Close"><svg viewBox="0 0 22 22"><path d="M5 5l12 12M17 5L5 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+ <small class="sh2-k">Share your profile</small><h3>Your cosmic <span class="cv">ID</span></h3>
+ ${idCard(X)}
+ <div class="sh2-a"><button type="button" class="go noarrow" id="shSend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Send my link</button>
+ <div class="sh2-r"><button type="button" id="shImg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Save as image</button><a id="shWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>WhatsApp</a><button type="button" id="shCopy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy link</button></div>
+ <p class="sh2-m" id="shMsg" aria-live="polite">Anyone who opens your link can add you to their universe and see how your stars connect.</p></div></div>`;
+ document.body.append(M);document.body.style.overflow='hidden';const P=M.querySelector('.sh2-p'),msg=t=>$('shMsg').textContent=t;
+ const url=shareURL(X.S),txt=`Let's see how our stars connect on Astro Sha! I'm ${MASH[X.S.w][X.S.a][0]}.`;
+ $('shWa').href='https://wa.me/?text='+encodeURIComponent(txt+' '+url);
+ const close=()=>{document.body.style.overflow='';if(matchMedia('(prefers-reduced-motion: reduce)').matches){M.remove();return}M.classList.add('out');setTimeout(()=>M.remove(),280);$('shareBtn')&&$('shareBtn').focus()};
+ M.querySelectorAll('[data-shx]').forEach(b=>b.onclick=close);M.addEventListener('keydown',e=>{if(e.key=='Escape')close()});
+ $('shSend').onclick=async()=>{const r=await conShare(X);msg(r=='shared'?'Sent! When they open it, they can add you too.':r||'')};
+ $('shCopy').onclick=async()=>{try{await navigator.clipboard.writeText(url);msg('Link copied. Paste it anywhere.')}catch(e){msg('Copy this link: '+url)}};
+ $('shImg').onclick=async()=>{const b=$('shImg');b.disabled=true;msg('Drawing your card…');try{const blob=await idPNG(X),fn=(X.S.n||'my').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-cosmic-id.png',f=new File([blob],fn,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'My cosmic ID'});msg('Shared!')}catch(e){msg(e&&e.name=='AbortError'?'':'Could not share. Take a screenshot instead.')}}
+  else{let dl=typeof shareDl!=='undefined'?shareDl:null;try{if(!dl&&window.claude&&claude.use)dl=await claude.use('downloads')}catch(e){}
+   if(dl){await dl.save({filename:fn,data:blob});msg('Saved! Share it on WhatsApp or Instagram stories.')}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.append(a);a.click();a.remove();msg('Saved to your downloads.')}}}
+  catch(e){msg(e&&e.code=='declined'?'No problem, not saved.':'Could not save here. Take a screenshot instead.')}b.disabled=false};
+ requestAnimationFrame(()=>M.classList.add('in'));setTimeout(()=>$('shSend').focus({preventScroll:true}),300)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#shareBtn');if(!b||!HVX||!HVX.S||isSample&&0)return;e.stopImmediatePropagation();e.preventDefault();shOpen(HVX)},true);
 
 /*ENDRINGS*/
 }
