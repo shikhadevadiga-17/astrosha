@@ -2473,6 +2473,18 @@ body[data-mv=lucky] .me-unl>h3{display:none}
 .eco-g[aria-pressed=true]>span{box-shadow:0 0 0 2px var(--g)!important;overflow:visible}
 .eco-cap{font-size:12.5px!important;margin-top:6px!important;min-height:0!important}
 .wr-s .elbox{margin-bottom:56px}
+
+/* v112: compact pills */
+.tpills svg{max-width:min(360px,46vh)!important}
+.tp-l{font-size:9px!important}
+.tp-leg{margin-top:0!important;font-size:11px!important}
+.tp-card{margin-top:8px!important;padding:10px 12px!important}
+.tp-card>b{font-size:15.5px!important;margin:1px 0 4px!important}
+.tp-gg{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+.tp-g{margin-top:2px!important;font-size:12px!important;align-items:flex-start!important;line-height:1.3}
+.tp-g .av{width:20px!important;height:20px!important}
+.tp-g span{min-width:0}
+.wr-s .spbox{margin-bottom:56px}
 </style>
 </head>
 <body>
@@ -6294,18 +6306,18 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
 setInterval(()=>{document.querySelectorAll('.eco').forEach(e=>{if(e._tour||!e.offsetParent)return;const r=e.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight+40)return;e._tour=1;if(ecoRM())return;const seq=['w','v','c','n','all'];seq.forEach((k,i)=>setTimeout(()=>{if(e._user)return;ecoSel(e,k)},1400+i*1700))})},600);
 document.addEventListener('pointerdown',ev=>{const e=ev.target.closest&&ev.target.closest('.eco');if(e)e._user=1},true);
 // ---- trait pills ----
-function traitPills(X){const sp=X.S8.spec,n=sp.length,gap=Math.min(48,320/n),Wd=Math.min(22,gap*.5),cx0=20+gap/2,cy=190,H=100;
+function traitPills(X){const sp=X.S8.spec,n=sp.length,gap=Math.min(48,320/n),Wd=Math.min(20,gap*.46),cx0=20+gap/2,cy=150,H=84;
  let s=`<defs><pattern id="tpU${++inkN}" width="8" height="6" patternUnits="userSpaceOnUse"><path d="M0 3q2-3 4 0t4 0" fill="none" stroke="#F08A3C" stroke-width="1.2"/></pattern><pattern id="tpD${inkN}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#9C94EA" stroke-width="1.4"/></pattern></defs><line x1="10" y1="${cy}" x2="350" y2="${cy}" stroke="rgba(243,238,230,.25)" stroke-dasharray="2 4"/>`;const N=inkN;
  const pill=(x,a,b,f)=>{const y1=Math.min(a,b),y2=Math.max(a,b);return y2-y1<3?'':`<rect x="${(x-Wd/2).toFixed(1)}" y="${y1.toFixed(1)}" width="${Wd.toFixed(1)}" height="${(y2-y1).toFixed(1)}" rx="${(Wd/2).toFixed(1)}" fill="${f}"/>`};
  sp.forEach((r,i)=>{const x=cx0+i*gap,v=(r.avg-.5)*2,gv=r.ks.map(k=>(r.g[k]-.5)*2),up=Math.min(0,v,...gv),dn=Math.max(0,v,...gv),pad=Wd/2;
-  s+=`<g class="tp-c${i?'':' on'}" data-tp="${i}" role="button" tabindex="0" aria-pressed="${!i}" aria-label="${r.a} or ${r.b}: ${spWord(r.avg,r.a,r.b)}"><rect x="${(x-gap/2).toFixed(1)}" y="0" width="${gap.toFixed(1)}" height="380" fill="transparent"/><rect class="tp-sel" x="${(x-gap/2+2).toFixed(1)}" y="2" width="${(gap-4).toFixed(1)}" height="376" rx="${Math.min(16,gap/2-2).toFixed(1)}"/>`;
+  s+=`<g class="tp-c${i?'':' on'}" data-tp="${i}" role="button" tabindex="0" aria-pressed="${!i}" aria-label="${r.a} or ${r.b}: ${spWord(r.avg,r.a,r.b)}"><rect x="${(x-gap/2).toFixed(1)}" y="0" width="${gap.toFixed(1)}" height="300" fill="transparent"/><rect class="tp-sel" x="${(x-gap/2+2).toFixed(1)}" y="2" width="${(gap-4).toFixed(1)}" height="296" rx="${Math.min(16,gap/2-2).toFixed(1)}"/>`;
   if(up<-.04)s+=pill(x,cy,cy+up*H-pad,`url(#tpU${N})`);if(dn>.04)s+=pill(x,cy,cy+dn*H+pad,`url(#tpD${N})`);
   if(v<-.04)s+=pill(x,cy,cy+v*H-pad,'#F08A3C');else if(v>.04)s+=pill(x,cy,cy+v*H+pad,'#9C94EA');else s+=`<circle cx="${x.toFixed(1)}" cy="${cy}" r="${(Wd*.32).toFixed(1)}" fill="#f3eee6"/>`;
-  s+=`<text class="tp-l${v<-.04?' on-u':''}" transform="translate(${x.toFixed(1)} 80) rotate(-90)" text-anchor="end" dy=".35em">${r.a.toUpperCase()}</text><text class="tp-l${v>.04?' on-d':''}" transform="translate(${x.toFixed(1)} 300) rotate(-90)" text-anchor="start" dy=".35em">${r.b.toUpperCase()}</text></g>`});
- return`<div class="tpills"><svg viewBox="0 0 360 380" role="group" aria-label="Your trait spectrum">${s}</svg>
+  s+=`<text class="tp-l${v<-.04?' on-u':''}" transform="translate(${x.toFixed(1)} 62) rotate(-90)" text-anchor="end" dy=".35em">${r.a.toUpperCase()}</text><text class="tp-l${v>.04?' on-d':''}" transform="translate(${x.toFixed(1)} 238) rotate(-90)" text-anchor="start" dy=".35em">${r.b.toUpperCase()}</text></g>`});
+ return`<div class="tpills"><svg viewBox="0 0 360 300" role="group" aria-label="Your trait spectrum">${s}</svg>
  <div class="tp-leg"><span><i class="s"></i>You overall</span><span><i class="h"></i>How far the gurus go</span></div>
  <div class="tp-card" aria-live="polite">${tpCard(sp[0])}</div></div>`}
-function tpCard(r){return`<small>${r.a} or ${r.b}</small><b>${spWord(r.avg,r.a,r.b)}</b>${GK.map(k=>`<div class="tp-g${r.g[k]==null?' off':''}">${avH(GMAP[k],'av')}<span><em>${GN4[k]}</em> ${r.g[k]==null?'no view on this one':spWord(r.g[k],r.a,r.b).toLowerCase()}</span></div>`).join('')}`}
+function tpCard(r){return`<small>${r.a} or ${r.b}</small><b>${spWord(r.avg,r.a,r.b)}</b><div class="tp-gg">${GK.map(k=>`<div class="tp-g${r.g[k]==null?' off':''}">${avH(GMAP[k],'av')}<span><em>${GN4[k]}</em> ${r.g[k]==null?'no view on this one':spWord(r.g[k],r.a,r.b).toLowerCase()}</span></div>`).join('')}</div>`}
 document.addEventListener('click',ev=>{const g=ev.target.closest&&ev.target.closest('.tp-c');if(!g)return;tpPick(g)});
 document.addEventListener('keydown',ev=>{const g=ev.target.closest&&ev.target.closest('.tp-c');if(!g||(ev.key!='Enter'&&ev.key!=' '))return;ev.preventDefault();tpPick(g)});
 function tpPick(g){const B=g.closest('.tpills'),X=curX||HVX;if(!B||!X)return;B.querySelectorAll('.tp-c').forEach(c=>{c.classList.toggle('on',c==g);c.setAttribute('aria-pressed',c==g)});B.querySelector('.tp-card').innerHTML=tpCard(X.S8.spec[+g.dataset.tp]);if(!ecoRM())B.querySelector('.tp-card').animate([{opacity:0},{opacity:1}],{duration:250})}
