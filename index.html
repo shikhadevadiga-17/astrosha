@@ -2398,7 +2398,7 @@ html,body{background:#1b1a2b!important;background-image:none!important}
 .lc2-p.on rect{fill:#EE9A4A;stroke:#EE9A4A}.lc2-p.on text{fill:#1b1a2b}
 .lc2-p:focus-visible rect{stroke:#F08A3C;stroke-width:2}
 .lc2-ring{fill:rgba(243,238,230,.4);font:500 9.5px Manrope,sans-serif}
-.lc2-leg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin:6px 0 4px;font-size:12.5px;color:rgba(243,238,230,.75)}
+.lc2-leg span{display:inline-flex;align-items:center;line-height:1}.lc2-leg i{vertical-align:0!important}.lc2-leg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin:6px 0 4px;font-size:12.5px;color:rgba(243,238,230,.75)}
 .lc2-leg i,.lc2-g>i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;margin-right:6px;font:700 10.5px Manrope,sans-serif;font-style:normal;color:#1b1a2b;vertical-align:-5px}
 .lc2-card{margin-top:12px}
 .lc2-g{display:flex;gap:10px;margin:12px 0}.lc2-g>i{flex:none;width:26px;height:26px;font-size:12px;margin:0}
@@ -6136,7 +6136,7 @@ function y27Compass(X,sel){const{S}=lcScores(X),tot=LC_A.map((_,i)=>GK.reduce((a
  const tgt=-sel*45;let from=lcRot==null?tgt:lcRot;let d=((tgt-from)%360+540)%360-180;const to=from+d;
  let sp='',dots='',lab='';
  LC_A.forEach((a,i)=>{const t=(i*45-90)*Math.PI/180,on=i==sel;sp+=`<line x1="${cx}" y1="${cy}" x2="${(cx+127*Math.cos(t)).toFixed(1)}" y2="${(cy+127*Math.sin(t)).toFixed(1)}" stroke="rgba(255,255,255,${on?.3:.07})"/>`;
-  GK.forEach((g,j)=>{const r=22+S[g][i]*35,tt=t+(j-1.5)*(on?.15:.1),x=cx+r*Math.cos(tt),y=cy+r*Math.sin(tt);
+  GK.forEach((g,j)=>{const r=22+S[g][i]*35,tt=t+(j-1.5)*(on?23/r:.1),x=cx+r*Math.cos(tt),y=cy+r*Math.sin(tt);
    dots+=on?`<g class="lc2-up" style="transform-origin:${x.toFixed(1)}px ${y.toFixed(1)}px"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="${GC[g]}" stroke="#1b1a2b" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" class="lc2-dl">${GLT[g]}</text></g>`:`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="${GC[g]}" fill-opacity=".6"/>`});
   const lx=cx+152*Math.cos(t),ly=cy+152*Math.sin(t),w=a.length*7+22;
   lab+=`<g class="lc2-up lc2-p${on?' on':''}" style="transform-origin:${lx.toFixed(1)}px ${ly.toFixed(1)}px" data-lc="${i}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${a}"><rect x="${(lx-w/2).toFixed(1)}" y="${(ly-12).toFixed(1)}" width="${w}" height="24" rx="12"/><text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle">${a}</text></g>`});
