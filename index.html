@@ -2485,6 +2485,13 @@ body[data-mv=lucky] .me-unl>h3{display:none}
 .tp-g .av{width:20px!important;height:20px!important}
 .tp-g span{min-width:0}
 .wr-s .spbox{margin-bottom:56px}
+
+/* v113: steady corona slide */
+.eco-l{fill:#f3eee6!important;font:600 10.5px Manrope,sans-serif!important}.eco-l.zero{opacity:.5}
+.eco svg{margin:6px auto 14px!important}
+.eco-hint{margin:0 0 6px!important}
+.eco-cap{min-height:4.6em!important;margin-top:10px!important;display:flex;align-items:flex-start;justify-content:center}
+.wr-s .elbox{margin-top:8px}
 </style>
 </head>
 <body>
@@ -4570,7 +4577,7 @@ const WR_BG={intro:'#232A4E',sky:'#1C2033',sup:'#3A8FAE',wat:'#C2533B',inst:'#7A
 const cvw=s=>`<span class="cv">${s}</span>`;
 const adjOf=i=>SIGNL[i].split(': ').pop().replace(/ and /,', ').split(', ').slice(0,3).join(', ').replace(/, ([^,]*)$/,' and $1');
 function revealCards(X){const S=X.S8||(X.S8=strandsOf(X)),I=itemsOf(X),Q=X.Q8;X.VI=X.VI||{};Object.keys(I).forEach(k=>X.VI['d'+k]={gs:I[k].gs});
- const same=X.ss==X.wsI,ins=S.inst,madeBg=['#7A2E1E','#6B4E22','#284A5E','#22325A'][S.made.top];
+ const same=X.ss==X.wsI,ins=S.inst,madeBg=['#4A2119','#38321F','#1F3340','#1C2540'][S.made.top];
  const id=(g,k,a,b)=>`<div class="wr-id wr-info" data-ink="${g}">${avH({v:'p',w:'s',c:'m',n:'n'}[g],'av wr-av')}<div><small>${k}</small><b>${a}</b><span>${b}</span></div></div>`;
  return[
  {bg:WR_BG.intro,html:`<p class="as-k">Your cosmic DNA</p><h2>Four gurus looked at the sky ${cvw('the day you were born')}</h2><div class="wr-port" id="wrPort">${inkPortrait(X)}</div>
@@ -6285,19 +6292,19 @@ function elemCorona(X){const D=ecoData(X);return`<div class="eco" data-eco='${JS
  <p class="eco-cap" aria-live="polite"></p></div>`}
 function ecoCap(D,sel){const v=D[sel],t=v.indexOf(Math.max(...v)),e=EL4[t].toLowerCase();
  return sel=='all'?'The ring adds up to 100%: your overall mix. Each guru adds a soft layer that bulges where they see more of that element.':sel=='w'?`Stella sees you mostly ${e} (${v[t]}%).`:sel=='v'?`Pandit-ji sees you mostly ${e} (${v[t]}%).`:sel=='c'?`Auntie Mei sees you mostly ${e} (${v[t]}%). She reads five elements, so wood counts as air and metal as earth.`:`Numi links your life path ${D.lp} to ${e}.`}
-function ecoDraw(el,t){const D=JSON.parse(el.dataset.eco),sel=el.dataset.sel,A=D.all,svg=el.querySelector('svg');const st=[];{let a=-90;A.forEach(p=>{st.push(a);a+=p*3.6})}
+function ecoDraw(el,t){const D=JSON.parse(el.dataset.eco),sel=el.dataset.sel,T=D[sel],svg=el.querySelector('svg');if(!el._c)el._c=T.slice();const c=el._c;let mv=0;for(let i=0;i<4;i++){const d=T[i]-c[i];c[i]=Math.abs(d)<.3?T[i]:c[i]+d*(ecoRM()?1:.16);if(Math.abs(d)>=.3)mv=1}el._mv=mv;const A=c;const st=[];{let a=-90;A.forEach(p=>{st.push(a);a+=p*3.6})}
  const mid=i=>st[i]+A[i]*1.8,rd=x=>x*Math.PI/180;
- const rad=(v,a,s)=>{let S=0,W=0;for(let i=0;i<4;i++){if(!A[i])continue;const d=Math.abs(((a-mid(i))%360+540)%360-180),w=Math.exp(-(d*d)/(2*34*34));S+=w*v[i];W+=w}return 64+(W?S/W:0)*1.45+6*Math.sin(rd(a)*5+s+t*.6)+3.5*Math.sin(rd(a)*9+s*2-t*.4)};
+ const rad=(v,a,s)=>{let S=0,W=0;for(let i=0;i<4;i++){if(!A[i])continue;const d=Math.abs(((a-mid(i))%360+540)%360-180),w=Math.exp(-(d*d)/(2*34*34));S+=w*v[i];W+=w}return 64+Math.min(72,(W?S/W:0)*1.3)+6*Math.sin(rd(a)*5+s+t*.6)+3.5*Math.sin(rd(a)*9+s*2-t*.4)};
  const blob=(v,s)=>{let d='';for(let a=0;a<=360;a+=4){const r=Math.min(165,rad(v,a-90,s));d+=(a?'L':'M')+(r*Math.cos(rd(a-90))).toFixed(1)+' '+(r*Math.sin(rd(a-90))).toFixed(1)}return d+'Z'};
- const wed=A.map((p,i)=>{if(!p)return'';const a0=rd(st[i]),a1=rd(st[i]+p*3.6-.01),R=200,l=p>50?1:0;return`<path d="M0 0L${(R*Math.cos(a0)).toFixed(1)} ${(R*Math.sin(a0)).toFixed(1)}A${R} ${R} 0 ${l} 1 ${(R*Math.cos(a1)).toFixed(1)} ${(R*Math.sin(a1)).toFixed(1)}Z" fill="${EL4C[i]}"/>`}).join('');
+ const wed=A.map((p,i)=>{if(p<.2)return'';if(p>99.5)return`<circle r="200" fill="${EL4C[i]}"/>`;const a0=rd(st[i]),a1=rd(st[i]+p*3.6-.01),R=200,l=p>50?1:0;return`<path d="M0 0L${(R*Math.cos(a0)).toFixed(1)} ${(R*Math.sin(a0)).toFixed(1)}A${R} ${R} 0 ${l} 1 ${(R*Math.cos(a1)).toFixed(1)} ${(R*Math.sin(a1)).toFixed(1)}Z" fill="${EL4C[i]}"/>`}).join('');
  const id=el.dataset.uid||(el.dataset.uid='e'+(++inkN));let s='<defs>';const L=['w','v','c','n'];L.forEach((g,j)=>s+=`<clipPath id="${id}${g}"><path d="${blob(D[g],j*1.7+1)}"/></clipPath>`);s+=`<clipPath id="${id}a"><path d="${blob(A,0)}"/></clipPath></defs>`;
- L.forEach(g=>{const op=sel=='all'?.34:sel==g?.85:.07;s+=`<g clip-path="url(#${id}${g})" opacity="${op}">${wed}</g>`});
+ L.forEach(g=>{const op=sel=='all'?.34:sel==g?.85:.05;s+=`<g clip-path="url(#${id}${g})" opacity="${op}">${wed}</g>`});
  s+=`<g clip-path="url(#${id}a)" opacity="${sel=='all'?.55:.12}">${wed}</g><circle r="58" fill="var(--eco-bg,#1b1a2b)"/>`;
- A.forEach((p,i)=>{if(!p)return;const a=rd(mid(i));s+=`<text x="${(150*Math.cos(a)).toFixed(1)}" y="${(150*Math.sin(a)+4).toFixed(1)}" text-anchor="middle" class="eco-l" style="fill:${EL4C[i]}">${EL4[i]} ${p}%</text>`});
- const v=D[sel],tp=v.indexOf(Math.max(...v));s+=`<text y="2" text-anchor="middle" class="eco-n">${v[tp]}%</text><text y="20" text-anchor="middle" class="eco-e">${EL4[tp].toLowerCase()}</text>`;
+ const oS=[];{let a=-90;D.all.forEach(p=>{oS.push(a+p*1.8);a+=p*3.6})}A.forEach((p,i)=>{const a=rd(oS[i]),x=150*Math.cos(a),y=150*Math.sin(a)+4,anc=Math.abs(x)<30?'middle':x>0?'start':'end';s+=`<text x="${(x>0?x-14:x+14).toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anc}" class="eco-l${T[i]?'':' zero'}"><tspan style="fill:${EL4C[i]}">● </tspan>${EL4[i]} ${T[i]}%</text>`});
+ const v=T,tp=v.indexOf(Math.max(...v));s+=`<text y="2" text-anchor="middle" class="eco-n">${v[tp]}%</text><text y="20" text-anchor="middle" class="eco-e">${EL4[tp].toLowerCase()}</text>`;
  svg.innerHTML=s}
 const ecoRM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-let ecoRaf=0;function ecoLoop(now){ecoRaf=0;const els=[...document.querySelectorAll('.eco')].filter(e=>e.offsetParent&&e.isConnected);els.forEach(e=>{if(!e._cap){e._cap=1;e.querySelector('.eco-cap').textContent=ecoCap(JSON.parse(e.dataset.eco),e.dataset.sel)}const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)ecoDraw(e,ecoRM()?0:now/1000)});if(!ecoRM()||els.some(e=>!e._drawn&&(e._drawn=1)))ecoRaf=requestAnimationFrame(ecoLoop)}
+let ecoRaf=0;function ecoLoop(now){ecoRaf=0;const els=[...document.querySelectorAll('.eco')].filter(e=>e.offsetParent&&e.isConnected);els.forEach(e=>{if(!e._cap){e._cap=1;e.querySelector('.eco-cap').textContent=ecoCap(JSON.parse(e.dataset.eco),e.dataset.sel)}const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)ecoDraw(e,ecoRM()?0:now/1000)});if(els.some(e=>e._mv)&&!ecoRaf){ecoRaf=requestAnimationFrame(ecoLoop);return}if(!ecoRM()||els.some(e=>!e._drawn&&(e._drawn=1)))ecoRaf=requestAnimationFrame(ecoLoop)}
 function ecoKick(){if(!ecoRaf)ecoRaf=requestAnimationFrame(ecoLoop)}
 setInterval(ecoKick,1000);
 function ecoSel(e,k){e.dataset.sel=k;e.querySelectorAll('[data-ecog]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ecog==k));e.querySelector('.eco-cap').textContent=ecoCap(JSON.parse(e.dataset.eco),k);ecoDraw(e,ecoRM()?0:performance.now()/1000)}
