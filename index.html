@@ -2418,6 +2418,13 @@ html,body{background:#1b1a2b!important;background-image:none!important}
 .yd-s{margin-top:10px}.yd-s em{display:block;font-style:normal;font-family:Manrope,sans-serif!important;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:rgba(243,238,230,.5);margin-bottom:2px}
 .yd-s p{margin:0;font-size:14px;line-height:1.55;color:rgba(243,238,230,.82)}
 .yd-s.me{padding:10px 12px;border-radius:14px;background:rgba(27,26,43,.45)}.yd-s.me em{color:#EE9A4A}.yd-s.me p{color:#f3eee6}
+
+/* v107: back transition snapshot, lucky page without the box */
+.mv-snap{position:fixed;inset:0;z-index:70;overflow:hidden;background:#1b1a2b;pointer-events:none;box-shadow:inset 0 0 0 2px var(--mc,transparent)}
+.mv-snap-i{position:absolute;left:0;right:0}
+.mv-snap-b{position:fixed!important;top:0;left:0;right:0;z-index:201;pointer-events:none}.mv-flyback .mv-in .mv-m,.mv-flyback .mv-in .mv-hd,.mv-flyback .mv-in .mv-tip,.mv-flyback .mv-in .mv-dock,.mv-flyback .mv-in .mv-bar,.mv-flyback .hv.mv-back>*{animation:none!important}.mv-flyback .mv-in .mv-orb{animation:mvSpin 90s linear infinite!important}.mv-out-fly{position:fixed!important;left:0;right:0;z-index:200;pointer-events:none;background:#1b1a2b;will-change:clip-path,transform}
+body[data-mv=lucky] .me-unl{background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
+body[data-mv=lucky] .me-unl>h3{display:none}
 </style>
 </head>
 <body>
@@ -5420,16 +5427,27 @@ function mvShow(t,m){document.body.dataset.mv=m?m[0]:'';const H=$('homeV'),B=$('
  if(m&&t=='1'){[...P.children].forEach(c=>{if(c.dataset.yp==null)hide(c)});P.querySelectorAll('[data-yp]').forEach(x=>x.hidden=+x.dataset.yp!==m[2].y)}
  document.body.classList.add('mv-full');B.hidden=false;B.style.setProperty('--c',w[2]);$('secT').innerHTML=m?`<small class="mv-bk">${w[1]}</small><span class="mv-tt">${m[1]}</span>`:`<span class="mv-tt">${w[1]}</span>`;$('secBack').setAttribute('aria-label',m?'Back to '+w[1]:'Back to your universe');$('secBack').onclick=mvBack;
  window.scrollTo(0,0);requestAnimationFrame(()=>{try{inkFit()}catch(e){}try{hmFocus()}catch(e){}});$('secBack').focus({preventScroll:true})}
-function mvBack(){document.body.dataset.mv='';const t=MVS.pt,m=MVS.m,w=mvW(t),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
- MVS.hid.forEach(e=>e.hidden=false);MVS.hid=[];document.querySelectorAll('#out>[data-p]').forEach(p=>p.hidden=true);if($('dview'))$('dview').hidden=true;
+function mvBack(){const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,O=document.querySelector('#out>[data-p]:not([hidden])'),LIVE=!reduce&&O&&!O.hidden;let SB=null;
+ if(LIVE){document.body.classList.add('mv-flyback');const ot=O.getBoundingClientRect().top;O.classList.add('mv-out-fly');O.style.top=ot+'px';const B=$('secBar');if(B&&!B.hidden){SB=B.cloneNode(true);SB.removeAttribute('id');SB.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));SB.classList.add('mv-snap-b');document.body.append(SB)}}
+ document.body.dataset.mv='';const t=MVS.pt,m=MVS.m,w=mvW(t);
+ const clean=()=>{MVS.hid.forEach(e=>e.hidden=false);MVS.hid=[];document.querySelectorAll('#out>[data-p]').forEach(p=>p.hidden=true);if($('dview'))$('dview').hidden=true;if(O){O.getAnimations().forEach(a=>a.cancel());O.classList.remove('mv-out-fly');O.style.top=''}if(SB)SB.remove();document.body.classList.remove('mv-flyback')};
+ if(!LIVE)clean();
  document.body.classList.remove('mv-full');const H=$('homeV');H.hidden=false;$('secBar').hidden=true;
  if(m){mvSys(t,null,false)}else{mvHome()}
- mvProg();window.scrollTo(0,0);if(reduce)return;
- const tg=m?document.querySelector(`#hvSys .mv-m[data-mk="${m[0]}"] .mv-d`):document.querySelector(`#homeV .hv-w[data-go="${t}"] .hv-wo`);if(!tg)return;
- const r=tg.getBoundingClientRect(),z=mvZ(),D=Math.max(r.width,40),sc=2.3*Math.hypot(innerWidth,innerHeight)/D;
- const bx=r.left+r.width/2,by=r.top+r.height/2;mvCirc(z,bx,by,D,w,-1);H.animate([{opacity:0,transform:'scale(1.05)',transformOrigin:`${bx}px ${by}px`},{opacity:1,transform:'none',transformOrigin:`${bx}px ${by}px`}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'});
- const lit=m?document.querySelector(`#hvSys .mv-m[data-mk="${m[0]}"]`):null;if(lit){lit.classList.add('mv-lit');setTimeout(()=>lit.classList.remove('mv-lit'),1600)}
- setTimeout(()=>{z.style.display='none'},560)}
+ mvProg();window.scrollTo(0,0);if(!LIVE)return;
+ const tg=m?document.querySelector(`#hvSys .mv-m[data-mk="${m[0]}"] .mv-d`):document.querySelector(`#homeV .hv-w[data-go="${t}"] .hv-wo`);if(!tg){clean();return}
+ const r=tg.getBoundingClientRect(),D=Math.max(r.width,40),bx=r.left+r.width/2,by=r.top+r.height/2,R=Math.hypot(Math.max(bx,innerWidth-bx),Math.max(by,innerHeight-by))+20,ob=O.getBoundingClientRect(),lx=bx-ob.left,ly=by-ob.top,E='cubic-bezier(.55,0,.25,1)';
+ const fr=[{clipPath:`circle(${R}px at ${lx}px ${ly}px)`,transform:'scale(1)',opacity:1},{clipPath:`circle(${D*.7}px at ${lx}px ${ly}px)`,transform:'scale(.6)',opacity:1,offset:.82},{clipPath:`circle(${D*.4}px at ${lx}px ${ly}px)`,transform:'scale(.5)',opacity:0}];
+ O.style.transformOrigin=`${lx}px ${ly}px`;O.animate(fr,{duration:560,easing:E,fill:'forwards'}).onfinish=()=>{O.style.transformOrigin='';clean()};
+ if(SB){SB.style.transformOrigin=`${bx}px ${by}px`;SB.animate([{opacity:1},{opacity:0}],{duration:260,easing:'ease',fill:'forwards'})}
+ H.animate([{opacity:.3,transform:'scale(1.04)',transformOrigin:`${bx}px ${by}px`},{opacity:1,transform:'none',transformOrigin:`${bx}px ${by}px`}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)'});
+ const lit=m?document.querySelector(`#hvSys .mv-m[data-mk="${m[0]}"]`):null;if(lit){lit.classList.add('mv-lit');setTimeout(()=>lit.classList.remove('mv-lit'),1600)}}
+function mvSnap(){const O=$('out'),B=$('secBar');if(!O)return null;const L=document.createElement('div');L.className='mv-snap';L.setAttribute('aria-hidden','true');
+ const I=document.createElement('div');I.className='mv-snap-i';I.style.top=(-scrollY)+'px';const oc=O.cloneNode(true);oc.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));I.append(oc);L.append(I);
+ if(B&&!B.hidden){const bc=B.cloneNode(true);bc.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));bc.classList.add('mv-snap-b');L.append(bc)}document.body.append(L);return L}
+function mvShrink(L,bx,by,D,w){if(!L)return;const R=Math.hypot(Math.max(bx,innerWidth-bx),Math.max(by,innerHeight-by))+20,o=`${bx}px ${by}px`;
+ L.style.setProperty('--mc',w[3][0]);L.animate([{clipPath:`circle(${R}px at ${o})`,opacity:1},{clipPath:`circle(${D*.8}px at ${o})`,opacity:1,offset:.8},{clipPath:`circle(${D*.45}px at ${o})`,opacity:0}],{duration:560,easing:'cubic-bezier(.55,0,.25,1)',fill:'forwards'}).onfinish=()=>L.remove();
+ L.firstElementChild.animate([{transform:'scale(1)',transformOrigin:`${bx}px ${by+scrollY}px`},{transform:'scale(.55)',transformOrigin:`${bx}px ${by+scrollY}px`}],{duration:560,easing:'cubic-bezier(.55,0,.25,1)',fill:'forwards'})}
 
 // ===== v60: open dotted spiral, coloured by the element mix, seeded by birth date =====
 const SP_EL=[['#F7C948','#F2A04A','#E8643C'],['#C9D99A','#9DB06E','#7E9A55'],['#E3ECFA','#B8CDEB','#9DBBE6'],['#7FB2EE','#5D8FD1','#5FB8C6']];
@@ -6050,7 +6068,7 @@ function wheelSVG27(S){const cx=150,cy=150,R=128,n=8;let seg='',bul='';
  for(let i=0;i<24;i++){const a=i/24*2*Math.PI;bul+=`<circle cx="${(cx+(R+9)*Math.cos(a)).toFixed(1)}" cy="${(cy+(R+9)*Math.sin(a)).toFixed(1)}" r="2.6" class="lw-b" style="animation-delay:${i*90}ms"/>`}
  return`<svg viewBox="0 0 300 312" class="lw-svg" aria-hidden="true"><circle cx="${cx}" cy="${cy}" r="${R+16}" fill="#232237" stroke="rgba(255,255,255,.1)"/>${bul}<g class="lw-rot" id="lwRot">${seg}</g><circle cx="${cx}" cy="${cy}" r="30" fill="#1b1a2b" stroke="rgba(255,255,255,.18)" stroke-width="2"/><text x="${cx}" y="${cy+7}" text-anchor="middle" class="lw-hub">spin</text><path d="M${cx-13} 2L${cx+13} 2L${cx} 30Z" fill="#f3eee6" stroke="#1b1a2b" stroke-width="2.5" stroke-linejoin="round"/></svg>`}
 function luckyHTML(X){const S=lkSet(X),lk=LUCK[X.lord]||LUCK.Ju;
- return`<div class="lk2"><p class="as-sub">Each guru has a lucky colour for you. Spin the wheel to see which one is on duty today.</p>
+ return`<div class="lk2"><p class="as-sub">The four gurus each picked a lucky colour for you and put them on one wheel. Spin it to see whose colour is on duty today.</p>
  <div class="lw"><button type="button" class="lw-btn" id="spinBtn" aria-label="Spin for today's lucky colour">${wheelSVG27(S)}</button></div>
  <div class="lw-out" id="spinOut" aria-live="polite"><p class="lw-hint">Tap the wheel to spin for today.</p></div>
  <h4 class="lk2-h">Your lucky <span class="cv">set</span></h4>
