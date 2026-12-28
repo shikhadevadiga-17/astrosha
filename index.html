@@ -2437,6 +2437,30 @@ body[data-mv=lucky] .me-unl>h3{display:none}
 .wr-two>div{background:none!important;border-radius:0!important;padding:6px 10px!important}
 .wr-two>div+div{border-left:1px solid rgba(255,255,255,.14)}
 .wr-age{display:inline-block;padding:0 .18em 0 .1em;overflow:visible}
+/* v110: corona + pills */
+.eco svg{width:100%;max-width:340px;display:block;margin:0 auto;overflow:visible}
+.eco-l{font:600 11px Manrope,sans-serif;paint-order:stroke;stroke:var(--eco-bg,#1b1a2b);stroke-width:3px}
+.eco-n{fill:#f3eee6;font:600 26px Manrope,sans-serif}.eco-e{fill:rgba(243,238,230,.7);font:500 11px Manrope,sans-serif}
+.eco-hint{text-align:center;font-size:12px;color:rgba(243,238,230,.65);margin:2px 0 6px}
+.eco-gs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.eco-g{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border-radius:14px;font-size:11px;font-weight:600;color:rgba(243,238,230,.7);text-align:center}
+.eco-g>span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(243,238,230,.25)}
+.eco-g>span .av{width:36px;height:36px}.eco-g>span svg{width:18px;height:18px;fill:#F3B26A}
+.eco-g[aria-pressed=true]{background:rgba(255,255,255,.08);color:#f3eee6}.eco-g[aria-pressed=true]>span{box-shadow:0 0 0 2px var(--g)}
+.eco-g:focus-visible{outline:2px solid #F08A3C}
+.eco-cap{font-size:13.5px;line-height:1.5;color:rgba(243,238,230,.85);margin:8px 0 0;min-height:3em;text-align:center}
+.tpills svg{width:100%;max-width:380px;display:block;margin:0 auto;overflow:visible}
+.tp-c{cursor:pointer;outline:none}.tp-sel{fill:none;stroke:rgba(243,238,230,.0);transition:stroke .25s}.tp-c.on .tp-sel{stroke:rgba(243,238,230,.35)}.tp-c:focus-visible .tp-sel{stroke:#F08A3C}
+.tp-l{font:700 10px Manrope,sans-serif;letter-spacing:.06em;fill:rgba(243,238,230,.55);paint-order:stroke;stroke:var(--tp-bg,#38243F);stroke-width:4px;stroke-linejoin:round}
+.tp-l.on-u{fill:#F6B27A}.tp-l.on-d{fill:#C3BDF6}
+.tp-leg{display:flex;justify-content:center;gap:16px;font-size:11.5px;color:rgba(243,238,230,.7);margin:4px 0 0}
+.tp-leg i{display:inline-block;width:18px;height:9px;border-radius:5px;margin-right:6px;vertical-align:-1px}.tp-leg i.s{background:linear-gradient(90deg,#F08A3C 50%,#9C94EA 50%)}.tp-leg i.h{background:repeating-linear-gradient(45deg,rgba(243,238,230,.7) 0 1.5px,transparent 1.5px 4px);box-shadow:inset 0 0 0 1px rgba(243,238,230,.35)}
+.tp-card{margin-top:10px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.2)}
+.tp-card small{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:rgba(243,238,230,.55)}
+.tp-card>b{display:block;font-size:17px;font-weight:600;color:#f3eee6;margin:2px 0 6px}
+.tp-g{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:rgba(243,238,230,.85)}.tp-g .av{width:24px;height:24px;flex:none}.tp-g em{font-style:normal;font-weight:700;color:#f3eee6}.tp-g.off{opacity:.45}
+.cc .tpills{--tp-bg:#171c2c}.cc .eco{--eco-bg:#171c2c}
+.wr-c h2 .cv{white-space:normal!important}.tp-g em{font-family:Manrope,sans-serif!important}
 </style>
 </head>
 <body>
@@ -4322,7 +4346,7 @@ function itemsOf(X){const S=X.S8||(X.S8=strandsOf(X)),Q=X.Q8||(X.Q8=quirksOf(X,S
   energy:{shelf:0,k:'Energy',q:'Does your energy flow out or in?',st:`${['Mostly outward','In and out','Mostly inward'][S.energy.dir]}, with a ${['gentle','balanced','fierce'][S.energy.edge]} edge`,sub:[['You recharge around people and say what you think','You move easily between people and quiet','You recharge alone and think before you speak'][S.energy.dir],[', softly.',', fairly.',', with fire.'][S.energy.edge]].join(''),gs:GK.filter(g=>(S.energy.v[g]>=50)==(S.energy.blend>=50)),
    why:'Western and Vedic astrology both split the signs into outgoing (fire and air) and receptive (earth and water). Chinese astrology splits everything into yang and yin, and numbers into odd and even. Your edge comes from your Vedic gana: Deva gentle, Manushya balanced, Rakshasa fierce.',viz:`<div class="enbox">${enViz(X,'all')}</div>`,proof:2,col:'#7A6BB5'},
   made:{shelf:0,k:'Made of',q:'What are you made of?',st:`You're ${m.pct[m.top]}% ${EL4[m.top].toLowerCase()}`,sub:['Energy, courage and a spark that gets things going.','Practical, steady and grounded: you build things that last.','Ideas, talk and connection: your mind is always moving.','Feeling, intuition and empathy: you sense what others miss.'][m.top],gs:m.agree,g:null,
-   why:'Western and Vedic astrology both use four elements, but count different planets in different zodiacs. Chinese astrology uses five, so we read wood as air and metal as earth. Numbers add a small nudge from your life path.',viz:`<div class="elbox">${elemViz(X,'all')}</div>`,proof:2,col:EL4C[m.top]},
+   why:'Western and Vedic astrology both use four elements, but count different planets in different zodiacs. Chinese astrology uses five, so we read wood as air and metal as earth. Numbers add a small nudge from your life path.',viz:`<div class="elbox">${elemCorona(X)}</div>`,proof:2,col:EL4C[m.top]},
   drive:{shelf:0,k:'Driven by',q:'What drives you?',st:`Your life is mostly about ${AIMW[d.top][0]} (${AIMW[d.top][1]})`,sub:`${capF(AIMW[d.top][1])}: ${AIMW[d.top][2]}.`,gs:d.agree,g:aimG,
    why:'Vedic astrology names four aims of life: Dharma, Artha, Kama and Moksha. They line up with the four elements (fire, earth, air, water houses), which is how the other gurus can vote too.',viz:aimViz(d.top),proof:3,col:'#B9533F'},
   pace:{shelf:0,k:'Moves like',q:'How do you move through life?',st:`You're a ${PACE[p.top][0]}`,sub:PACE[p.top][1],gs:p.agree,g:paceG,
@@ -4331,7 +4355,7 @@ function itemsOf(X){const S=X.S8||(X.S8=strandsOf(X)),Q=X.Q8||(X.Q8=quirksOf(X,S
    g:{v:`${NAK[X.nk][0]}'s animal nature (yoni) is the ${ins.inner}: ${YONI_T[ins.inner]||''}.`,w:`${SG[X.wsI]} Sun: ${KW[X.wsI].join(', ').toLowerCase()}.`,c:`${CEL[X.cE]} ${CH[X.cA]}: ${first1(CHT[X.cA])}`,n:`Life path ${X.lp}, ${LP[X.lp]?LP[X.lp][0].toLowerCase():''}.`},
    why:`Auntie Mei's year animal is how the world sees you. Pandit-ji's yoni animal, from your birth star, is your private instinct. Your archetype, ${X.arch[0]}, comes from Theodora Lau's Sun-and-animal pairings.`,proof:3,col:'#DE6A5C'},
   spec:{shelf:0,k:'Trait spectrum',q:'Where do you sit on each scale?',st:`Most defining: ${spTop(S.spec).join(', ').replace(/, ([^,]*)$/,' and $1')}`,sub:'Each scale has two good ends. The further you lean, the more it defines you.',gs:GK.filter(k=>S.spec.slice(0,3).every(r=>r.g[k]==null||(r.g[k]>.5)==(r.avg>.5))),
-   viz:`<div class="spbox">${spViz(X,'all')}</div>`,why:'Each guru reads the scales from their own placements: Pandit-ji from your rising, Moon and gana; Stella from your Sun, Moon and rising; Auntie Mei from your element and yin or yang; Numi from your life path. Their average sets the marker, and the faint band shows how far apart they are.',proof:2,col:'#9B4D79'},
+   viz:`<div class="spbox">${traitPills(X)}</div>`,why:'Each guru reads the scales from their own placements: Pandit-ji from your rising, Moon and gana; Stella from your Sun, Moon and rising; Auntie Mei from your element and yin or yang; Numi from your life path. Their average sets the marker, and the faint band shows how far apart they are.',proof:2,col:'#9B4D79'},
   sup:{shelf:1,k:'Your cosmic superpower',q:'What is your superpower?',st:Q.sup.st,sub:Q.sup.sub,gs:Q.sup.gs,col:'#E3A06C',proof:0,g:aimG,why:'Your superpower comes from what drives you. Vedic astrology names four aims of life (Dharma, Artha, Kama and Moksha), and each guru votes for one from their own part of your chart. The aim most of them agree on becomes your superpower.'},
   con:{shelf:1,k:'Your cosmic contradiction',q:'Where do you pull both ways?',st:Q.con.st,sub:Q.con.sub,gs:Q.con.gs,col:'#4F6FA8',proof:0,g:{w:`Your Sun is in ${SG[X.wsI]}, a ${ELW[X.wsI%4].toLowerCase()} sign, and your Moon is in ${SG[X.tm]}, a ${ELW[X.tm%4].toLowerCase()} sign. The Sun is who you show; the Moon is what you need.`},why:'This one is Stella\'s: in Western astrology the Sun is your public self and the Moon your private needs. When they sit in different elements, you pull two ways at once. The other gurus chip in where they disagree with each other about you.'},
   wat:{shelf:1,k:'Your cosmic warning label',q:'What should people watch out for?',st:Q.wat.st,sub:Q.wat.sub,gs:Q.wat.gs,col:'#B9533F',proof:0,g:{c:`The ${CH[X.cA]}: ${HM_BUG[X.cA]}`,w:`${SG[X.wsI]} Sun: ${HM_CARE[X.wsI]}`,v:`Your pace is ${PACE[p.top][0].toLowerCase()}, read from your ${X.ls!=null?'rising':'Moon'} sign: ${PACE_SH[p.top]}`},why:'Auntie Mei\'s animal and Stella\'s Sun sign each come with a classic weak spot. Your quietest element shows what you need more of to stay balanced.'},
@@ -4528,12 +4552,12 @@ function revealCards(X){const S=X.S8||(X.S8=strandsOf(X)),I=itemsOf(X),Q=X.Q8;X.
  {bg:WR_BG.intro,html:`<p class="as-k">Your cosmic DNA</p><h2>Four gurus looked at the sky ${cvw('the day you were born')}</h2><div class="wr-port" id="wrPort">${inkPortrait(X)}</div>
   <div class="wr-ids">${id('w','Western · Stella',`${SG[X.wsI]} Sun`,`${SG[X.tm]} Moon`)}${id('v','Vedic · Pandit-ji',`${SG[X.ms]} Moon`,`${NAK[X.nk][0]} star`)}${id('c','Chinese · Auntie Mei',`${CEL[X.cE]} ${CH[X.cA]}`,X.yang?'Yang':'Yin')}${id('n','Numerology · Numi',`Life path ${X.lp}`,LP[X.lp]?LP[X.lp][0]:'')}</div><p class="wr-foot">…and here's what they found.</p>`},
  {bg:WR_BG.sky,html:`<p class="as-k">Same sky, different map</p><h2>${same?`Both say ${cvw(SG[X.wsI])}`:`${cvw(SG[X.wsI])} for one,<br>${cvw(SG[X.ss])} for another`}</h2><div class="wr-two"><div>${avH('s','av wr-av')}<small>Stella · Western</small><b>${SG[X.wsI]} Sun</b><span>reads the seasons</span></div><div>${avH('p','av wr-av')}<small>Pandit-ji · Vedic</small><b>${SG[X.ss]} Sun</b><span>reads the real stars</span></div></div><p class="wr-lead">${same?`That's why ${SG[X.wsI]} shows up so clearly in you: you're ${adjOf(X.wsI)}, and both maps agree.`:`That's why you can feel like two people: Stella's ${SG[X.wsI]} makes you ${adjOf(X.wsI)}, while Pandit-ji's ${SG[X.ss]} adds a ${adjOf(X.ss)} side underneath.`}</p><details class="wr-why"><summary>${same?'Why do they match?':'Why is it different?'}</summary><p>${same?'The Western zodiac follows the seasons; the Vedic one follows the actual stars, and the two have drifted about 24° apart. You were born far enough into your sign that both maps still land on the same one. Not everyone gets that.':'The Western zodiac follows the seasons; the Vedic one follows the actual stars. Over 2,000 years they have drifted about 24° apart, so many people get two Sun signs. Neither is wrong: they are two maps of the same sky.'}</p></details>`},
- {bg:madeBg,html:`<p class="as-k">Made of</p><h2>You're ${cvw(S.made.pct[S.made.top]+'%')} ${EL4[S.made.top].toLowerCase()}</h2><p class="wr-p">${I.made.sub}</p><div class="elbox">${elemViz(X,'all')}</div>`},
+ {bg:madeBg,html:`<p class="as-k">Made of</p><h2>You're ${cvw(S.made.pct[S.made.top]+'%')} ${EL4[S.made.top].toLowerCase()}</h2><p class="wr-p">${I.made.sub}</p><div class="elbox" style="--eco-bg:${madeBg}">${elemCorona(X)}</div>`},
  {bg:WR_BG.sup,glow:2,html:`<p class="as-k">Superpower</p><h2>${Q.sup.st}</h2><p class="as-k" style="margin-top:4vh">And your cosmic contradiction</p><h2>${Q.con.st}</h2>`},
  {bg:WR_BG.wat,glow:1,html:`<p class="as-k">Watch outs</p><h2>${Q.wat.st}</h2><p class="wr-p">${Q.wat.sub}</p>`},
  {bg:WR_BG.inst,cls:'inst',html:`<div class="wr-ink">${inkInstinct(X,'#F0C3A8')}</div><p class="as-k">Instincts</p>${ins.same?`<h2>${cvw(ins.outer)}, inside and out</h2><p class="wr-src">Chinese · Auntie Mei and Vedic · Pandit-ji agree</p>`:`<h2>${cvw(ins.outer)} on the outside,</h2><p class="wr-src">Chinese · Auntie Mei</p><h2>${cvw(ins.inner)} on the inside</h2><p class="wr-src">Vedic · Pandit-ji</p>`}<p class="wr-p">${I.inst.sub}</p>`},
  {bg:WR_BG.age,light:1,center:1,html:`<p class="as-k">Cosmically, you're</p><div class="wr-age">${Q.age.age}</div><p class="wr-lead">${Q.age.tag}</p><p class="wr-p">${Q.age.why}</p>`},
- {bg:WR_BG.spec,html:`<p class="as-k">Your trait spectrum</p><h2>${I.spec.st.replace('Most defining: ','Most defining: <span class="cv">')}</span></h2><div class="spbox wr-sp">${spViz(X,'all')}</div>`},
+ {bg:WR_BG.spec,html:`<p class="as-k">Your trait spectrum</p><h2>${I.spec.st.replace('Most defining: ','Most defining: <span class="cv">')}</span></h2><div class="spbox wr-sp">${traitPills(X)}</div>`},
  {bg:'#1b1a2b',center:1,html:`<p class="as-k">And all of that makes you</p><div class="wr-arch wr-spw"><canvas class="wr-spi" width="640" height="640" aria-hidden="true"></canvas></div><p class="as-k">Your cosmic archetype</p><h2>${X.arch[0]}</h2><p class="wr-lead">${X.arch[1]}</p>`}]}
 function openReveal(X){const C=revealCards(X),R=$('reveal');R.hidden=false;R.classList.add('wr');document.body.style.overflow='hidden';
  const dn=`<svg viewBox="0 0 22 22" aria-hidden="true"><path d="m5 8 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -4764,8 +4788,8 @@ function dsubGo(i,noScroll){dsubI=i;document.querySelectorAll('#dsub [data-ds]')
 function heroTags(X){const S=X.S8,Q=X.Q8||(X.Q8=quirksOf(X,S)),t=[`${S.made.pct[S.made.top]}% ${EL4[S.made.top].toLowerCase()}`,S.inst.same?S.inst.outer:`${S.inst.outer} · ${S.inst.inner}`,`Cosmically ${Q.age.age}`];spTop(S.spec).forEach(x=>t.push(capF(x)));return t}
 function heroHTML(X){const S=X.S8,[ac]=archCol(X);return`<button class="dz-hero" id="replay" aria-label="Replay my cosmic DNA story" style="--ac:${ac}"><div class="dz-ha">${archArt(X)}</div><div class="dz-ht"><p class="as-k">Your cosmic archetype</p><h2>${X.arch[0]}</h2><p>${X.arch[1]}</p><div class="dz-chips">${heroTags(X).map(t=>`<span>${t}</span>`).join('')}</div><span class="dz-play">▶ Replay my story</span></div></button>`}
 function fpTopHTML(X){const I=itemsOf(X);return`<div class="fp-h"><h3>Your fingerprint</h3><p class="note">The patterns all four gurus see in you. Tap a guru to see only their reading.</p></div>
- <div class="cc fp-c"><small class="k">Trait spectrum</small><h3>${I.spec.st}</h3><div class="spbox">${spViz(X,'all')}</div></div>
- <div class="cc fp-c"><small class="k">Made of</small><h3>${I.made.st}</h3><div class="elbox">${elemViz(X,'all')}</div></div>
+ <div class="cc fp-c"><small class="k">Trait spectrum</small><h3>${I.spec.st}</h3><div class="spbox">${traitPills(X)}</div></div>
+ <div class="cc fp-c"><small class="k">Made of</small><h3>${I.made.st}</h3><div class="elbox">${elemCorona(X)}</div></div>
  <div class="cc fp-c"><small class="k">Energy</small><h3>${I.energy.st}</h3><div class="enbox">${enViz(X,'all')}</div></div>
  <div class="fp-mini">${['drive','pace','inst'].map(k=>`<button class="fp-m" data-it="${k}" style="--c:${I[k].col}"><small>${I[k].k}</small><b>${I[k].st}</b><span>Open ›</span></button>`).join('')}</div>
  <div class="fp-h"><h3>The detail</h3><p class="note">Traits, elements, BaZi and dosha, measured the traditional way.</p></div>`}
@@ -6227,6 +6251,52 @@ function yvDiffPanel([g,k,h,yr,you]){return`<div class="yd-c" style="--g:${GC[g]
 function yvDiffWire(X){const D=yvDiffData(X),bs=[...document.querySelectorAll('.yd-b')],P=$('ydP');if(!P)return;
  bs.forEach((b,i)=>{b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-selected',x==b));P.innerHTML=yvDiffPanel(D[i]);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)P.firstElementChild.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'})};
   b.onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();const n=bs[(i+(e.key=='ArrowRight'?1:3))%4];n.focus();n.click()}}})}
+
+// ===== v110: elements corona + trait pills =====
+const ECO_G=[['all','All four','★'],['w','Stella','S'],['v','Pandit-ji','P'],['c','Auntie Mei','M'],['n','Numi','N']];
+function ecoData(X){const m=X.S8.made;return{all:m.pct,w:pctOf(m.W),v:pctOf(m.V),c:pctOf(m.C),n:[0,1,2,3].map(i=>i==m.vote.n?100:0),lp:X.lp}}
+function elemCorona(X){const D=ecoData(X);return`<div class="eco" data-eco='${JSON.stringify(D)}' data-sel="all"><svg viewBox="-175 -175 350 350" role="img" aria-label="Your element mix: ${EL4.map((e,i)=>e+' '+D.all[i]+'%').join(', ')}"></svg>
+ <p class="eco-hint">Tap a guru to see how they see you</p>
+ <div class="eco-gs" role="group" aria-label="Whose view to show">${ECO_G.map(([k,n,l],i)=>`<button type="button" class="eco-g" data-ecog="${k}" aria-pressed="${!i}" style="--g:${k=='all'?'#F3B26A':GC[k]}"><span>${k=='all'?'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L10 14.4 5 17.2l1.2-5.6L2 7.8l5.6-.6z"/></svg>':avH(GMAP[k],'av')}</span>${n}</button>`).join('')}</div>
+ <p class="eco-cap" aria-live="polite"></p></div>`}
+function ecoCap(D,sel){const v=D[sel],t=v.indexOf(Math.max(...v)),e=EL4[t].toLowerCase();
+ return sel=='all'?'The ring adds up to 100%: your overall mix. Each guru adds a soft layer that bulges where they see more of that element.':sel=='w'?`Stella sees you mostly ${e} (${v[t]}%).`:sel=='v'?`Pandit-ji sees you mostly ${e} (${v[t]}%).`:sel=='c'?`Auntie Mei sees you mostly ${e} (${v[t]}%). She reads five elements, so wood counts as air and metal as earth.`:`Numi links your life path ${D.lp} to ${e}.`}
+function ecoDraw(el,t){const D=JSON.parse(el.dataset.eco),sel=el.dataset.sel,A=D.all,svg=el.querySelector('svg');const st=[];{let a=-90;A.forEach(p=>{st.push(a);a+=p*3.6})}
+ const mid=i=>st[i]+A[i]*1.8,rd=x=>x*Math.PI/180;
+ const rad=(v,a,s)=>{let S=0,W=0;for(let i=0;i<4;i++){if(!A[i])continue;const d=Math.abs(((a-mid(i))%360+540)%360-180),w=Math.exp(-(d*d)/(2*34*34));S+=w*v[i];W+=w}return 64+(W?S/W:0)*1.45+6*Math.sin(rd(a)*5+s+t*.6)+3.5*Math.sin(rd(a)*9+s*2-t*.4)};
+ const blob=(v,s)=>{let d='';for(let a=0;a<=360;a+=4){const r=Math.min(165,rad(v,a-90,s));d+=(a?'L':'M')+(r*Math.cos(rd(a-90))).toFixed(1)+' '+(r*Math.sin(rd(a-90))).toFixed(1)}return d+'Z'};
+ const wed=A.map((p,i)=>{if(!p)return'';const a0=rd(st[i]),a1=rd(st[i]+p*3.6-.01),R=200,l=p>50?1:0;return`<path d="M0 0L${(R*Math.cos(a0)).toFixed(1)} ${(R*Math.sin(a0)).toFixed(1)}A${R} ${R} 0 ${l} 1 ${(R*Math.cos(a1)).toFixed(1)} ${(R*Math.sin(a1)).toFixed(1)}Z" fill="${EL4C[i]}"/>`}).join('');
+ const id=el.dataset.uid||(el.dataset.uid='e'+(++inkN));let s='<defs>';const L=['w','v','c','n'];L.forEach((g,j)=>s+=`<clipPath id="${id}${g}"><path d="${blob(D[g],j*1.7+1)}"/></clipPath>`);s+=`<clipPath id="${id}a"><path d="${blob(A,0)}"/></clipPath></defs>`;
+ L.forEach(g=>{const op=sel=='all'?.34:sel==g?.85:.07;s+=`<g clip-path="url(#${id}${g})" opacity="${op}">${wed}</g>`});
+ s+=`<g clip-path="url(#${id}a)" opacity="${sel=='all'?.55:.12}">${wed}</g><circle r="58" fill="var(--eco-bg,#1b1a2b)"/>`;
+ A.forEach((p,i)=>{if(!p)return;const a=rd(mid(i));s+=`<text x="${(150*Math.cos(a)).toFixed(1)}" y="${(150*Math.sin(a)+4).toFixed(1)}" text-anchor="middle" class="eco-l" style="fill:${EL4C[i]}">${EL4[i]} ${p}%</text>`});
+ const v=D[sel],tp=v.indexOf(Math.max(...v));s+=`<text y="2" text-anchor="middle" class="eco-n">${v[tp]}%</text><text y="20" text-anchor="middle" class="eco-e">${EL4[tp].toLowerCase()}</text>`;
+ svg.innerHTML=s}
+const ecoRM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ecoRaf=0;function ecoLoop(now){ecoRaf=0;const els=[...document.querySelectorAll('.eco')].filter(e=>e.offsetParent&&e.isConnected);els.forEach(e=>{if(!e._cap){e._cap=1;e.querySelector('.eco-cap').textContent=ecoCap(JSON.parse(e.dataset.eco),e.dataset.sel)}const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)ecoDraw(e,ecoRM()?0:now/1000)});if(!ecoRM()||els.some(e=>!e._drawn&&(e._drawn=1)))ecoRaf=requestAnimationFrame(ecoLoop)}
+function ecoKick(){if(!ecoRaf)ecoRaf=requestAnimationFrame(ecoLoop)}
+setInterval(ecoKick,1000);
+function ecoSel(e,k){e.dataset.sel=k;e.querySelectorAll('[data-ecog]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ecog==k));e.querySelector('.eco-cap').textContent=ecoCap(JSON.parse(e.dataset.eco),k);ecoDraw(e,ecoRM()?0:performance.now()/1000)}
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-ecog]');if(!b)return;const e=b.closest('.eco');e._tour=1;ecoSel(e,b.dataset.ecog)});
+// one gentle tour through the gurus the first time a corona is seen
+setInterval(()=>{document.querySelectorAll('.eco').forEach(e=>{if(e._tour||!e.offsetParent)return;const r=e.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight+40)return;e._tour=1;if(ecoRM())return;const seq=['w','v','c','n','all'];seq.forEach((k,i)=>setTimeout(()=>{if(e._user)return;ecoSel(e,k)},1400+i*1700))})},600);
+document.addEventListener('pointerdown',ev=>{const e=ev.target.closest&&ev.target.closest('.eco');if(e)e._user=1},true);
+// ---- trait pills ----
+function traitPills(X){const sp=X.S8.spec,n=sp.length,gap=Math.min(48,320/n),Wd=Math.min(22,gap*.5),cx0=20+gap/2,cy=190,H=100;
+ let s=`<defs><pattern id="tpU${++inkN}" width="8" height="6" patternUnits="userSpaceOnUse"><path d="M0 3q2-3 4 0t4 0" fill="none" stroke="#F08A3C" stroke-width="1.2"/></pattern><pattern id="tpD${inkN}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#9C94EA" stroke-width="1.4"/></pattern></defs><line x1="10" y1="${cy}" x2="350" y2="${cy}" stroke="rgba(243,238,230,.25)" stroke-dasharray="2 4"/>`;const N=inkN;
+ const pill=(x,a,b,f)=>{const y1=Math.min(a,b),y2=Math.max(a,b);return y2-y1<3?'':`<rect x="${(x-Wd/2).toFixed(1)}" y="${y1.toFixed(1)}" width="${Wd.toFixed(1)}" height="${(y2-y1).toFixed(1)}" rx="${(Wd/2).toFixed(1)}" fill="${f}"/>`};
+ sp.forEach((r,i)=>{const x=cx0+i*gap,v=(r.avg-.5)*2,gv=r.ks.map(k=>(r.g[k]-.5)*2),up=Math.min(0,v,...gv),dn=Math.max(0,v,...gv),pad=Wd/2;
+  s+=`<g class="tp-c${i?'':' on'}" data-tp="${i}" role="button" tabindex="0" aria-pressed="${!i}" aria-label="${r.a} or ${r.b}: ${spWord(r.avg,r.a,r.b)}"><rect x="${(x-gap/2).toFixed(1)}" y="0" width="${gap.toFixed(1)}" height="380" fill="transparent"/><rect class="tp-sel" x="${(x-gap/2+2).toFixed(1)}" y="2" width="${(gap-4).toFixed(1)}" height="376" rx="${Math.min(16,gap/2-2).toFixed(1)}"/>`;
+  if(up<-.04)s+=pill(x,cy,cy+up*H-pad,`url(#tpU${N})`);if(dn>.04)s+=pill(x,cy,cy+dn*H+pad,`url(#tpD${N})`);
+  if(v<-.04)s+=pill(x,cy,cy+v*H-pad,'#F08A3C');else if(v>.04)s+=pill(x,cy,cy+v*H+pad,'#9C94EA');else s+=`<circle cx="${x.toFixed(1)}" cy="${cy}" r="${(Wd*.32).toFixed(1)}" fill="#f3eee6"/>`;
+  s+=`<text class="tp-l${v<-.04?' on-u':''}" transform="translate(${x.toFixed(1)} 80) rotate(-90)" text-anchor="end" dy=".35em">${r.a.toUpperCase()}</text><text class="tp-l${v>.04?' on-d':''}" transform="translate(${x.toFixed(1)} 300) rotate(-90)" text-anchor="start" dy=".35em">${r.b.toUpperCase()}</text></g>`});
+ return`<div class="tpills"><svg viewBox="0 0 360 380" role="group" aria-label="Your trait spectrum">${s}</svg>
+ <div class="tp-leg"><span><i class="s"></i>You overall</span><span><i class="h"></i>How far the gurus go</span></div>
+ <div class="tp-card" aria-live="polite">${tpCard(sp[0])}</div></div>`}
+function tpCard(r){return`<small>${r.a} or ${r.b}</small><b>${spWord(r.avg,r.a,r.b)}</b>${GK.map(k=>`<div class="tp-g${r.g[k]==null?' off':''}">${avH(GMAP[k],'av')}<span><em>${GN4[k]}</em> ${r.g[k]==null?'no view on this one':spWord(r.g[k],r.a,r.b).toLowerCase()}</span></div>`).join('')}`}
+document.addEventListener('click',ev=>{const g=ev.target.closest&&ev.target.closest('.tp-c');if(!g)return;tpPick(g)});
+document.addEventListener('keydown',ev=>{const g=ev.target.closest&&ev.target.closest('.tp-c');if(!g||(ev.key!='Enter'&&ev.key!=' '))return;ev.preventDefault();tpPick(g)});
+function tpPick(g){const B=g.closest('.tpills'),X=curX||HVX;if(!B||!X)return;B.querySelectorAll('.tp-c').forEach(c=>{c.classList.toggle('on',c==g);c.setAttribute('aria-pressed',c==g)});B.querySelector('.tp-card').innerHTML=tpCard(X.S8.spec[+g.dataset.tp]);if(!ecoRM())B.querySelector('.tp-card').animate([{opacity:0},{opacity:1}],{duration:250})}
 
 /*ENDRINGS*/
 }
