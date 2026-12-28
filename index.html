@@ -2498,6 +2498,31 @@ body[data-mv=lucky] .me-unl>h3{display:none}
 .eco-g[aria-pressed=true]>span{overflow:hidden!important}
 .eco-l{font-size:14.5px!important}
 .eco svg{overflow:visible}
+
+/* v115 */
+.eco-g{display:grid!important;grid-template-rows:30px auto;justify-items:center;align-content:start}
+.eco-g>span{display:block!important;width:30px!important;height:30px!important;min-width:30px;max-width:30px;min-height:30px;max-height:30px;clip-path:circle(15px at 15px 15px)}
+.eco-g>span .av{display:block!important;width:30px!important;height:30px!important}
+.eco-g>span .av svg{display:block;width:30px!important;height:30px!important}
+.eco-g[data-ecog="all"]>span{display:grid!important;place-items:center}
+.eco-g[aria-pressed=true]>span{clip-path:none;outline:2px solid var(--g);outline-offset:2px;box-shadow:none!important}
+.eco-g[aria-pressed=true]>span .av{border-radius:50%;overflow:hidden;clip-path:circle(15px at 15px 15px)}
+.wr.wr-first .rv-skip{visibility:hidden}
+.wr-dn.wr-wait{opacity:0;pointer-events:none}
+.wr-dn{transition:opacity .5s}
+.wr-dn.wr-bob{animation:wrPop .6s ease-out,wrBob 2.4s ease-in-out .6s infinite}
+@keyframes wrPop{0%{transform:translateY(-8px);opacity:0}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.wr-dn.wr-bob{animation:none}}
+.wr-s .spbox .tp-card{margin-top:clamp(8px,100vh - 680px,26px)!important}
+@supports(height:100dvh){.wr-s .spbox .tp-card{margin-top:clamp(8px,100dvh - 680px,26px)!important}}
+
+.duo-empty .uni-add svg{width:19px!important;height:19px;margin:0!important}
+.qa-add{margin:18px auto 0;max-width:360px;text-align:left}
+.duo-empty .uni-form{text-align:left;margin-top:12px}
+body.cn-quiet #cp0 *,body.cn-quiet #cp1 *,body.cn-quiet #cp2 *{animation:none!important}
+.cn-toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:400;display:flex;align-items:center;gap:8px;padding:11px 18px 11px 14px;border-radius:999px;background:#F3EBDD;color:#1b1a2b;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.cn-toast svg{width:18px;height:18px;color:#3D8B5A;flex:none}
+.cn-toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -4596,7 +4621,7 @@ function revealCards(X){const S=X.S8||(X.S8=strandsOf(X)),I=itemsOf(X),Q=X.Q8;X.
  {bg:WR_BG.age,light:1,center:1,html:`<p class="as-k">Cosmically, you're</p><div class="wr-age">${Q.age.age}</div><p class="wr-lead">${Q.age.tag}</p><p class="wr-p">${Q.age.why}</p>`},
  {bg:WR_BG.spec,html:`<p class="as-k">Your trait spectrum</p><h2>${I.spec.st.replace('Most defining: ','Most defining: <span class="cv">')}</span></h2><div class="spbox wr-sp">${traitPills(X)}</div>`},
  {bg:'#1b1a2b',center:1,html:`<p class="as-k">And all of that makes you</p><div class="wr-arch wr-spw"><canvas class="wr-spi" width="640" height="640" aria-hidden="true"></canvas></div><p class="as-k">Your cosmic archetype</p><h2>${X.arch[0]}</h2><p class="wr-lead">${X.arch[1]}</p>`}]}
-function openReveal(X){const C=revealCards(X),R=$('reveal');R.hidden=false;R.classList.add('wr');document.body.style.overflow='hidden';
+function openReveal(X,first){const C=revealCards(X),R=$('reveal');R.hidden=false;R.classList.add('wr');R.classList.toggle('wr-first',!!first);document.body.style.overflow='hidden';
  const dn=`<svg viewBox="0 0 22 22" aria-hidden="true"><path d="m5 8 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
  R.innerHTML=`<div class="wr-top"><div class="wr-bars">${C.map(()=>'<i></i>').join('')}</div><button class="rv-skip" id="rvSkip">Skip</button></div>
  <div class="wr-deck" id="wrDeck">${C.map((c,i)=>`<section class="wr-s${c.light?' light':''}${c.center?' center':''}${c.glow?' glow':''}${c.glow==2?' cool':''}${c.cls?' '+c.cls:''}" aria-label="${i+1} of ${C.length}"><div class="wr-c">${c.html}</div></section>`).join('')}</div><button class="wr-dn" id="wrNext" aria-label="Next">${dn}</button><button class="wr-endb" id="wrEnd" hidden><span>Let's explore your DNA</span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 4v14M5 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;spiralRun(R.querySelector('.wr-spi'),X);
@@ -4605,7 +4630,7 @@ function openReveal(X){const C=revealCards(X),R=$('reveal');R.hidden=false;R.cla
  const hx=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)),cols=C.map(c=>hx(c.bg)),cs=secs.map(s=>s.firstElementChild);
  const paint=()=>{const p=Math.max(0,Math.min(C.length-1,D.scrollTop/(D.clientHeight||1))),a=Math.floor(p),b=Math.min(C.length-1,a+1),t=p-a,e=t*t*(3-2*t),m=cols[a].map((v,k)=>Math.round(v+(cols[b][k]-v)*e));
   D.style.backgroundColor=`rgb(${m.join(',')})`;if(a!=b&&e>0)D.style.backgroundColor=`color-mix(in oklch, ${C[a].bg} ${(100-e*100).toFixed(1)}%, ${C[b].bg})`;};
- const mark=()=>{paint();const i=Math.round(D.scrollTop/(D.clientHeight||1));if(i==cur)return;cur=i;bars.forEach((b,j)=>b.className=j<i?'done':j==i?'on':'');secs.forEach((x,j)=>x.classList.toggle('wr-act',j==i));R.classList.toggle('light',!!(C[i]&&C[i].light));$('rvSkip').textContent=i==C.length-1?'Close':'Skip';$('wrNext').hidden=i==C.length-1;$('wrEnd').hidden=i!=C.length-1};
+ const mark=()=>{paint();const i=Math.round(D.scrollTop/(D.clientHeight||1));if(i==cur)return;cur=i;bars.forEach((b,j)=>b.className=j<i?'done':j==i?'on':'');secs.forEach((x,j)=>x.classList.toggle('wr-act',j==i));R.classList.toggle('light',!!(C[i]&&C[i].light));$('rvSkip').textContent=i==C.length-1?'Close':'Skip';$('wrNext').hidden=i==C.length-1;$('wrNext').classList.toggle('wr-wait',i==0&&!tourDone);$('wrEnd').hidden=i!=C.length-1};let tourDone=matchMedia('(prefers-reduced-motion: reduce)').matches;
  D.addEventListener('scroll',()=>requestAnimationFrame(mark));mark();
  $('wrNext').onclick=()=>go(cur+1);
  const key=e=>{if(R.hidden)return document.removeEventListener('keydown',key);if(e.target&&e.target.tagName=='INPUT')return;if(['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}else if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}else if(e.key=='Escape')close()};document.addEventListener('keydown',key);
@@ -4614,7 +4639,7 @@ function openReveal(X){const C=revealCards(X),R=$('reveal');R.hidden=false;R.cla
  $('rvSkip').onclick=close;$('wrEnd').onclick=close;
  {let ty=null,lw=0;const last=()=>cur==C.length-1;D.addEventListener('wheel',e=>{if(last()&&e.deltaY>25&&Date.now()-lw>700&&D.scrollTop+D.clientHeight>=D.scrollHeight-4){lw=Date.now();close()}},{passive:true});D.addEventListener('touchstart',e=>{ty=last()?e.touches[0].clientY:null},{passive:true});D.addEventListener('touchend',e=>{if(ty!=null&&last()&&ty-e.changedTouches[0].clientY>60)close();ty=null},{passive:true})}
  {const sec=R.querySelector('.wr-ids')&&R.querySelector('.wr-ids').closest('.wr-c');if(sec&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const seq=['w','v','c','n',null];let k=0;
-  const step=()=>{if(!document.body.contains(sec))return;const g=seq[k];sec.classList.toggle('ink-sel',!!g);sec.querySelectorAll('[data-ink]').forEach(x=>x.classList.toggle('on',x.dataset.ink==g));sec.querySelectorAll('.ink-g').forEach(x=>x.classList.toggle('on',x.dataset.g==g));k++;if(k<seq.length)setTimeout(step,1500)};setTimeout(step,1800)}}setTimeout(()=>D.focus&&D.focus(),50)}
+  const step=()=>{if(!document.body.contains(sec))return;const g=seq[k];sec.classList.toggle('ink-sel',!!g);sec.querySelectorAll('[data-ink]').forEach(x=>x.classList.toggle('on',x.dataset.ink==g));sec.querySelectorAll('.ink-g').forEach(x=>x.classList.toggle('on',x.dataset.g==g));k++;if(k<seq.length)setTimeout(step,1500);else{tourDone=true;const n=$('wrNext');if(n){n.classList.remove('wr-wait');n.classList.add('wr-bob')}}};setTimeout(step,1800)}}setTimeout(()=>D.focus&&D.focus(),50)}
 
 // ---- discover sheet ----
 const SHEET_BG={energy:'#2B2440',made:'#3A3020',drive:'#7A2F24',pace:'#2F4655',inst:'#7A2F2B',spec:'#38243F',sup:'#2F7590',con:'#2F7590',wat:'#A8452F',age:'#6E5420',cel:'#3A2440'};
@@ -4750,10 +4775,10 @@ function intro8(work){const reduce=matchMedia('(prefers-reduced-motion: reduce)'
  at(10800,()=>{minUp=true;finish()})}
 const _i8sample=$('sampleBtn').onclick;
 $('sampleBtn').onclick=()=>{isSample=true;$('top').hidden=true;window.scrollTo(0,0);setState('anal');intro8(()=>show(SAMPLE))};
-$('next').onclick=()=>{const er=validate();if(er){$('err').textContent=er;return}if(step<3){step++;showStep();return}$('ask').hidden=true;window.scrollTo(0,0);setState('anal');intro8(compute)};
+$('next').onclick=()=>{const er=validate();if(er){$('err').textContent=er;return}if(step<3){step++;showStep();return}$('ask').hidden=true;window.wrFirst=true;window.scrollTo(0,0);setState('anal');intro8(compute)};
 // ---- hook into results ----
 function afterShow(X){X.TM=traitModel(X);X.AR=areasOf(X);X.VI={};X.S8=strandsOf(X);X.Q8=quirksOf(X,X.S8);revealCards(X);X.AR.forEach(a=>X.VI['a'+a.id]={gs:a.n||[]});X.VI.y27={gs:['v','w','c','n']};
- meRender(X);discWire(X);wireVotes($('out'),X);if(!sessionStorage.getItem(eKey(X)+'-rv')){try{sessionStorage.setItem(eKey(X)+'-rv','1')}catch(e){}openReveal(X)}}
+ meRender(X);discWire(X);wireVotes($('out'),X);if(!sessionStorage.getItem(eKey(X)+'-rv')){let f=false;try{sessionStorage.setItem(eKey(X)+'-rv','1');f=!!window.wrFirst&&!localStorage.getItem('jy-wrseen-'+eKey(X));localStorage.setItem('jy-wrseen-'+eKey(X),'1')}catch(e){}window.wrFirst=false;openReveal(X,f)}}
 // ===== v11: Discover restructure: header, bottom nav, sub-nav, situations stack/grid, ringed-disc cabinet =====
 const DISCC={w:['#3f5566','#6c8698'],v:['#c9733e','#eeb47c'],c:['#c9544c','#eaa46c'],n:['#5d2f55','#9a5585'],o:['#a8462f','#d9774f']};
 const ZG=['M12 20V10M12 10C12 5 9.5 4 7.5 4S4 5.5 4 7.5 5 10 6 10M12 10c0-5 2.5-6 4.5-6S20 5.5 20 7.5 19 10 18 10',
@@ -5834,11 +5859,15 @@ function uniHTML(X,ppl){const me=sumOf(X.S),others=ppl.slice(1),cx=180,cy=180,R=
  <button type="button" id="uMan" aria-expanded="${uniAdd=='man'}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><b>Add by birthday</b><small>For family</small></button></div>
  <p class="note" id="uMsg" aria-live="polite"></p>
  ${uniAdd=='qr'?idCard(X):''}
- ${uniAdd=='code'?`<div class="cc uni-form"><label for="aCode">Paste their link or code</label><input id="aCode" placeholder="astrosha.ae/#c=AFF-…" autocomplete="off"><div id="uRel">${relChips()}</div><button class="cn-go" id="aCodeBtn" type="button">Add to my universe</button><p class="note" id="aMsg" aria-live="polite"></p></div>`:''}
- ${uniAdd=='man'?`<div class="cc uni-form"><div class="addg"><label for="aName">Name</label><input id="aName" autocomplete="off" placeholder="e.g. Priya"><label for="aDate">Date of birth</label><input id="aDate" type="date" min="1925-01-01" max="2026-12-31"><label for="aTime">Birth time (optional)</label><input id="aTime" type="time"><label for="aCity">Town or city</label><input id="aCity" autocomplete="off" placeholder="e.g. Mumbai" list="aCityL"><datalist id="aCityL"></datalist></div><div id="uRel">${relChips()}</div><button class="cn-go" id="aSave" type="button">Add to my universe</button><p class="note" id="aMsg" aria-live="polite"></p></div>`:''}</div>`}
+ ${uniAdd=='code'?uniForm('code'):''}
+ ${uniAdd=='man'?uniForm('man'):''}</div>`}
 
 // ---------- The duo ----------
-function duoHTML(X,ppl){const others=ppl.slice(1);if(!others.length)return`<div class="duo-empty"><svg viewBox="0 0 200 120" aria-hidden="true">${discOf(70,60,40,X.S,{seed:X.S.k,spin:120})}<circle cx="130" cy="60" r="40" fill="none" stroke="rgba(243,238,230,.25)" stroke-dasharray="2 5"/></svg><h3>It takes <span class="cv">two</span></h3><p>Add someone in Your universe, then come back to see how your stars connect.</p></div>`;
+function uniForm(m){return m=='code'?`<div class="cc uni-form"><label for="aCode">Paste their link or code</label><input id="aCode" placeholder="astrosha.ae/#c=AFF-…" autocomplete="off"><div id="uRel">${relChips()}</div><button class="cn-go" id="aCodeBtn" type="button">Add to my universe</button><p class="note" id="aMsg" aria-live="polite"></p></div>`:`<div class="cc uni-form"><div class="addg"><label for="aName">Name</label><input id="aName" autocomplete="off" placeholder="e.g. Priya"><label for="aDate">Date of birth</label><input id="aDate" type="date" min="1925-01-01" max="2026-12-31"><label for="aTime">Birth time (optional)</label><input id="aTime" type="time"><label for="aCity">Town or city</label><input id="aCity" autocomplete="off" placeholder="e.g. Mumbai" list="aCityL"><datalist id="aCityL"></datalist></div><div id="uRel">${relChips()}</div><button class="cn-go" id="aSave" type="button">Add to my universe</button><p class="note" id="aMsg" aria-live="polite"></p></div>`}
+let qAdd=null;
+function qaHTML(w){const on=qAdd&&qAdd.w==w;return`<div class="uni-add qa-add"><button type="button" data-qa="${w}:man" aria-expanded="${on&&qAdd.m=='man'}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><b>Add by birthday</b><small>For family</small></button><button type="button" data-qa="${w}:code" aria-expanded="${on&&qAdd.m=='code'}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H6a4 4 0 0 0 0 8h3M15 7h3a4 4 0 0 1 0 8h-3M8 11h8"/></svg></span><b>Paste a code</b><small>From a friend</small></button></div>${on?uniForm(qAdd.m):''}`}
+function cnToast(t){let d=document.getElementById('cnToast');if(!d){d=document.createElement('div');d.id='cnToast';d.className='cn-toast';d.setAttribute('role','status');document.body.append(d)}d.innerHTML=`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3.2 3L15 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${t}`;d.classList.remove('on');void d.offsetWidth;d.classList.add('on');clearTimeout(d._t);d._t=setTimeout(()=>d.classList.remove('on'),2600)}
+function duoHTML(X,ppl){const others=ppl.slice(1);if(!others.length)return`<div class="duo-empty"><svg viewBox="0 0 200 120" aria-hidden="true">${discOf(70,60,40,X.S,{seed:X.S.k,spin:120})}<circle cx="130" cy="60" r="40" fill="none" stroke="rgba(243,238,230,.25)" stroke-dasharray="2 5"/></svg><h3>It takes <span class="cv">two</span></h3><p>Add someone to see how your stars connect.</p>${qaHTML('duo')}</div>`;
  let p=others.find(q=>pKey(q.S)==duoK)||others[0];duoK=pKey(p.S);const A=sumOf(X.S),B=sumOf(p.S),ea=elOf(A),eb=elOf(B),C=chem(A,B),AR=duoArch(A,B),rel=relGet()[duoK]||'',rev=!!revGet()[pKey(X.S)+'>'+duoK];
  const DE=duoEl(A,B);const pick=`<div class="duo-pick" role="tablist" aria-label="Choose who to compare with">${others.map(q=>{const k=pKey(q.S);return`<button type="button" role="tab" aria-selected="${k==duoK}" data-dk="${esc(k)}"><svg viewBox="0 0 40 40" aria-hidden="true">${discOf(20,20,16,q.S,{seed:q.S.k})}</svg><span>${esc(q.S.n)}</span></button>`}).join('')}</div>`;
  const art=`<svg viewBox="0 0 300 170" class="duo-art${rev?' met':''}" aria-hidden="true"><g class="duo-a">${discOf(105,85,62,A,{seed:A.k,spin:140})}</g><g class="duo-b">${discOf(195,85,62,B,{seed:B.k+1,spin:160})}</g><circle cx="150" cy="85" r="${rev?22:0}" class="duo-halo" fill="${EC[DE.sh]}" fill-opacity=".25"/><circle cx="150" cy="85" r="${rev?13:0}" class="duo-core" fill="${EC[DE.sh]}"/></svg>`;
@@ -5885,7 +5914,7 @@ function duoHTML(X,ppl){const others=ppl.slice(1);if(!others.length)return`<div 
 // ---------- Constellation ----------
 const GROUPN=[['The Bonfire Council','Big energy, bigger opinions, and someone always volunteering for something.'],['The Steady Orchard','Calm, loyal and dependable. The family others call in an emergency.'],['The Big Ideas Club','A thousand ideas a minute. Somebody please write them down.'],['The Deep End Society','Feelings run deep, and so do the conversations.']];
 const AWARDS=[[0,1,'Most likely to plan the trip'],[0,0,'Most likely to book it the night before'],[3,1,'Most likely to start a dance-off'],[3,0,'Keeper of secrets'],[4,1,'Most likely to try the weird menu item'],[5,1,'Head in the clouds award'],[2,1,'First to say what everyone is thinking'],[1,1,'Chief hug officer']];
-function consHTML(X,ppl){if(ppl.length<2)return`<div class="duo-empty"><h3>Your constellation needs more stars</h3><p>Add people in Your universe to see the whole group light up.</p></div>`;
+function consHTML(X,ppl){if(ppl.length<2)return`<div class="duo-empty"><h3>Your constellation needs more stars</h3><p>Add someone to see the whole group light up.</p>${qaHTML('cons')}</div>`;
  const P=ppl.map(q=>sumOf(q.S)),n=P.length,cx=180,cy=170,R=n<=3?95:125,pts=P.map((_,i)=>{const a=-Math.PI/2+i/n*2*Math.PI;return[cx+R*Math.cos(a),cy+R*.92*Math.sin(a)]});
  const ks=ppl.map(q=>pKey(q.S)),si=consSel?ks.indexOf(consSel):-1;let s='',lines='';
  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const c=chem(P[i],P[j]).all,on=si<0||si==i||si==j;lines+=`<line x1="${pts[i][0].toFixed(1)}" y1="${pts[i][1].toFixed(1)}" x2="${pts[j][0].toFixed(1)}" y2="${pts[j][1].toFixed(1)}" stroke="${c>=80?'#F08A3C':'rgba(243,238,230,.6)'}" stroke-opacity="${on?(c>=80?.75:.25):.05}" stroke-width="${(.6+(c-50)/14).toFixed(2)}" ${c<66?'stroke-dasharray="2 4"':''}/>`;
@@ -5910,16 +5939,18 @@ function conV90(X,ppl){const me={S:X.S};
  $('cp0').querySelectorAll('[data-duo]').forEach(b=>b.onclick=()=>{const o=ppl.find(q=>pKey(q.S)==b.dataset.duo);if(o)conOpenDuo(o.S)});
  $('cp0').querySelectorAll('[data-open2]').forEach(b=>b.onclick=()=>{const o=ppl.find(q=>pKey(q.S)==b.dataset.open2);if(o&&o.f)show(o.f)});
  $('cp0').querySelectorAll('[data-rm2]').forEach(b=>b.onclick=()=>{const k=b.dataset.rm2;peopleSet(peopleGet().filter(x=>pKey(x.S)!=k));try{circleSet(circleGet().filter(x=>cKey(x)!=k))}catch(e){}uniSel=null;R()});
- const tg=m=>()=>{uniAdd=uniAdd==m?false:m;R();const f=$('cp0').querySelector('.uni-form input,.cid');if(f)f.scrollIntoView({block:'center',behavior:'smooth'})};
+ const tg=m=>()=>{uniAdd=uniAdd==m?false:m;qAdd=null;R();const f=$('cp0').querySelector('.uni-form input,.cid');if(f)f.scrollIntoView({block:'center',behavior:'smooth'})};
  $('uShare').onclick=async()=>{const r=await conShare(X);$('uMsg').textContent=r=='shared'?'Sent! When they open it, they can add you too.':r};
  $('uQR').onclick=tg('qr');$('uCode').onclick=tg('code');$('uMan').onclick=tg('man');
+ document.querySelectorAll('[data-qa]').forEach(b=>b.onclick=()=>{const [w,m]=b.dataset.qa.split(':');qAdd=qAdd&&qAdd.w==w&&qAdd.m==m?null:{w,m};uniAdd=false;R();const f=document.querySelector('.qa-add~.uni-form input');if(f){f.scrollIntoView({block:'center',behavior:'smooth'})}});
+ const added=(k,nm)=>{const w=qAdd&&qAdd.w,y=scrollY;if(document.activeElement)document.activeElement.blur();uniAdd=false;qAdd=null;if(w=='duo'){duoK=k;misSel=null;misStep=0;duoSit=null}else uniSel=k;document.body.classList.add('cn-quiet');R();scrollTo(0,w?0:y);const sc=document.querySelector('#out>[data-p]:not([hidden])');if(w&&sc&&sc.scrollTo)sc.scrollTo(0,0);setTimeout(()=>document.body.classList.remove('cn-quiet'),600);cnToast(`<b>${esc(nm)}</b>&nbsp;added to your universe`)};
  const rp=relPick($('uRel'));
- if($('aCodeBtn'))$('aCodeBtn').onclick=()=>{const o=decC($('aCode').value);if(!o){$('aMsg').textContent='That doesn\'t look like an Astro Sha link or code.';return}if(pKey(o)==pKey(X.S)){$('aMsg').textContent='That\'s your own code!';return}personAdd(o,null);if(rp())relSet(pKey(o),rp());uniAdd=false;uniSel=pKey(o);R()};
+ if($('aCodeBtn'))$('aCodeBtn').onclick=()=>{const o=decC($('aCode').value);if(!o){$('aMsg').textContent='That doesn\'t look like an Astro Sha link or code.';return}if(pKey(o)==pKey(X.S)){$('aMsg').textContent='That\'s your own code!';return}personAdd(o,null);if(rp())relSet(pKey(o),rp());added(pKey(o),o.n)};
  if($('aCity'))$('aCity').oninput=()=>{const h=search($('aCity').value).slice(0,8);$('aCityL').innerHTML=h.map(w=>`<option value="${esc(label(w))}"></option>`).join('')};
  if($('aSave'))$('aSave').onclick=()=>{const nm=$('aName').value.trim(),dv=$('aDate').value,tv=$('aTime').value,cv=$('aCity').value.trim();if(!nm||!dv){$('aMsg').textContent='Please add a name and date of birth.';return}
   const [y,m,d]=dv.split('-').map(Number),h0=search(cv)[0]||{la:25.2,lo:55.27,tz:'Asia/Dubai',n:'Dubai',c:'UAE',p:''},[hh,mi]=tv?tv.split(':').map(Number):[12,0],off=h0.tz?tzOff(h0.tz,y,m,d,hh,mi):h0.off;
   const nf={name:nm,gender:'Prefer not to say',d,m,y,h:hh,mi,hasTime:!!tv,place:cv?label(h0):'Dubai, UAE',lat:h0.la,lon:h0.lo,tz:off??4};
-  try{const Y=profileOf(nf);personAdd(Y.S,nf);if(rp())relSet(pKey(Y.S),rp());uniAdd=false;uniSel=pKey(Y.S);R()}catch(e){$('aMsg').textContent='Could not read those details. Check the date.'}};
+  try{const Y=profileOf(nf);personAdd(Y.S,nf);if(rp())relSet(pKey(Y.S),rp());added(pKey(Y.S),nm)}catch(e){$('aMsg').textContent='Could not read those details. Check the date.'}};
  // duo
  const D=$('cp1');D.querySelectorAll('[data-dk]').forEach(b=>b.onclick=()=>{duoK=b.dataset.dk;misSel=null;misStep=0;R()});
  if($('duoRel'))$('duoRel').onchange=e=>{relSet(duoK,e.target.value);duoSit=null;R()};
@@ -6297,7 +6328,7 @@ function elemCorona(X){const D=ecoData(X);return`<div class="eco" data-eco='${JS
  <div class="eco-gs" role="group" aria-label="Whose view to show">${ECO_G.map(([k,n,l],i)=>`<button type="button" class="eco-g" data-ecog="${k}" aria-pressed="${!i}" style="--g:${k=='all'?'#F3B26A':GC[k]}"><span>${k=='all'?'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L10 14.4 5 17.2l1.2-5.6L2 7.8l5.6-.6z"/></svg>':avH(GMAP[k],'av')}</span>${n}</button>`).join('')}</div>
  <p class="eco-cap" aria-live="polite"></p></div>`}
 function ecoCap(D,sel){const v=D[sel],t=v.indexOf(Math.max(...v)),e=EL4[t].toLowerCase();
- return sel=='all'?'The ring adds up to 100%: your overall mix. Each guru adds a soft layer that bulges where they see more of that element.':sel=='w'?`Stella sees you mostly ${e} (${v[t]}%).`:sel=='v'?`Pandit-ji sees you mostly ${e} (${v[t]}%).`:sel=='c'?`Auntie Mei sees you mostly ${e} (${v[t]}%). She reads five elements, so wood counts as air and metal as earth.`:`Numi links your life path ${D.lp} to ${e}.`}
+ return sel=='all'?'The ring adds up to 100%: your overall mix. Each guru adds a soft layer that bulges where they see more of that element.':sel=='w'?`Stella sees you mostly ${e} (${v[t]}%).`:sel=='v'?`Pandit-ji sees you mostly ${e} (${v[t]}%).`:sel=='c'?`Auntie Mei sees you mostly ${e} (${v[t]}%). She reads five elements, so wood counts as air and metal as earth.`:`Numi links your life path ${D.lp} to ${e}. That's one number for one element, so it only nudges ${e} up a little in your overall mix.`}
 function ecoDraw(el,t){const D=JSON.parse(el.dataset.eco),sel=el.dataset.sel,T=D[sel],svg=el.querySelector('svg');if(!el._c)el._c=T.slice();const c=el._c;let mv=0;for(let i=0;i<4;i++){const d=T[i]-c[i];c[i]=Math.abs(d)<.3?T[i]:c[i]+d*(ecoRM()?1:.16);if(Math.abs(d)>=.3)mv=1}el._mv=mv;const A=c;const st=[];{let a=-90;A.forEach(p=>{st.push(a);a+=p*3.6})}
  const mid=i=>st[i]+A[i]*1.8,rd=x=>x*Math.PI/180;
  const rad=(v,a,s)=>{let S=0,W=0;for(let i=0;i<4;i++){if(!A[i])continue;const d=Math.abs(((a-mid(i))%360+540)%360-180),w=Math.exp(-(d*d)/(2*34*34));S+=w*v[i];W+=w}return 64+Math.min(72,(W?S/W:0)*1.3)+6*Math.sin(rd(a)*5+s+t*.6)+3.5*Math.sin(rd(a)*9+s*2-t*.4)};
