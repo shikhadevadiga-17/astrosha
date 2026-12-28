@@ -2425,6 +2425,18 @@ html,body{background:#1b1a2b!important;background-image:none!important}
 .mv-snap-b{position:fixed!important;top:0;left:0;right:0;z-index:201;pointer-events:none}.mv-flyback .mv-in .mv-m,.mv-flyback .mv-in .mv-hd,.mv-flyback .mv-in .mv-tip,.mv-flyback .mv-in .mv-dock,.mv-flyback .mv-in .mv-bar,.mv-flyback .hv.mv-back>*{animation:none!important}.mv-flyback .mv-in .mv-orb{animation:mvSpin 90s linear infinite!important}.mv-out-fly{position:fixed!important;left:0;right:0;z-index:200;pointer-events:none;background:#1b1a2b;will-change:clip-path,transform}
 body[data-mv=lucky] .me-unl{background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
 body[data-mv=lucky] .me-unl>h3{display:none}
+
+/* v109: informational slide 1 and 2 */
+.wr-ids{gap:0!important;border-top:1px solid rgba(255,255,255,.12)}
+.wr-info{all:unset;display:flex!important;flex-direction:row!important;align-items:center;gap:10px;padding:12px 6px!important;text-align:left!important;border-bottom:1px solid rgba(255,255,255,.12);background:none!important;transition:opacity .4s}
+.wr-info:nth-child(odd){border-right:1px solid rgba(255,255,255,.12);padding-right:10px!important}.wr-info:nth-child(even){padding-left:12px!important}
+.wr-info .wr-av{width:34px!important;height:34px!important;flex:none;margin:0!important}
+.wr-info small{display:block;font-size:9px!important;letter-spacing:.12em;text-transform:uppercase;opacity:.65}.wr-info b{display:block;font-size:14px!important;font-weight:600;line-height:1.25}.wr-info span{display:block;font-size:12px;opacity:.7}
+.ink-sel .wr-info{opacity:.35}.ink-sel .wr-info.on{opacity:1}
+.wr-two{position:relative;gap:0!important}
+.wr-two>div{background:none!important;border-radius:0!important;padding:6px 10px!important}
+.wr-two>div+div{border-left:1px solid rgba(255,255,255,.14)}
+.wr-age{display:inline-block;padding:0 .18em 0 .1em;overflow:visible}
 </style>
 </head>
 <body>
@@ -2854,8 +2866,8 @@ const ico=(t,sh,mood=2)=>{const c=TH[t];return ch(sh,c[2],c[3],c[4],mood)};
 // ---------- the Cosmic Council: Pandit-ji (Vedic), Auntie Mei (Chinese), Stella (Western) ----------
 const GU={p:{n:'Pandit-ji',sys:'Vedic'},m:{n:'Auntie Mei',sys:'Chinese'},s:{n:'Stella',sys:'Western'},n:{n:'Numi',sys:'Numerology'}};
 const starP=(cx,cy,r,k=.45,n=5)=>{let d='';for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,rr=i%2?r*k:r;d+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}return d+'Z'};
-function guruBG(g){let rg='';for(let r=46;r>3;r-=5.2)rg+=`<circle cx="50" cy="50" r="${r.toFixed(1)}"/>`;
- const base=g=='p'?`<circle cx="50" cy="50" r="50" fill="#E3A06C"/><path d="M85.4 14.6A50 50 0 0 1 14.6 85.4Z" fill="#B9533F"/>`:g=='m'?`<defs><linearGradient id="gbm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DE5F5E"/><stop offset="1" stop-color="#E9985A"/></linearGradient></defs><circle cx="50" cy="50" r="50" fill="url(#gbm)"/>`:g=='s'?`<circle cx="50" cy="50" r="50" fill="#455A68"/>`:`<circle cx="50" cy="50" r="50" fill="#7A3A5E"/>`;
+var inkN=0;function guruBG(g){let rg='';for(let r=46;r>3;r-=5.2)rg+=`<circle cx="50" cy="50" r="${r.toFixed(1)}"/>`;
+ const base=g=='p'?`<circle cx="50" cy="50" r="50" fill="#E3A06C"/><path d="M85.4 14.6A50 50 0 0 1 14.6 85.4Z" fill="#B9533F"/>`:g=='m'?`<defs><linearGradient id="gbm${++inkN}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DE5F5E"/><stop offset="1" stop-color="#E9985A"/></linearGradient></defs><circle cx="50" cy="50" r="50" fill="url(#gbm${inkN})"/>`:g=='s'?`<circle cx="50" cy="50" r="50" fill="#455A68"/>`:`<circle cx="50" cy="50" r="50" fill="#7A3A5E"/>`;
  return base+`<g fill="none" stroke="#fff" stroke-width=".6" opacity=".2">${rg}</g>`}
 function guruSVG(g){
  if(g=='p'){let gar='';for(let i=0;i<11;i++){const a=(200+i*14)*Math.PI/180;gar+=`<circle cx="${(50+27*Math.cos(a)).toFixed(1)}" cy="${(70-15*Math.sin(a)).toFixed(1)}" r="3.6" fill="${i%2?'#ff6a1f':'#ffcf3d'}"/>`}
@@ -4490,17 +4502,18 @@ INK.K=[
 const INK_TAIL=["m78 157c0 7-2 12-6 17","m68 157c0 7 1 12 4 17","m20 157c0 7 18 12 52 17","m38 157c0 7 11 12 34 17","m71 157c0 7 0 12 1 17","m27 157c0 7 15 12 45 17","m40 157c0 7 11 12 32 17","m120 157c0 7-16 12-48 17","m80 157c0 7-3 12-8 17","m77 157c0 7-1 12-5 17","m128 157c0 7-19 12-56 17","m88 157c0 7-6 12-16 17"];
 function inkSvg(str,col){return String(str).split('|').map(p=>{let w=1.6;if(p[0]=='#')return`<path d="${p.slice(1)}" fill="${col}"/>`;const m=p.match(/^([\d.]+)~/);if(m){w=+m[1];p=p.slice(m[0].length)}return`<path d="${p}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`}).join('')}
 const INKC={v:'#EBA46A',v2:'#C9583F',w:'#8FB2C2',c:'#E8746A',n:'#C27BA8'};
-function inkPortrait(X){const pk=X.f.gender=='Male'?'Masculine':X.f.gender=='Female'?'Feminine':'Gender-neutral',nk=INK.N[X.lp]||INK.N[red(X.lp)]||'';
- return`<svg viewBox="0 0 450 450" role="img" aria-label="Your ink portrait: your ${SG[X.wsI]} Sun, your ${CH[X.cA]} year, your life path ${X.lp} and your birth star ${NAK[X.nk][0]}"><defs><linearGradient id="inkV" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#D9773A"/><stop offset="1" stop-color="#F3CF68"/></linearGradient></defs>
- <g class="ink-g" data-g="v">${inkSvg(INK.P[pk],'url(#inkV)')}<g transform="translate(326 367)">${inkSvg(INK.K[X.nk]||'',INKC.v2)}</g></g>
+function inkPortrait(X){const gid='inkV'+(++inkN),pk=X.f.gender=='Male'?'Masculine':X.f.gender=='Female'?'Feminine':'Gender-neutral',nk=INK.N[X.lp]||INK.N[red(X.lp)]||'';
+ return`<svg viewBox="0 0 450 450" role="img" aria-label="Your ink portrait: your ${SG[X.wsI]} Sun, your ${CH[X.cA]} year, your life path ${X.lp} and your birth star ${NAK[X.nk][0]}"><defs><linearGradient id="${gid}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#D9773A"/><stop offset="1" stop-color="#F3CF68"/></linearGradient></defs>
+ <g class="ink-g" data-g="v">${inkSvg(INK.P[pk],`url(#${gid})`)}<g transform="translate(326 367)">${inkSvg(INK.K[X.nk]||'',INKC.v2)}</g></g>
  <g class="ink-g" data-g="c" transform="translate(17 209)">${inkSvg(INK.C[X.cA],INKC.c)}</g>
  <g class="ink-g" data-g="w" transform="translate(286 8)">${inkSvg(INK.W[X.wsI],INKC.w)}<path d="${INK_TAIL[X.wsI]}" fill="none" stroke="${INKC.w}" stroke-width="1.7" stroke-linecap="round"/></g>
  <g class="ink-g" data-g="n" transform="translate(314 182)">${inkSvg(nk,INKC.n)}</g></svg>`}
 // yoni animal (Vedic) -> nearest drawing we have
-const YONI_INK={Horse:['C',6],Sheep:['C',7],Serpent:['C',5],Dog:['C',10],Rat:['C',0],Monkey:['C',8],Tiger:['C',2],Cow:['W',1],Buffalo:['W',1],Lion:['W',4],Deer:['C',7],Cat:['C',2],Elephant:['C',1],Mongoose:['C',0]};
-function inkInstinct(X,col){let y=YONI_INK[X.yoni];if(y&&y[0]=='C'&&y[1]==X.cA&&!(X.S8&&X.S8.inst&&X.S8.inst.same===false))y=null;
+const YONI_INK={Horse:['C',6],Sheep:['C',7],Serpent:['C',5],Dog:['C',10],Rat:['C',0],Monkey:['C',8],Tiger:['C',2],Cow:['Y','Cow'],Buffalo:['Y','Buffalo'],Lion:['Y','Lion'],Deer:['Y','Deer'],Cat:['Y','Cat'],Elephant:['Y','Elephant'],Mongoose:['Y','Mongoose']};
+const INK_Y={"Elephant": "1.5~M40 150C45 104 55 72 80 54C95 43 115 41 128 48C140 55 146 70 145 85C144 100 146 115 152 125C156 132 158 140 152 142C148 143 147 138 150 134|1.5~M138 92C136 108 138 122 143 132|1.5~M131 101C134 107 139 110 145 111|1.5~M98 60C80 60 68 76 70 95C72 112 86 122 100 118C108 115 110 105 106 96|1.5~M126 70c2-1 4-1 5 1|1.5~M110 120C100 130 92 140 90 152", "Cat": "1.5~M20 150C30 116 50 94 74 80|1.5~M76 72C73 57 75 43 80 32C88 40 95 48 101 56|1.5~M101 56C109 52 118 52 126 55|1.5~M120 55C123 45 128 37 134 30C136 42 136 52 133 61|1.5~M133 61C142 69 148 78 146 87C149 91 147 95 142 94C138 100 132 104 124 104C112 104 104 110 100 120C96 132 96 142 98 152|1.5~M124 75c3-2 6-2 8 0|1.5~M140 92l18-4M140 95l18 2M138 98l16 7", "Cow": "1.5~M15 150C25 120 45 98 68 86|1.5~M68 86C58 82 50 76 46 70C58 68 70 70 80 74|1.5~M86 67C83 57 87 49 95 45C93 53 93 59 97 65|1.5~M84 71C96 63 110 61 120 65C132 71 140 85 146 99C150 107 152 115 148 121C144 127 134 127 126 123|1.5~M141 114c2 0 3 1 3 3|1.5~M126 123C116 121 108 127 104 137C100 145 100 150 102 154|1.5~M116 83c3-1 6 0 7 2|1.5~M104 137C96 133 90 129 86 121", "Buffalo": "1.5~M92 60C78 42 82 24 100 19C114 16 126 22 132 32C122 27 110 28 103 34C96 40 96 50 100 59|1.5~M100 59C106 52 116 50 124 54|1.5~M88 62C100 56 116 56 126 62C136 70 142 86 144 100C146 110 142 120 132 122C122 124 114 118 110 112|1.5~M18 150C28 118 48 92 74 76L88 62|1.5~M110 112C104 124 100 138 100 152|1.5~M84 71C72 73 64 79 60 85C72 87 82 85 90 79|1.5~M123 81c3-1 6 0 7 2|1.5~M137 112c2 0 3 1 3 3", "Deer": "1.5~M30 152C40 120 60 96 82 80|1.5~M82 80C76 70 76 60 80 52C88 58 94 66 96 74|1.5~M96 72C106 66 116 66 124 70C134 76 142 86 150 94C154 98 152 104 146 104C138 104 130 102 124 100C116 104 110 112 106 124C102 134 100 144 100 152|1.5~M118 80c3-1 6 0 7 2|1.5~M104 68C100 50 102 36 110 22M103 52C96 46 90 40 88 30M106 40C112 36 118 30 120 22|1.5~M108 68C118 54 130 46 142 40M126 50C132 44 136 36 136 28|1.5~M147 98c1 1 2 1 3 0", "Mongoose": "1.5~M10 150C25 125 45 108 70 98C80 90 92 84 106 84C120 84 134 88 146 94C154 98 158 100 160 102C156 106 148 108 138 108C126 110 114 112 104 118C94 124 86 136 82 150|1.5~M92 88C88 80 92 74 98 74C104 74 106 80 104 86|1.5~M126 94c3-1 5-1 7 1|1.5~M157 101c1 1 1 2 0 3|1.5~M60 112C56 120 52 128 50 136", "Lion": "1.5~M60 150C50 120 52 90 66 66C76 48 92 38 110 36|1.5~M66 66C56 60 50 52 48 42M74 54C70 44 70 34 74 26M92 40C94 30 100 22 108 18|1.5~M110 46C122 46 132 52 138 62C144 70 150 80 150 90C152 96 148 100 142 100C140 106 134 110 126 110C118 112 112 118 110 126|1.5~M110 126C100 130 92 140 90 152M96 112C86 118 80 128 78 140M100 70C90 80 88 94 92 106|1.5~M112 46C110 40 114 34 120 34C124 36 124 42 122 46|1.5~M127 70c3-1 6-1 8 1|1.5~M145 92c2 0 3 1 3 3"};
+function inkInstinct(X,col){let y=YONI_INK[X.yoni];if(y&&y[0]=='C'&&y[1]==X.cA)y=null;
  const L=`<div class="wr-an an-l"><svg viewBox="0 0 170 175" role="img" aria-label="Your ${CH[X.cA]}"><g transform="translate(0 20)">${inkSvg(INK.C[X.cA],col)}</g></svg></div>`;
- const Rr=y?`<div class="wr-an an-r"><svg viewBox="0 0 170 175" role="img" aria-label="Your ${X.yoni}"><g transform="translate(170 ${y[0]=='C'?20:0}) scale(-1 1)">${inkSvg(INK[y[0]][y[1]],col)}</g></svg></div>`:'';
+ const Rr=y?`<div class="wr-an an-r"><svg viewBox="0 0 170 175" role="img" aria-label="Your ${X.yoni}"><g transform="translate(170 20) scale(-1 1)">${inkSvg(y[0]=='Y'?INK_Y[y[1]]:INK[y[0]][y[1]],col)}</g></svg></div>`:'';
  return`<div class="wr-pair${y?'':' one'}">${L}${Rr}</div>`}
 
 
@@ -4510,7 +4523,7 @@ const cvw=s=>`<span class="cv">${s}</span>`;
 const adjOf=i=>SIGNL[i].split(': ').pop().replace(/ and /,', ').split(', ').slice(0,3).join(', ').replace(/, ([^,]*)$/,' and $1');
 function revealCards(X){const S=X.S8||(X.S8=strandsOf(X)),I=itemsOf(X),Q=X.Q8;X.VI=X.VI||{};Object.keys(I).forEach(k=>X.VI['d'+k]={gs:I[k].gs});
  const same=X.ss==X.wsI,ins=S.inst,madeBg=['#7A2E1E','#6B4E22','#284A5E','#22325A'][S.made.top];
- const id=(g,k,a,b)=>`<button type="button" class="wr-id" data-ink="${g}" aria-pressed="false">${avH({v:'p',w:'s',c:'m',n:'n'}[g],'av wr-av')}<small>${k}</small><b>${a}</b><span>${b}</span></button>`;
+ const id=(g,k,a,b)=>`<div class="wr-id wr-info" data-ink="${g}">${avH({v:'p',w:'s',c:'m',n:'n'}[g],'av wr-av')}<div><small>${k}</small><b>${a}</b><span>${b}</span></div></div>`;
  return[
  {bg:WR_BG.intro,html:`<p class="as-k">Your cosmic DNA</p><h2>Four gurus looked at the sky ${cvw('the day you were born')}</h2><div class="wr-port" id="wrPort">${inkPortrait(X)}</div>
   <div class="wr-ids">${id('w','Western · Stella',`${SG[X.wsI]} Sun`,`${SG[X.tm]} Moon`)}${id('v','Vedic · Pandit-ji',`${SG[X.ms]} Moon`,`${NAK[X.nk][0]} star`)}${id('c','Chinese · Auntie Mei',`${CEL[X.cE]} ${CH[X.cA]}`,X.yang?'Yang':'Yin')}${id('n','Numerology · Numi',`Life path ${X.lp}`,LP[X.lp]?LP[X.lp][0]:'')}</div><p class="wr-foot">…and here's what they found.</p>`},
@@ -4539,8 +4552,8 @@ function openReveal(X){const C=revealCards(X),R=$('reveal');R.hidden=false;R.cla
   R.hidden=true;R.innerHTML='';R.classList.remove('wr','light');document.body.style.overflow='';meRender(X);if($('dsub'))dsubGo(0,1);if(window.goSec&&$('homeV'))goSec('home');window.scrollTo(0,0);if($('homeV')&&!$('homeV').hidden)hvMorph(X,SA,TA,th&&th.textContent,bgA,isL);else morphIn(A,ac,bgA)};
  $('rvSkip').onclick=close;$('wrEnd').onclick=close;
  {let ty=null,lw=0;const last=()=>cur==C.length-1;D.addEventListener('wheel',e=>{if(last()&&e.deltaY>25&&Date.now()-lw>700&&D.scrollTop+D.clientHeight>=D.scrollHeight-4){lw=Date.now();close()}},{passive:true});D.addEventListener('touchstart',e=>{ty=last()?e.touches[0].clientY:null},{passive:true});D.addEventListener('touchend',e=>{if(ty!=null&&last()&&ty-e.changedTouches[0].clientY>60)close();ty=null},{passive:true})}
- R.querySelectorAll('[data-ink]').forEach(b=>b.onclick=()=>{const g=b.dataset.ink,on=b.getAttribute('aria-pressed')!='true',sec=b.closest('.wr-c');sec.classList.toggle('ink-sel',on);
-  sec.querySelectorAll('[data-ink]').forEach(x=>x.setAttribute('aria-pressed',on&&x===b));sec.querySelectorAll('.ink-g').forEach(x=>x.classList.toggle('on',on&&x.dataset.g==g))});setTimeout(()=>D.focus&&D.focus(),50)}
+ {const sec=R.querySelector('.wr-ids')&&R.querySelector('.wr-ids').closest('.wr-c');if(sec&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const seq=['w','v','c','n',null];let k=0;
+  const step=()=>{if(!document.body.contains(sec))return;const g=seq[k];sec.classList.toggle('ink-sel',!!g);sec.querySelectorAll('[data-ink]').forEach(x=>x.classList.toggle('on',x.dataset.ink==g));sec.querySelectorAll('.ink-g').forEach(x=>x.classList.toggle('on',x.dataset.g==g));k++;if(k<seq.length)setTimeout(step,1500)};setTimeout(step,1800)}}setTimeout(()=>D.focus&&D.focus(),50)}
 
 // ---- discover sheet ----
 const SHEET_BG={energy:'#2B2440',made:'#3A3020',drive:'#7A2F24',pace:'#2F4655',inst:'#7A2F2B',spec:'#38243F',sup:'#2F7590',con:'#2F7590',wat:'#A8452F',age:'#6E5420',cel:'#3A2440'};
@@ -4759,7 +4772,7 @@ function fpTopHTML(X){const I=itemsOf(X);return`<div class="fp-h"><h3>Your finge
 
 // ---- Cosmic Cabinet: portrait + ringed discs ----
 function cabRows(X){const dm=DMS[X.bz.ds],N=X.N,sgn=i=>i==null?null:glyph(ZG[i]),cin=i=>inkGlyph(INK.C[i]);
- const yi=YONI_INK[X.yoni],yG=yi?(yi[0]=='C'?cin(yi[1]):inkGlyph(INK.W[yi[1]])):glyph(GG.paw);
+ const yi=YONI_INK[X.yoni],yG=yi?(yi[0]=='C'?cin(yi[1]):yi[0]=='Y'?inkGlyph(INK_Y[yi[1]],'-6 -2 182 170'):inkGlyph(INK.W[yi[1]])):glyph(GG.paw);
  const W=[['Sun',SG[X.wsI],sgn(X.wsI),'Western Sun sign'],['Moon',SG[X.tm],sgn(X.tm),'Western Moon sign'],X.tr!=null?['Rising',SG[X.tr],sgn(X.tr),'Western rising sign']:null,['Venus',SG[X.ve],sgn(X.ve),'Venus'],['Mars',SG[X.ma],sgn(X.ma),'Mars'],['Mercury',SG[Math.floor(X.T.Me/30)],sgn(Math.floor(X.T.Me/30)),'Mercury']];
  const V=[['Birth star',`${NAK[X.nk][0]} · ${NAK[X.nk][1].replace(/^the /,'')}`,INK.K[X.nk]?`<svg viewBox="0 0 100 100" class="dd-ink" data-fit aria-hidden="true"><g>${inkSvg(INK.K[X.nk],'#f6ecdc')}</g></svg>`:glyph(GG.star),'Vedic Nakshatra'],['Moon',SG[X.ms],sgn(X.ms),'Vedic Moon sign · Rashi'],X.ls!=null?['Rising',SG[X.ls],sgn(X.ls),'Vedic rising · Lagna']:null,['Sun',SG[X.ss],sgn(X.ss),'Vedic Sun sign'],['Gana',X.ga.n,glyph(GG.gana),'Vedic Gana'],['Yoni',X.yoni,yG,'Yoni'],['Life aim',PURUT[X.puru][0],glyph(GG.aim),'Life aim · Purushartha'],['Chapter',PN[X.md],glyph(GG.orbit),'Planet period · Mahadasha'],['Dosha',DOSHAT[X.dosha][0],glyph(GG.drop),'Ayurvedic dosha']];
  const C=[['Year animal',CH[X.cA],cin(X.cA),'Chinese zodiac'],X.bz.hour!=null?['Hour animal',CH[X.bz.hour],cin(X.bz.hour),'Hour animal']:null,['Day master',dm[2],glyph(EG[Math.floor(X.bz.ds/2)]),'Day master · BaZi'],['Element',CEL[X.cE],glyph(EG[X.cE]),'Chinese element']];
@@ -5478,10 +5491,11 @@ function spiralRun(cv,X){if(!cv)return;const g=cv.getContext('2d'),W=640,C=W/2,K
 // ===== v65: story -> home morph: the story's spiral glides into the home circle =====
 function hvMorph(X,SA,TA,ttl,bg,isL){const H=$('homeV');if(!H)return;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce)return;
  const hc=H.querySelector('.hv-sp'),B=hc&&hc.getBoundingClientRect(),h1=H.querySelector('.hv-top h1'),TB=h1&&h1.getBoundingClientRect(),E='cubic-bezier(.65,0,.2,1)',T=900;
- const parts=[H.querySelector('.hv-top .as-k'),H.querySelector('.hv-top p:not(.as-k)'),H.querySelector('.hv-ring'),...H.querySelectorAll('.hv-tag'),H.querySelector('.hv-play'),H.querySelector('.hv-links'),document.querySelector('#out .ah')].filter(Boolean);
+ const parts=[H.querySelector('.hv-top .as-k'),H.querySelector('.hv-top p:not(.as-k)'),H.querySelector('.hv-ring'),H.querySelector('.hv-play'),H.querySelector('.hv-links'),document.querySelector('#out .ah')].filter(Boolean);
  const cover=document.createElement('div');cover.style.cssText=`position:fixed;inset:0;z-index:58;background:${bg||'#1b1a2b'};pointer-events:none`;document.body.append(cover);
  cover.animate([{opacity:1},{opacity:1,offset:.35},{opacity:0}],{duration:T,easing:'ease',fill:'forwards'}).onfinish=()=>cover.remove();
  parts.forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(10px)'},{opacity:0,transform:'translateY(10px)',offset:.5},{opacity:1,transform:'none'}],{duration:T+250+i*45,easing:'cubic-bezier(.2,.7,.2,1)'}));
+ H.querySelectorAll('.hv-tag').forEach((el,i)=>el.animate([{opacity:0},{opacity:0,offset:.55},{opacity:1}],{duration:T+300+i*60,easing:'ease'}));
  if(isL&&SA&&B&&hc){const oc=document.createElement('canvas');oc.width=oc.height=640;oc.style.cssText=`position:fixed;z-index:60;pointer-events:none;left:${SA.left}px;top:${SA.top}px;width:${SA.width}px;height:${SA.height}px;transform-origin:0 0`;document.body.append(oc);spiralRun(oc,X);
   hc.style.opacity=0;const k=B.width/SA.width;
   oc.animate([{transform:'none'},{transform:`translate(${B.left-SA.left}px,${B.top-SA.top}px) scale(${k})`}],{duration:T,easing:E,fill:'forwards'}).onfinish=()=>{hc.style.opacity='';requestAnimationFrame(()=>oc.remove())}}
