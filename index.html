@@ -2405,6 +2405,19 @@ html,body{background:#1b1a2b!important;background-image:none!important}
 .lc2-g b{font-size:14px;font-weight:700;color:#f3eee6}.lc2-g p{margin:2px 0 0!important;font-size:14px!important;line-height:1.5;color:rgba(243,238,230,.85)}
 .lc2-m{display:inline-flex;gap:3px;margin-left:8px;vertical-align:1px}.lc2-m i{width:6px;height:6px;border-radius:50%;background:rgba(243,238,230,.18)}.lc2-m i.on{background:#EE9A4A}
 @media(prefers-reduced-motion:reduce){.lc2-rot,.lc2-up{transition:none}}
+.yd-f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:4px}
+.yd-b{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;border-radius:16px;font-size:12px;font-weight:600;color:rgba(243,238,230,.65);text-align:center;transition:background .25s,color .25s}
+.yd-b .av{width:52px;height:52px;transition:transform .25s,box-shadow .25s}
+.yd-b[aria-selected=true]{background:color-mix(in srgb,var(--g) 16%,transparent);color:#f3eee6}
+.yd-b[aria-selected=true] .av{transform:scale(1.08);box-shadow:0 0 0 2px #1b1a2b,0 0 0 4px var(--g)}
+.yd-b:focus-visible{outline:2px solid #F08A3C}
+.yd-p{margin-top:10px;min-height:230px}
+.yd-c{padding:16px;border-radius:20px;background:color-mix(in srgb,var(--g) 13%,#22213a);border:1px solid color-mix(in srgb,var(--g) 38%,transparent)}
+.yd-c>small{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:color-mix(in srgb,var(--g) 70%,#fff)}
+.yd-c>b{display:block;font-size:20px;font-weight:600;color:#f3eee6;margin:4px 0 10px;line-height:1.25}
+.yd-s{margin-top:10px}.yd-s em{display:block;font-style:normal;font-family:Manrope,sans-serif!important;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:rgba(243,238,230,.5);margin-bottom:2px}
+.yd-s p{margin:0;font-size:14px;line-height:1.55;color:rgba(243,238,230,.82)}
+.yd-s.me{padding:10px 12px;border-radius:14px;background:rgba(27,26,43,.45)}.yd-s.me em{color:#EE9A4A}.yd-s.me p{color:#f3eee6}
 </style>
 </head>
 <body>
@@ -5905,7 +5918,7 @@ function y27Over(X){const D=y27Panel(X,1),rev=lsG(yK(X,'rev')),area=LC_A[D.top],
  ${D.rows.map(([g],i)=>`<button type="button" class="yv-g" data-yg="${i}" style="left:${pos[g][0]}%;top:${pos[g][1]}%;--g:${GC[g]}" aria-label="${GN4[g]}">${avH(GMAP[g],'av')}<b>${GN4[g]}</b></button>`).join('')}</div>
  <div class="yv-say" id="yvSay" aria-live="polite"><p class="yv-hint">Start with any guru.</p></div></section>
  ${deb}
- <section class="yv-df"><h3 class="lh3">What makes 2027 different, <span class="cv">for you</span></h3><p class="as-sub">Tap a tile to turn it over.</p><div class="yv-tg">${D.diff.map((d,i)=>`<button type="button" class="yv-t" data-ft="${i}" style="--g:${GC[d[0]]}" aria-expanded="false">${yvFront(d)}</button>`).join('')}</div></section>
+ ${yvDiffHTML(X)}
  `}
 const yvFront=d=>`${yIco(d[0],1)}<small>${d[1]}</small><b>${d[2]}</b><em>Tap to turn over</em>`;
 const yvBack=d=>`<small>${d[1]} · ${d[2]}</small><p>${d[3]}</p><em>Tap to turn back</em>`;
@@ -5922,7 +5935,7 @@ function y27OverWire(X){const D=y27Panel(X,1),dc=$('yvDisc');if(!dc)return;
  document.querySelectorAll('.yv-sd').forEach(b=>b.onclick=()=>{const i=+b.dataset.sd,B=$('yvDb');lsS(yK(X,'deb'),String(i));
   B.querySelectorAll('.yv-sd').forEach(x=>{x.classList.toggle('on',x==b);x.setAttribute('aria-pressed',x==b)});B.querySelector('.yv-rope i').style.left=(i?78:22)+'%';
   const v=B.querySelector('.yv-verd'),g=b.style.getPropertyValue('--g');v.hidden=false;v.innerHTML=`<b>You're with ${b.dataset.n}.</b> ${D.deb[1]}`});
- document.querySelectorAll('.yv-t').forEach(t=>t.onclick=()=>{const d=D.diff[+t.dataset.ft],on=!t.classList.contains('fl');t.setAttribute('aria-expanded',on);yFlip(t,on?yvBack(d):yvFront(d),on)});
+ yvDiffWire(X);
  document.querySelectorAll('[data-ym]').forEach(b=>b.onclick=()=>yGoMoon(b.dataset.ym))}
 // ---------- Today ----------
 const MOON_TIP=['You feel seen today: a good day for a fresh look or a bold first move.','Treat yourself a little. Comfort and good food fix most things today.','Chatty energy: send the message, make the call, ask the question.','Home pulls at you. Cook something, call family or tidy one corner.','Play is productive today. Do one thing just for fun.','Sort one small thing; a tidy routine makes you feel lighter.','Other people matter more today. Meet them halfway.','Feelings run deep. Keep big money decisions for another day.','Your mind wants to wander: read, plan a trip or learn something.','Your work shows today. Let someone notice it.','Friends lift you up. Reply to the group chat.','A low-battery day: rest counts, and so does an early night.'];
@@ -6167,6 +6180,20 @@ function lcWestern(X,a){const H=LC_H[a],inH=h=>H.includes(h),jA=(4-X.wsI+12)%12,
  if(inH(sW)){t.push(`All year, Saturn ${LC_SA[a]}.`);w+=1}
  if(w==0)t.push(`No big planets pass through, so ${SG_RUL[sg]}, its ruler, sets the tone: ${LC_TIP[a]}.`);
  return[w,t.join(' ')]}
+
+// ===== v104: what makes 2027 different, one panel per guru =====
+function yvDiffData(X){const jA=(4-X.wsI+12)%12,jB=(5-X.wsI+12)%12,r=cRel(X.cA,7);
+ return[['w','Western astrology','Jupiter changes signs mid-year','Jupiter, the planet of luck and growth, spends the first half of 2027 in Leo and moves into Virgo on 26 July. So the year has two different halves.',`For you, as ${/^[AEIOU]/.test(SG[X.wsI])?'an':'a'} ${SG[X.wsI]}, Jupiter lights up ${ZONE[jA].split(':')[0]} until July, then ${ZONE[jB].split(':')[0]}. Make the most of the first while it lasts.`],
+ ['v','Vedic astrology','Shani and your chapter','Shani (Saturn), the planet of discipline, steps from Pisces into Aries on 3 June and slips back in October. Every sign feels the shift towards patience and structure.',`${X.ssA||X.ssB?`For you: ${[X.ssA&&X.ssA+' for most of the year',X.ssB&&X.ssB+' from June to October'].filter(Boolean).join(', then ')}.`:'For you: no Sade Sati in 2027, which is good news.'} Your ${PN[X.md]} period sets the backdrop: ${DM[X.md]}.`],
+ ['c','Chinese astrology','The year of the Fire Goat','The Goat year begins on 6 February 2027, not 1 January. Goat years are gentle, creative and home-loving, and Fire adds warmth and courage.',`For a ${CH[X.cA]}: ${GOAT27[X.cA][1]}${r==4?' The Goat clashes with your sign, so go gently.':r==2||r==3?' The Goat is a friend of your sign, so things flow.':r==1?' It is your own year.':''}`],
+ ['n','Numerology','A universal year 11/2','2027 adds up to 11, the master number of intuition and inspiration, which reduces to 2: cooperation and patience. It is a "feel your way" year for everyone.',`For you, it is personal year ${X.py}: ${PMO[X.py]?PMO[X.py][0].toLowerCase()+'. '+PMO[X.py][1]:''}`]]}
+function yvDiffHTML(X){const D=yvDiffData(X);return`<section class="yv-df"><h3 class="lh3">What makes 2027 different, <span class="cv">for you</span></h3><p class="as-sub">Each guru sees one big shift in 2027. Tap a guru to hear theirs.</p>
+ <div class="yd-f" role="tablist" aria-label="Pick a guru">${D.map(([g],i)=>`<button type="button" role="tab" class="yd-b" data-yd="${i}" aria-selected="${!i}" style="--g:${GC[g]}">${avH(GMAP[g],'av')}<span>${GN4[g]}</span></button>`).join('')}</div>
+ <div class="yd-p" id="ydP" role="tabpanel" aria-live="polite">${yvDiffPanel(D[0])}</div></section>`}
+function yvDiffPanel([g,k,h,yr,you]){return`<div class="yd-c" style="--g:${GC[g]}"><small>${k}</small><b>${h}</b><div class="yd-s"><em>The year</em><p>${yr}</p></div><div class="yd-s me"><em>For you</em><p>${you}</p></div></div>`}
+function yvDiffWire(X){const D=yvDiffData(X),bs=[...document.querySelectorAll('.yd-b')],P=$('ydP');if(!P)return;
+ bs.forEach((b,i)=>{b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-selected',x==b));P.innerHTML=yvDiffPanel(D[i]);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)P.firstElementChild.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'})};
+  b.onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();const n=bs[(i+(e.key=='ArrowRight'?1:3))%4];n.focus();n.click()}}})}
 
 /*ENDRINGS*/
 }
