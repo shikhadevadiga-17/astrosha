@@ -2492,6 +2492,12 @@ body[data-mv=lucky] .me-unl>h3{display:none}
 .eco-hint{margin:0 0 6px!important}
 .eco-cap{min-height:4.6em!important;margin-top:10px!important;display:flex;align-items:flex-start;justify-content:center}
 .wr-s .elbox{margin-top:8px}
+
+/* v114 */
+.eco-g>span{flex:none!important;aspect-ratio:1;min-height:30px;overflow:hidden!important;border-radius:50%!important}
+.eco-g[aria-pressed=true]>span{overflow:hidden!important}
+.eco-l{font-size:14.5px!important}
+.eco svg{overflow:visible}
 </style>
 </head>
 <body>
@@ -6300,7 +6306,7 @@ function ecoDraw(el,t){const D=JSON.parse(el.dataset.eco),sel=el.dataset.sel,T=D
  const id=el.dataset.uid||(el.dataset.uid='e'+(++inkN));let s='<defs>';const L=['w','v','c','n'];L.forEach((g,j)=>s+=`<clipPath id="${id}${g}"><path d="${blob(D[g],j*1.7+1)}"/></clipPath>`);s+=`<clipPath id="${id}a"><path d="${blob(A,0)}"/></clipPath></defs>`;
  L.forEach(g=>{const op=sel=='all'?.34:sel==g?.85:.05;s+=`<g clip-path="url(#${id}${g})" opacity="${op}">${wed}</g>`});
  s+=`<g clip-path="url(#${id}a)" opacity="${sel=='all'?.55:.12}">${wed}</g><circle r="58" fill="var(--eco-bg,#1b1a2b)"/>`;
- const oS=[];{let a=-90;D.all.forEach(p=>{oS.push(a+p*1.8);a+=p*3.6})}A.forEach((p,i)=>{const a=rd(oS[i]),x=150*Math.cos(a),y=150*Math.sin(a)+4,anc=Math.abs(x)<30?'middle':x>0?'start':'end';s+=`<text x="${(x>0?x-14:x+14).toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anc}" class="eco-l${T[i]?'':' zero'}"><tspan style="fill:${EL4C[i]}">● </tspan>${EL4[i]} ${T[i]}%</text>`});
+ const oS=[];{let a=-90;D.all.forEach(p=>{oS.push(a+p*1.8);a+=p*3.6})}A.forEach((p,i)=>{const a=rd(oS[i]),x=150*Math.cos(a),y=150*Math.sin(a)+4,anc=Math.abs(x)<30?'middle':x>0?'start':'end';s+=`<text x="${(x>0?x-14:x+14).toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anc}" class="eco-l${T[i]?'':' zero'}"><tspan style="fill:${EL4C[i]}" font-size="1.25em">● </tspan>${EL4[i]} ${T[i]}%</text>`});
  const v=T,tp=v.indexOf(Math.max(...v));s+=`<text y="2" text-anchor="middle" class="eco-n">${v[tp]}%</text><text y="20" text-anchor="middle" class="eco-e">${EL4[tp].toLowerCase()}</text>`;
  svg.innerHTML=s}
 const ecoRM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -6320,7 +6326,7 @@ function traitPills(X){const sp=X.S8.spec,n=sp.length,gap=Math.min(48,320/n),Wd=
   s+=`<g class="tp-c${i?'':' on'}" data-tp="${i}" role="button" tabindex="0" aria-pressed="${!i}" aria-label="${r.a} or ${r.b}: ${spWord(r.avg,r.a,r.b)}"><rect x="${(x-gap/2).toFixed(1)}" y="0" width="${gap.toFixed(1)}" height="300" fill="transparent"/><rect class="tp-sel" x="${(x-gap/2+2).toFixed(1)}" y="2" width="${(gap-4).toFixed(1)}" height="296" rx="${Math.min(16,gap/2-2).toFixed(1)}"/>`;
   if(up<-.04)s+=pill(x,cy,cy+up*H-pad,`url(#tpU${N})`);if(dn>.04)s+=pill(x,cy,cy+dn*H+pad,`url(#tpD${N})`);
   if(v<-.04)s+=pill(x,cy,cy+v*H-pad,'#F08A3C');else if(v>.04)s+=pill(x,cy,cy+v*H+pad,'#9C94EA');else s+=`<circle cx="${x.toFixed(1)}" cy="${cy}" r="${(Wd*.32).toFixed(1)}" fill="#f3eee6"/>`;
-  s+=`<text class="tp-l${v<-.04?' on-u':''}" transform="translate(${x.toFixed(1)} 62) rotate(-90)" text-anchor="end" dy=".35em">${r.a.toUpperCase()}</text><text class="tp-l${v>.04?' on-d':''}" transform="translate(${x.toFixed(1)} 238) rotate(-90)" text-anchor="start" dy=".35em">${r.b.toUpperCase()}</text></g>`});
+  s+=`<text class="tp-l${v<-.04?' on-u':''}" transform="translate(${x.toFixed(1)} 14) rotate(-90)" text-anchor="end" dy=".35em">${r.a.toUpperCase()}</text><text class="tp-l${v>.04?' on-d':''}" transform="translate(${x.toFixed(1)} 286) rotate(-90)" text-anchor="start" dy=".35em">${r.b.toUpperCase()}</text></g>`});
  return`<div class="tpills"><svg viewBox="0 0 360 300" role="group" aria-label="Your trait spectrum">${s}</svg>
  <div class="tp-leg"><span><i class="s"></i>You overall</span><span><i class="h"></i>How far the gurus go</span></div>
  <div class="tp-card" aria-live="polite">${tpCard(sp[0])}</div></div>`}
