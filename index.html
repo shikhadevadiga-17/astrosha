@@ -2389,6 +2389,22 @@ html,body{background:#1b1a2b!important;background-image:none!important}
 .gw-dc b{display:flex;justify-content:space-between;align-items:baseline;font-size:20px;font-weight:600;color:#f3eee6;margin:3px 0 6px}.gw-dc b span{font:700 26px/1 Caveat,cursive;color:#EE9A4A}
 .gw-bar{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}.gw-bar i{display:block;height:100%;border-radius:3px;background:var(--c);animation:gwB .7s cubic-bezier(.2,.8,.2,1)}@keyframes gwB{from{width:0}}
 .gw-dc .gw-r{color:#f3eee6;font-weight:500}
+/* v103: compass */
+.lc2 svg{width:100%;max-width:400px;display:block;margin:4px auto 0;overflow:visible}
+.lc2-rot{transform:rotate(var(--r));transition:transform .8s cubic-bezier(.3,.8,.3,1);transform-box:view-box}
+.lc2-up{transform:rotate(calc(-1 * var(--r)));transition:transform .8s cubic-bezier(.3,.8,.3,1);transform-box:view-box}
+.lc2-dl{fill:#1b1a2b;font:700 11px Manrope,sans-serif}
+.lc2-p{cursor:pointer;outline:none}.lc2-p rect{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.14)}.lc2-p text{fill:#f3eee6;font:600 11.5px Manrope,sans-serif}
+.lc2-p.on rect{fill:#EE9A4A;stroke:#EE9A4A}.lc2-p.on text{fill:#1b1a2b}
+.lc2-p:focus-visible rect{stroke:#F08A3C;stroke-width:2}
+.lc2-ring{fill:rgba(243,238,230,.4);font:500 9.5px Manrope,sans-serif}
+.lc2-leg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin:6px 0 4px;font-size:12.5px;color:rgba(243,238,230,.75)}
+.lc2-leg i,.lc2-g>i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;margin-right:6px;font:700 10.5px Manrope,sans-serif;font-style:normal;color:#1b1a2b;vertical-align:-5px}
+.lc2-card{margin-top:12px}
+.lc2-g{display:flex;gap:10px;margin:12px 0}.lc2-g>i{flex:none;width:26px;height:26px;font-size:12px;margin:0}
+.lc2-g b{font-size:14px;font-weight:700;color:#f3eee6}.lc2-g p{margin:2px 0 0!important;font-size:14px!important;line-height:1.5;color:rgba(243,238,230,.85)}
+.lc2-m{display:inline-flex;gap:3px;margin-left:8px;vertical-align:1px}.lc2-m i{width:6px;height:6px;border-radius:50%;background:rgba(243,238,230,.18)}.lc2-m i.on{background:#EE9A4A}
+@media(prefers-reduced-motion:reduce){.lc2-rot,.lc2-up{transition:none}}
 </style>
 </head>
 <body>
@@ -4921,7 +4937,7 @@ function y27OrbitWire(X){const B=$('yOrbit');if(!B)return;const go=i=>{B.innerHT
 // ---- life compass ----
 const LC_A=['Career','Love','Money','Family','Rest','Growth','Adventure','Creativity'];
 const LC_Q=['What would you pursue if nobody was keeping score?','Who makes you feel most like yourself?','What does "enough" look like for you?','Who needs more of your time this year?','When did you last do nothing, on purpose?','What do you want to be braver about?','Where would you go if you had a free week?','What would you make if it did not have to be good?'];
-function y27CompassWire(X){const B=$('yComp');if(!B)return;B.querySelectorAll('[data-lc]').forEach(b=>{const go=()=>{B.innerHTML=y27Compass(X,+b.dataset.lc);y27CompassWire(X)};b.onclick=go;b.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();go()}}})}
+function y27CompassWireOld(X){const B=$('yComp');if(!B)return;B.querySelectorAll('[data-lc]').forEach(b=>{const go=()=>{B.innerHTML=y27Compass(X,+b.dataset.lc);y27CompassWire(X)};b.onclick=go;b.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();go()}}})}
 
 // ---- survival kit ----
 const SK_E=[[['Making brave decisions without waiting for approval.','Saying yes to everything, then running out of steam.','May start three projects before breakfast.','Learn a dance you will only ever do in the kitchen.']],[['Turning vague plans into things that actually happen.','Turning every opportunity into another responsibility.','May confuse being busy with making progress.','Grow something you can eat.']],[['Connecting the right people at the right moment.','Overthinking the reply until the moment passes.','May start a group chat for everything.','Learn something with absolutely no practical use.']],[['Reading the room before anyone says a word.','Carrying everyone else\'s feelings as well as your own.','May cry at adverts, especially in December.','Write letters to people. Actual paper ones.']]];
@@ -5068,12 +5084,8 @@ function lcRead(X,a){const py=dig9(X.py),H=LC_H[a],inH=h=>H.includes(h),J1=X.hs(
  if(inH(S2)){vt.push(`Saturn tests this area from 3 June to 20 October. Slow and steady wins.`);v+=1}
  if(dv.includes(a)){vt.push(`Your ${PN[X.md]} period puts weight here: ${DM[X.md]}.`);v+=1}
  else if(dva.includes(a)){vt.push(`Your ${PN[ad]} sub-period touches this: ${DM[ad]}.`);v+=.5}
- if(!vt.length)vt.push('No big Vedic planet traffic here: steady and in your hands.');
- const wt=[];let w=0;
- if(inH(jA)){wt.push(`Jupiter lights this up until 26 July (your ${ordN(jA+1)} house).`);w+=1.5}
- if(inH(jB)){wt.push(`Jupiter shines here from 26 July (your ${ordN(jB+1)} house).`);w+=1.5}
- if(inH(sW)){wt.push('Saturn asks for grown-up effort here all year.');w+=1}
- if(!wt.length)wt.push(`Jupiter is busy with ${ZONE[jA].split(':')[0]} and then ${ZONE[jB].split(':')[0]}, so this area runs on your own steam.`);
+ if(!vt.length)vt.push('No big Vedic planet traffic here. '+LC_VNO[a]);
+ const[w,wtS]=lcWestern(X,a);const wt=[wtS];
  const r=cRel(X.cA,7),good=r==2||r==3||r==1,GA=[[5,0],[3,5],[1,2],[1,2],[4,3]][r];let c=(GA[0]==a?2:GA[1]==a?1:0)+(LC_CE[X.cE]==a?1:0);
  const ct=[`The Fire Goat year for a ${CH[X.cA]}: ${lowF(GOAT27[X.cA][1].split('. ')[0])}.`,
   `Goat-year love is gentle and creative. ${good?'Your animal gets on well with the Goat, so relationships flow.':r==4?'The Goat clashes with your sign, so be extra patient with loved ones.':'Be kind and patient; the Goat rewards softness.'}`,
@@ -5086,7 +5098,7 @@ function lcRead(X,a){const py=dig9(X.py),H=LC_H[a],inH=h=>H.includes(h),J1=X.hs(
  const sc=x=>Math.min(3,1+Math.round(x));
  return{n:[sc(n),nt],v:[sc(v),vt.join(' ')],w:[sc(w),wt.join(' ')],c:[sc(c),ct]}}
 function lcScores(X){const S={w:[],v:[],c:[],n:[]};LC_A.forEach((_,a)=>{const R=lcRead(X,a);GK.forEach(g=>S[g][a]=R[g][0])});return{S}}
-function y27Compass(X,sel){const{S}=lcScores(X),tot=LC_A.map((_,i)=>GK.reduce((a,g)=>a+S[g][i],0));sel=sel??tot.indexOf(Math.max(...tot));const cx=160,cy=160,R=lcRead(X,sel);
+function y27CompassOld(X,sel){const{S}=lcScores(X),tot=LC_A.map((_,i)=>GK.reduce((a,g)=>a+S[g][i],0));sel=sel??tot.indexOf(Math.max(...tot));const cx=160,cy=160,R=lcRead(X,sel);
  const ax=LC_A.map((a,i)=>{const t=(i/8)*Math.PI*2-Math.PI/2;return[Math.cos(t),Math.sin(t)]});
  const dots=LC_A.map((a,i)=>GK.map((g,j)=>{const r=30+S[g][i]*30,off=(j-1.5)*.09,t=(i/8)*Math.PI*2-Math.PI/2+off;return`<circle cx="${cx+r*Math.cos(t)}" cy="${cy+r*Math.sin(t)}" r="${4+S[g][i]*2}" fill="${GC[g]}" fill-opacity="${i==sel?1:.55}"/>`}).join('')).join('');
  const says=GK.filter(g=>S[g][sel]>=2),rank=[...tot].sort((a,b)=>b-a).indexOf(tot[sel])+1;
@@ -6114,6 +6126,47 @@ function gdWire(X){const PL=[['Roots','Year','Family, roots and childhood'],['St
  const ff=X.bz.ff,tot=X.bz.tot,ffTop=ff.indexOf(Math.max(...ff)),FFN=[['Your friends','Companion'],['What you grow','Output'],['What you harvest','Wealth'],['What pushes you','Influence'],['Your helpers','Resource']];
  const bs=[...document.querySelectorAll('.c2 [data-gw]')];const pick=g=>{const i=+g.dataset.gw;bs.forEach(x=>x.classList.toggle('on',x==g));$('gwD').innerHTML=gwDetail(X,FFN,ff,tot,ffTop,i);if(!rm)$('gwD').firstElementChild.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})};
  bs.forEach(g=>{g.addEventListener('click',()=>pick(g));g.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(g)}})})}
+
+// ===== v103: readable life compass =====
+let lcRot=null;
+const GLT={w:'S',v:'P',c:'M',n:'N'};
+function y27Compass(X,sel){const{S}=lcScores(X),tot=LC_A.map((_,i)=>GK.reduce((a,g)=>a+S[g][i],0));sel=sel??tot.indexOf(Math.max(...tot));const cx=170,cy=170,R=lcRead(X,sel);
+ const rank=[...tot].sort((a,b)=>b-a).indexOf(tot[sel])+1,says=GK.filter(g=>S[g][sel]>=2);
+ const bm=MON.map((_,i)=>i).filter(i=>LC_PM[sel].includes(pmOf(X,i))).sort((a,b)=>X.sc[b]-X.sc[a]).slice(0,3).sort((a,b)=>a-b);
+ const tgt=-sel*45;let from=lcRot==null?tgt:lcRot;let d=((tgt-from)%360+540)%360-180;const to=from+d;
+ let sp='',dots='',lab='';
+ LC_A.forEach((a,i)=>{const t=(i*45-90)*Math.PI/180,on=i==sel;sp+=`<line x1="${cx}" y1="${cy}" x2="${(cx+127*Math.cos(t)).toFixed(1)}" y2="${(cy+127*Math.sin(t)).toFixed(1)}" stroke="rgba(255,255,255,${on?.3:.07})"/>`;
+  GK.forEach((g,j)=>{const r=22+S[g][i]*35,tt=t+(j-1.5)*(on?.15:.1),x=cx+r*Math.cos(tt),y=cy+r*Math.sin(tt);
+   dots+=on?`<g class="lc2-up" style="transform-origin:${x.toFixed(1)}px ${y.toFixed(1)}px"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="${GC[g]}" stroke="#1b1a2b" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" class="lc2-dl">${GLT[g]}</text></g>`:`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="${GC[g]}" fill-opacity=".6"/>`});
+  const lx=cx+152*Math.cos(t),ly=cy+152*Math.sin(t),w=a.length*7+22;
+  lab+=`<g class="lc2-up lc2-p${on?' on':''}" style="transform-origin:${lx.toFixed(1)}px ${ly.toFixed(1)}px" data-lc="${i}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${a}"><rect x="${(lx-w/2).toFixed(1)}" y="${(ly-12).toFixed(1)}" width="${w}" height="24" rx="12"/><text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle">${a}</text></g>`});
+ const met=v=>`<span class="lc2-m" aria-label="${['','quiet','some','big'][v]}">${[1,2,3].map(k=>`<i class="${k<=v?'on':''}"></i>`).join('')}</span>`;
+ return`<section class="y-lc"><h3 class="lh3">Your <span class="cv">life compass</span></h3><p class="as-sub">Each dot is a guru. The further out it sits, the more they see happening in that part of your life. Tap an area to bring it to the top.</p>
+ <div class="lc2"><svg viewBox="-24 0 388 340" role="group" aria-label="Life compass" style="--r:${from}deg" data-to="${to}">
+ ${[57,92,127].map(r=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.1)"/>`).join('')}
+ <g class="lc2-rot" style="transform-origin:${cx}px ${cy}px">${sp}${dots}${lab}</g>
+ ${[['quiet',57],['some',92],['big',127]].map(([t,r])=>`<text x="${cx+5}" y="${cy+r-4}" class="lc2-ring">${t}</text>`).join('')}
+ <circle cx="${cx}" cy="${cy}" r="20" fill="rgba(240,138,60,.18)"/><text x="${cx}" y="${cy+5}" text-anchor="middle" class="lc-c">2027</text></svg></div>
+ <div class="lc2-leg">${GK.map(g=>`<span><i style="background:${GC[g]}">${GLT[g]}</i>${GN4[g]}</span>`).join('')}</div>
+ <div class="cc lc-p lc2-card" aria-live="polite"><h3>${LC_A[sel]} in 2027 <span>#${rank} of 8 for you</span></h3><p class="lc-s">${says.length>=3?`A big area for you: ${says.length} of 4 gurus see it.`:says.length?`${gNames(says)} ${says.length>1?'see':'sees'} movement here.`:'A quieter area this year: steady, with no big pushes.'}</p>
+ ${GK.map(g=>`<div class="lc2-g"><i style="background:${GC[g]}">${GLT[g]}</i><div><b>${GN4[g]}</b>${met(S[g][sel])}<p>${R[g][1]}</p></div></div>`).join('')}
+ ${bm.length?`<p class="note">Best months for this: <b>${bm.map(i=>MON[i]).join(', ')}</b> (your personal months).</p>`:''}<p class="lc-q">${LC_Q[sel]}</p></div></section>`}
+function y27CompassWire(X){const B=$('yComp');if(!B)return;const sv=B.querySelector('.lc2 svg');if(sv){const to=+sv.dataset.to;lcRot=to;requestAnimationFrame(()=>requestAnimationFrame(()=>sv.style.setProperty('--r',to+'deg')))}
+ B.querySelectorAll('[data-lc]').forEach(b=>{const go=()=>{B.innerHTML=y27Compass(X,+b.dataset.lc);y27CompassWire(X);const f=B.querySelector(`[data-lc="${b.dataset.lc}"]`);if(f)f.focus({preventScroll:true})};b.addEventListener('click',go);b.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}}})}
+// per-area Western and Vedic wording
+const LC_ZN=['career zone','love zone','money zone','home zone','rest zone','learning zone','travel zone','creative zone'],LC_NOUN=['work','love','money','family life','rest','learning','adventure','creativity'];
+const SG_FL=['bold and fast','slow and steady','curious and chatty','caring and protective','proud and generous','careful and practical','balanced and fair','deep and all-or-nothing','free and adventurous','ambitious and patient','original and independent','dreamy and intuitive'];
+const SG_RUL=['Mars','Venus','Mercury','the Moon','the Sun','Mercury','Venus','Pluto','Jupiter','Saturn','Uranus','Neptune'];
+const LC_JU=['brings visibility and a shot at promotion','brings warmth and new sparks','helps money grow','brings good news at home','brings real ease and better sleep','opens doors to study and big ideas','says pack your bags','turns a hobby into something bigger'];
+const LC_SA=['asks you to earn it the slow way','tests what is built to last','asks for a budget and patience','brings family responsibilities','insists on proper rest','rewards serious study','says plan before you go','rewards practice over inspiration'];
+const LC_TIP=['small, steady wins at work add up','plan dates instead of waiting for sparks','let savings grow quietly in the background','keep a family tradition going','protect your downtime like a meeting','learn a little every week','take one trip just for you','make time to play'];
+const LC_VNO=['Work moves at your pace: steady effort counts.','Love is calm this year: nurture what you already have.','Money is steady: a good year to tidy your finances.','Family life is quiet and settled.','Rest is in your hands: make it a habit.','Growth comes from your own effort, not luck.','Trips go to plan when you plan them.','Creativity is yours to unlock: practise.'];
+function lcWestern(X,a){const H=LC_H[a],inH=h=>H.includes(h),jA=(4-X.wsI+12)%12,jB=(5-X.wsI+12)%12,sW=(0-X.wsI+12)%12,sg=(X.wsI+H[0])%12;let w=0;const t=[`Your ${LC_ZN[a]} sits in ${SG[sg]}, so you go about ${LC_NOUN[a]} in ${/^[aeiou]/.test(SG_FL[sg])?'an':'a'} ${SG_FL[sg]} way.`];
+ if(inH(jA)){t.push(`Until 26 July, Jupiter ${LC_JU[a]}.`);w+=1.5}
+ if(inH(jB)){t.push(`From 26 July, Jupiter ${LC_JU[a]}.`);w+=1.5}
+ if(inH(sW)){t.push(`All year, Saturn ${LC_SA[a]}.`);w+=1}
+ if(w==0)t.push(`No big planets pass through, so ${SG_RUL[sg]}, its ruler, sets the tone: ${LC_TIP[a]}.`);
+ return[w,t.join(' ')]}
 
 /*ENDRINGS*/
 }
