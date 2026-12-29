@@ -2533,6 +2533,20 @@ body.cn-quiet #cp0 *,body.cn-quiet #cp1 *,body.cn-quiet #cp2 *{animation:none!im
 /* v117: faces as images (Safari-proof) */
 .eco-g>span:has(.eco-face){background:none!important}
 .eco-face{display:block;width:30px!important;height:30px!important;min-width:30px;min-height:30px;max-width:30px;max-height:30px;object-fit:contain;border-radius:50%}
+
+/* v118 dosha cards */
+.dk-in{margin:4px 0 18px;color:rgba(243,238,230,.78);font-size:15px;line-height:1.55}
+.dk3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 16px}
+.dk{position:relative;text-align:center;padding:16px 8px 12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.dk.on{border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.dk-you{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#E5A46E;color:#3a2210;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 9px;border-radius:99px}
+.dk-ic{width:38px;height:38px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,transparent)}
+.dk-ic svg{width:20px;height:20px;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dk b{display:block;font-size:15px;color:#f3eee6}
+.dk.on b{color:var(--c)}
+.dk small{display:block;font-size:11.5px;color:rgba(243,238,230,.6);margin-top:1px}
+.dk p{margin:8px 0 0;font-size:12px;line-height:1.4;color:rgba(243,238,230,.78)}
+.dk:not(.on){opacity:.82}
 </style>
 </head>
 <body>
@@ -3205,6 +3219,7 @@ const YONI_ENEMY={Horse:'Buffalo',Buffalo:'Horse',Elephant:'Lion',Lion:'Elephant
 const PURU=['d','a','k','m','m','k','a','d','d','a','k','m','m','k','a','d','d','a','k','m','m','a','d','d','a','k','m'];
 const PURUT={d:['Dharma','purpose and doing the right thing'],a:['Artha','building something real: work, money and security'],k:['Kama','passion, pleasure and following your desires'],m:['Moksha','freedom, insight and the spiritual side of life']};
 const DOSHA=['V','P','K','K','P','V','V','P','K','K','P','V','V','P','K','K','P','V','V','P','K','K','P','V','V','P','K'];
+const DK3=[{k:'V',m:'air + space',t:'Moves things. Quick, creative, restless.',y:'Being Vata means your energy moves fast: lots of ideas, quick to change. Calm routines ground you.',ic:'<svg viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg>'},{k:'P',m:'fire + water',t:'Transforms things. Sharp, driven, warm.',y:'Being Pitta means you run hot: focused, ambitious and sharp. Cooling down and regular meals keep you balanced.',ic:'<svg viewBox="0 0 24 24"><path d="M12 21c-4 0-6.5-2.8-6.5-6.2 0-3.6 3-5.6 3.6-9.3 2.4 1.5 3.3 3.6 3.3 5.3 1-.6 1.7-1.8 1.8-3.2 2.4 1.9 4.3 4.5 4.3 7.4C18.5 18.3 16 21 12 21z"/></svg>'},{k:'K',m:'earth + water',t:'Holds things together. Calm, loyal, steady.',y:'Being Kapha means you\'re grounded: steady, loving and strong. Regular movement keeps you bright.',ic:'<svg viewBox="0 0 24 24"><path d="M2.5 19.5 9 8l3.5 6 2.5-4 6.5 9.5z"/></svg>'}];
 const DOSHAT={V:['Vata','air and space: quick, creative and on the move. Calm routines ground you.'],P:['Pitta','fire: focused, driven and sharp. Cool down and don\'t skip meals.'],K:['Kapha','earth and water: steady, loving and strong. Regular movement keeps you bright.']};
 
 // Human Manual. Fuel by Moon element (sidereal: fire, earth, air, water)
@@ -5012,8 +5027,9 @@ function fpChapters(X){const S=X.S8||(X.S8=strandsOf(X)),dm=DMS[X.bz.ds],cnt=X.b
   <div class="gd-pane" data-gtp="2" hidden><h4 class="ch-s">Who's in your garden</h4>${gdWho(X,FFN,ff,tot,ffTop)}
 </div></section>
  <section class="chap c3">${chapHead(3,'v','Pandit-ji · Vedic','Your body clock',`You're ${DOSHAT[X.dosha][0]}: ${DOSHAT[X.dosha][1].split(':')[0]}.`)}
-  <div class="dsc" aria-label="Your dosha is ${DOSHAT[X.dosha][0]}"><div class="dsc-bar">${['V','P','K'].map(k=>`<span class="${k==X.dosha?'on':''}">${k==X.dosha?'<em>You</em>':''}</span>`).join('')}</div><div class="dsc-l">${['V','P','K'].map((k,i)=>`<div class="${k==X.dosha?'on':''}"><b>${DOSHAT[k][0]}</b><small>${['Air and space','Fire','Earth and water'][i]}</small></div>`).join('')}</div></div>
-  <p class="ch-n">${capF(DOSHAT[X.dosha][1].split(': ').slice(1).join(': ')||DOSHAT[X.dosha][1])} Ayurveda reads this from your birth star, ${NAK[X.nk][0]}.</p>
+  <p class="dk-in">Ayurveda says everyone is a mix of three energies, called doshas. One usually leads. Pandit-ji reads yours from your birth star, ${NAK[X.nk][0]}.</p>
+  <div class="dk3" aria-label="The three doshas. Yours is ${DOSHAT[X.dosha][0]}">${DK3.map(d=>`<div class="dk${d.k==X.dosha?' on':''}" style="--c:${BC_D[d.k].c}">${d.k==X.dosha?'<span class="dk-you">You</span>':''}<span class="dk-ic" aria-hidden="true">${d.ic}</span><b>${BC_D[d.k].n}</b><small>${d.m}</small><p>${d.t}</p></div>`).join('')}</div>
+  <p class="ch-n dk-tip">${DK3.find(d=>d.k==X.dosha).y} Each dosha also rules the day twice. Your ${BC_D[X.dosha].n} hours are marked on the clock below.</p>
   <div class="bcl" id="bcl"></div><div class="dsh-t">${['Your best time of day','Food that suits you','How you recharge'].map((t,i)=>`<div><small>${t}</small><b>${DT[X.dosha][i]}</b></div>`).join('')}</div></section>`}
 function fpRidgesOld(X,I,seen){const cx=160,cy=150,ks=SHELVES[0][2];
  const arc=(r,i)=>{const rx=r,ry=r*1.12,a0=(150+i*6)*Math.PI/180,a1=(390+i*4)*Math.PI/180,p=a=>`${(cx+rx*Math.cos(a)).toFixed(1)} ${(cy+ry*Math.sin(a)).toFixed(1)}`;return`M${p(a0)} A${rx} ${ry} 0 1 1 ${p(a1)}`};
