@@ -2529,6 +2529,10 @@ body.cn-quiet #cp0 *,body.cn-quiet #cp1 *,body.cn-quiet #cp2 *{animation:none!im
 .eco-g>span .av{clip-path:none!important;overflow:visible!important;border-radius:0!important;width:30px!important;height:30px!important}
 .eco-g[aria-pressed=true]>span .av{clip-path:none!important;overflow:visible!important}
 .eco-g>span .av svg{width:30px!important;height:30px!important;max-width:none!important;flex:none}
+
+/* v117: faces as images (Safari-proof) */
+.eco-g>span:has(.eco-face){background:none!important}
+.eco-face{display:block;width:30px!important;height:30px!important;min-width:30px;min-height:30px;max-width:30px;max-height:30px;object-fit:contain;border-radius:50%}
 </style>
 </head>
 <body>
@@ -6350,7 +6354,7 @@ const ecoRM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let ecoRaf=0;function ecoLoop(now){ecoRaf=0;const els=[...document.querySelectorAll('.eco')].filter(e=>e.offsetParent&&e.isConnected);els.forEach(e=>{if(!e._cap){e._cap=1;e.querySelector('.eco-cap').textContent=ecoCap(JSON.parse(e.dataset.eco),e.dataset.sel)}const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)ecoDraw(e,ecoRM()?0:now/1000)});if(els.some(e=>e._mv)&&!ecoRaf){ecoRaf=requestAnimationFrame(ecoLoop);return}if(!ecoRM()||els.some(e=>!e._drawn&&(e._drawn=1)))ecoRaf=requestAnimationFrame(ecoLoop)}
 function ecoKick(){if(!ecoRaf)ecoRaf=requestAnimationFrame(ecoLoop)}
 setInterval(ecoKick,1000);
-function ecoFace(g){const h=avH(g,'av'),id='ecoF'+(++inkN),i=h.indexOf('<svg'),j=h.indexOf('>',i)+1,k=h.lastIndexOf('</svg>');return h.slice(0,i)+'<svg viewBox="0 0 100 100" width="30" height="30" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><clipPath id="'+id+'"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#'+id+')">'+h.slice(j,k)+'</g></svg>'+h.slice(k+6)}
+function ecoFace(g){const h=avH(g,'av'),i=h.indexOf('<svg'),j=h.indexOf('>',i)+1,k=h.lastIndexOf('</svg>');const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="120" height="120"><defs><clipPath id="c"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#c)">'+h.slice(j,k)+'</g></svg>';return '<img class="eco-face" alt="" width="30" height="30" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'">'}
 function ecoSel(e,k){e.dataset.sel=k;e.querySelectorAll('[data-ecog]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ecog==k));e.querySelector('.eco-cap').textContent=ecoCap(JSON.parse(e.dataset.eco),k);ecoDraw(e,ecoRM()?0:performance.now()/1000)}
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-ecog]');if(!b)return;const e=b.closest('.eco');e._tour=1;ecoSel(e,b.dataset.ecog)});
 // one gentle tour through the gurus the first time a corona is seen
