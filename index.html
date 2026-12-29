@@ -2523,6 +2523,12 @@ body.cn-quiet #cp0 *,body.cn-quiet #cp1 *,body.cn-quiet #cp2 *{animation:none!im
 .cn-toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:400;display:flex;align-items:center;gap:8px;padding:11px 18px 11px 14px;border-radius:999px;background:#F3EBDD;color:#1b1a2b;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
 .cn-toast svg{width:18px;height:18px;color:#3D8B5A;flex:none}
 .cn-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* v116: faces clipped inside the svg (Safari) */
+.eco-g>span{clip-path:none!important;overflow:visible!important;border-radius:50%!important}
+.eco-g>span .av{clip-path:none!important;overflow:visible!important;border-radius:0!important;width:30px!important;height:30px!important}
+.eco-g[aria-pressed=true]>span .av{clip-path:none!important;overflow:visible!important}
+.eco-g>span .av svg{width:30px!important;height:30px!important;max-width:none!important;flex:none}
 </style>
 </head>
 <body>
@@ -6325,7 +6331,7 @@ const ECO_G=[['all','All four','★'],['w','Stella','S'],['v','Pandit-ji','P'],[
 function ecoData(X){const m=X.S8.made;return{all:m.pct,w:pctOf(m.W),v:pctOf(m.V),c:pctOf(m.C),n:[0,1,2,3].map(i=>i==m.vote.n?100:0),lp:X.lp}}
 function elemCorona(X){const D=ecoData(X);return`<div class="eco" data-eco='${JSON.stringify(D)}' data-sel="all"><svg viewBox="-175 -175 350 350" role="img" aria-label="Your element mix: ${EL4.map((e,i)=>e+' '+D.all[i]+'%').join(', ')}"></svg>
  <p class="eco-hint">Tap a guru to see how they see you</p>
- <div class="eco-gs" role="group" aria-label="Whose view to show">${ECO_G.map(([k,n,l],i)=>`<button type="button" class="eco-g" data-ecog="${k}" aria-pressed="${!i}" style="--g:${k=='all'?'#F3B26A':GC[k]}"><span>${k=='all'?'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L10 14.4 5 17.2l1.2-5.6L2 7.8l5.6-.6z"/></svg>':avH(GMAP[k],'av')}</span>${n}</button>`).join('')}</div>
+ <div class="eco-gs" role="group" aria-label="Whose view to show">${ECO_G.map(([k,n,l],i)=>`<button type="button" class="eco-g" data-ecog="${k}" aria-pressed="${!i}" style="--g:${k=='all'?'#F3B26A':GC[k]}"><span>${k=='all'?'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L10 14.4 5 17.2l1.2-5.6L2 7.8l5.6-.6z"/></svg>':ecoFace(GMAP[k])}</span>${n}</button>`).join('')}</div>
  <p class="eco-cap" aria-live="polite"></p></div>`}
 function ecoCap(D,sel){const v=D[sel],t=v.indexOf(Math.max(...v)),e=EL4[t].toLowerCase();
  return sel=='all'?'The ring adds up to 100%: your overall mix. Each guru adds a soft layer that bulges where they see more of that element.':sel=='w'?`Stella sees you mostly ${e} (${v[t]}%).`:sel=='v'?`Pandit-ji sees you mostly ${e} (${v[t]}%).`:sel=='c'?`Auntie Mei sees you mostly ${e} (${v[t]}%). She reads five elements, so wood counts as air and metal as earth.`:`Numi links your life path ${D.lp} to ${e}. That's one number for one element, so it only nudges ${e} up a little in your overall mix.`}
@@ -6344,6 +6350,7 @@ const ecoRM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let ecoRaf=0;function ecoLoop(now){ecoRaf=0;const els=[...document.querySelectorAll('.eco')].filter(e=>e.offsetParent&&e.isConnected);els.forEach(e=>{if(!e._cap){e._cap=1;e.querySelector('.eco-cap').textContent=ecoCap(JSON.parse(e.dataset.eco),e.dataset.sel)}const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)ecoDraw(e,ecoRM()?0:now/1000)});if(els.some(e=>e._mv)&&!ecoRaf){ecoRaf=requestAnimationFrame(ecoLoop);return}if(!ecoRM()||els.some(e=>!e._drawn&&(e._drawn=1)))ecoRaf=requestAnimationFrame(ecoLoop)}
 function ecoKick(){if(!ecoRaf)ecoRaf=requestAnimationFrame(ecoLoop)}
 setInterval(ecoKick,1000);
+function ecoFace(g){const h=avH(g,'av'),id='ecoF'+(++inkN),i=h.indexOf('<svg'),j=h.indexOf('>',i)+1,k=h.lastIndexOf('</svg>');return h.slice(0,i)+'<svg viewBox="0 0 100 100" width="30" height="30" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><clipPath id="'+id+'"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#'+id+')">'+h.slice(j,k)+'</g></svg>'+h.slice(k+6)}
 function ecoSel(e,k){e.dataset.sel=k;e.querySelectorAll('[data-ecog]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ecog==k));e.querySelector('.eco-cap').textContent=ecoCap(JSON.parse(e.dataset.eco),k);ecoDraw(e,ecoRM()?0:performance.now()/1000)}
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-ecog]');if(!b)return;const e=b.closest('.eco');e._tour=1;ecoSel(e,b.dataset.ecog)});
 // one gentle tour through the gurus the first time a corona is seen
