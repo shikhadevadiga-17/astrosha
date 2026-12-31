@@ -3097,7 +3097,7 @@ function councilStart(CX){
 
 // ---------- friend codes + circle ----------
 // ---------- two-way connections (Firestore REST) ----------
-const FB={url:''};
+const FB={url:'https://astrosha-37704-default-rtdb.firebaseio.com'};
 const fbOn=()=>!!FB.url;
 function uidsGet(){try{return JSON.parse(localStorage.getItem('as-uids')||'{}')}catch(e){return{}}}
 function myUid(S,make){if(!S)return null;const m=uidsGet(),k=pKey(S);if(!m[k]&&make){const a=new Uint8Array(12);crypto.getRandomValues(a);m[k]=[...a].map(x=>'abcdefghijklmnopqrstuvwxyz0123456789'[x%36]).join('');try{localStorage.setItem('as-uids',JSON.stringify(m))}catch(e){}}return m[k]||null}
