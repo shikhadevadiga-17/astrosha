@@ -3096,7 +3096,32 @@ function councilStart(CX){
  councilRender(CX,false)}
 
 // ---------- friend codes + circle ----------
-const encC=o=>'AFF-'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+// ---------- two-way connections (Firestore REST) ----------
+const FB={projectId:'',apiKey:''};
+const fbOn=()=>!!(FB.projectId&&FB.apiKey);
+const fbDocs=()=>`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents`;
+function uidsGet(){try{return JSON.parse(localStorage.getItem('as-uids')||'{}')}catch(e){return{}}}
+function myUid(S,make){if(!S)return null;const m=uidsGet(),k=pKey(S);if(!m[k]&&make){const a=new Uint8Array(12);crypto.getRandomValues(a);m[k]=[...a].map(x=>'abcdefghijklmnopqrstuvwxyz0123456789'[x%36]).join('');try{localStorage.setItem('as-uids',JSON.stringify(m))}catch(e){}}return m[k]||null}
+function lnkTell(X,o){if(!fbOn()||!o.u||isSample)return;const me=myUid(X.S,true);if(!me||me==o.u)return;
+ fetch(`${fbDocs()}/inbox/${o.u}/items/${me}?key=${FB.apiKey}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{code:{stringValue:encC(X.S)},name:{stringValue:String(X.S.n||'').slice(0,60)},at:{integerValue:String(Date.now())}}})}).catch(()=>{})}
+let lnkBusy=false,lnkLast=0;
+async function lnkPoll(X){if(!fbOn()||isSample||!X||lnkBusy)return;const me=myUid(X.S,true);if(!me)return;lnkBusy=true;lnkLast=Date.now();
+ try{const r=await fetch(`${fbDocs()}/inbox/${me}/items?key=${FB.apiKey}&pageSize=50`);if(!r.ok)return;const j=await r.json(),fresh=[];
+  for(const d of (j.documents||[])){const o=decC(((d.fields||{}).code||{}).stringValue||'');
+   if(o&&pKey(o)!=pKey(X.S)){const known=peopleGet().some(p=>pKey(p.S)==pKey(o));personAdd(o,null,true);if(!known)fresh.push(o)}
+   fetch(`https://firestore.googleapis.com/v1/${d.name}?key=${FB.apiKey}`,{method:'DELETE'}).catch(()=>{})}
+  if(fresh.length&&HVX===X){try{if($('cp0'))connRender(X)}catch(e){}lnkNote(X,fresh)}}catch(e){}finally{lnkBusy=false}}
+function lnkNote(X,list){const o=list[0],more=list.length-1,old=document.getElementById('lnkNote');if(old)old.remove();
+ const M=document.createElement('div');M.className='cn-modal';M.id='lnkNote';M.setAttribute('role','dialog');M.setAttribute('aria-modal','true');M.setAttribute('aria-label','New connection');
+ M.innerHTML=`<div class="cn-sheet" style="--ec:${EC[elOf(o)]}"><svg viewBox="0 0 200 120" class="cn-meet" aria-hidden="true"><g class="cn-l">${discOf(62,60,44,X.S,{seed:X.S.k})}</g><g class="cn-r">${discOf(138,60,44,o,{seed:o.k})}</g></svg>
+ <small>New connection</small><h3>${esc(o.n)}${more?` and ${more} other${more>1?'s':''}`:''} added you</h3><p>${more?'They\'re':esc(o.n)+' is'} now in your universe too, so you can see how your stars connect.</p>
+ <div class="cn-act"><button type="button" class="cn-skip">Later</button><button type="button" class="cn-go">See ${more?'them':'you two'}</button></div></div>`;
+ document.body.appendChild(M);M.querySelector('.cn-skip').onclick=()=>M.remove();M.querySelector('.cn-go').onclick=()=>{M.remove();conOpenDuo(o)};
+ setTimeout(()=>M.querySelector('.cn-go').focus(),50)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&typeof HVX!='undefined'&&HVX&&Date.now()-lnkLast>15000)lnkPoll(HVX)});
+setInterval(()=>{if(!document.hidden&&typeof HVX!='undefined'&&HVX&&Date.now()-lnkLast>55000)lnkPoll(HVX)},20000);
+
+const encC=o=>{if(o&&!o.u){const u=myUid(o);if(u)o={...o,u}}return encC0(o)};const encC0=o=>'AFF-'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const decC=s=>{const m=String(s).match(/AFF-([A-Za-z0-9_-]+)/);if(!m)return null;try{let b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';const o=JSON.parse(decodeURIComponent(escape(atob(b))));return o&&(o.v==1||o.v==2)&&[o.w,o.m,o.k,o.g,o.a].every(x=>Number.isInteger(x))?o:null}catch(e){return null}};
 const cKey=o=>[o.n,o.w,o.m,o.k,o.a,o.e,o.l].join('|');
 function circleGet(){try{return JSON.parse(localStorage.getItem('jy-circle')||'[]').filter(o=>o&&o.v==1)}catch(e){return[]}}
@@ -3949,7 +3974,7 @@ function yearHero(X){const t=YR_T[dig9(X.py)]||YR_T[1],[ac,p]=archCol(X);
 const pKey=o=>[o.n,o.w,o.m,o.k,o.a,o.e,o.l].join('|');
 function peopleGet(){try{return JSON.parse(localStorage.getItem('jy-people')||'[]').filter(p=>p&&p.S)}catch(e){return[]}}
 function peopleSet(a){try{localStorage.setItem('jy-people',JSON.stringify(a.slice(-40)))}catch(e){}}
-function personAdd(S,f){const a=peopleGet(),i=a.findIndex(p=>pKey(p.S)==pKey(S));if(i>=0){if(f)a[i].f=f;a[i].S=S}else a.push({S,f:f||null});peopleSet(a)}
+function personAdd(S,f,quiet){const a=peopleGet(),i=a.findIndex(p=>pKey(p.S)==pKey(S));if(!quiet&&S&&S.u&&typeof HVX!='undefined'&&HVX)lnkTell(HVX,S);if(i>=0){if(f)a[i].f=f;a[i].S=S}else a.push({S,f:f||null});peopleSet(a)}
 function migrateCircle(){try{circleGet().forEach(o=>{if(!peopleGet().some(p=>pKey(p.S)==pKey(o)))personAdd(o,null)})}catch(e){}}
 const initial=n=>esc((n||'?').trim().charAt(0).toUpperCase());
 const pColor=i=>['#fc9321','#f0405a','#c2306a','#7b5cff','#3fcf9a','#4b8ee8','#ffde6c','#ff8fb8'][i%8];
@@ -5444,7 +5469,7 @@ function goSec(t){const H=$('homeV'),B=$('secBar');if(!H)return;
  b.click()}
 function homeInit(X){const H=$('homeV');if(!H)return;H.innerHTML=homeHTML(X);const sm=document.querySelector('#out .samp');if(sm)H.prepend(sm);
  $('hvPlay').onclick=()=>{const r=$('replay');if(r)r.click()};
- H.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>mvTap(b.dataset.go,b));HVX=X;mvProg();hvSpiral(X);setTimeout(()=>{try{conPending(X)}catch(e){}},1400);
+ H.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>mvTap(b.dataset.go,b));HVX=X;try{if(fbOn()&&!isSample)myUid(X.S,true)}catch(e){}mvProg();hvSpiral(X);setTimeout(()=>{try{conPending(X)}catch(e){}},1400);setTimeout(()=>{try{if(!document.querySelector('.cn-modal'))lnkPoll(X)}catch(e){}},2600);
  $('secBack').onclick=()=>goSec('home');
  document.querySelectorAll('.bnav [data-tab]').forEach(b=>b.addEventListener('click',()=>{H.hidden=true;$('secBar').hidden=false;$('secT').textContent=HV_T[b.dataset.tab]||'';$('secBar').style.setProperty('--c',(HV_W.find(w=>w[0]==b.dataset.tab)||[])[2]||'#E3A06C')}));
  const mk=document.querySelector('.ah-mark');if(mk){mk.style.cursor='pointer';mk.onclick=()=>goSec('home')}
