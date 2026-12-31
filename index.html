@@ -2519,7 +2519,7 @@ body[data-mv=lucky] .me-unl>h3{display:none}
 .duo-empty .uni-add svg{width:19px!important;height:19px;margin:0!important}
 .qa-add{margin:18px auto 0;max-width:360px;text-align:left}
 .duo-empty .uni-form{text-align:left;margin-top:12px}
-body.cn-quiet #cp0 *,body.cn-quiet #cp1 *,body.cn-quiet #cp2 *{animation:none!important}
+
 .cn-toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:400;display:flex;align-items:center;gap:8px;padding:11px 18px 11px 14px;border-radius:999px;background:#F3EBDD;color:#1b1a2b;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
 .cn-toast svg{width:18px;height:18px;color:#3D8B5A;flex:none}
 .cn-toast.on{opacity:1;transform:translate(-50%,0)}
@@ -2547,6 +2547,8 @@ body.cn-quiet #cp0 *,body.cn-quiet #cp1 *,body.cn-quiet #cp2 *{animation:none!im
 .dk small{display:block;font-size:11.5px;color:rgba(243,238,230,.6);margin-top:1px}
 .dk p{margin:8px 0 0;font-size:12px;line-height:1.4;color:rgba(243,238,230,.78)}
 .dk:not(.on){opacity:.82}
+
+body.cn-quiet #cp0 *,body.cn-quiet #cp1 :not(#dpan,#dpan *),body.cn-quiet #cp2 *{animation:none!important;transition:none!important}
 </style>
 </head>
 <body>
@@ -5959,7 +5961,7 @@ function consHTML(X,ppl){if(ppl.length<2)return`<div class="duo-empty"><h3>Your 
 // ---------- render + wiring ----------
 function conV90(X,ppl){const me={S:X.S};
  $('cp0').innerHTML=uniHTML(X,ppl);$('cp1').innerHTML=duoHTML(X,ppl);$('cp2').innerHTML=consHTML(X,ppl);
- const R=()=>connRender(X),relPick=box=>{let rel=null;box&&box.querySelectorAll('[data-rel]').forEach(b=>b.onclick=()=>{rel=b.dataset.rel;box.querySelectorAll('[data-rel]').forEach(x=>x.setAttribute('aria-pressed',x===b))});return()=>rel};
+ const R=loud=>{if(loud===1){connRender(X);return}const y=scrollY,sc=document.querySelector('#out>[data-p]:not([hidden])'),st=sc?sc.scrollTop:0;document.body.classList.add('cn-quiet');connRender(X);if(sc)sc.scrollTop=st;scrollTo(0,y);clearTimeout(window._cnq);window._cnq=setTimeout(()=>document.body.classList.remove('cn-quiet'),700)},relPick=box=>{let rel=null;box&&box.querySelectorAll('[data-rel]').forEach(b=>b.onclick=()=>{rel=b.dataset.rel;box.querySelectorAll('[data-rel]').forEach(x=>x.setAttribute('aria-pressed',x===b))});return()=>rel};
  // universe
  $('cp0').querySelectorAll('[data-uk]').forEach(g=>{const f=()=>{uniSel=uniSel==g.dataset.uk?null:g.dataset.uk;R();const c=$('cp0').querySelector('.uni-card');if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'})};g.onclick=f;g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f()}}});
  $('cp0').querySelectorAll('[data-duo]').forEach(b=>b.onclick=()=>{const o=ppl.find(q=>pKey(q.S)==b.dataset.duo);if(o)conOpenDuo(o.S)});
@@ -5969,7 +5971,7 @@ function conV90(X,ppl){const me={S:X.S};
  $('uShare').onclick=async()=>{const r=await conShare(X);$('uMsg').textContent=r=='shared'?'Sent! When they open it, they can add you too.':r};
  $('uQR').onclick=tg('qr');$('uCode').onclick=tg('code');$('uMan').onclick=tg('man');
  document.querySelectorAll('[data-qa]').forEach(b=>b.onclick=()=>{const [w,m]=b.dataset.qa.split(':');qAdd=qAdd&&qAdd.w==w&&qAdd.m==m?null:{w,m};uniAdd=false;R();const f=document.querySelector('.qa-add~.uni-form input');if(f){f.scrollIntoView({block:'center',behavior:'smooth'})}});
- const added=(k,nm)=>{const w=qAdd&&qAdd.w,y=scrollY;if(document.activeElement)document.activeElement.blur();uniAdd=false;qAdd=null;if(w=='duo'){duoK=k;misSel=null;misStep=0;duoSit=null}else uniSel=k;document.body.classList.add('cn-quiet');R();scrollTo(0,w?0:y);const sc=document.querySelector('#out>[data-p]:not([hidden])');if(w&&sc&&sc.scrollTo)sc.scrollTo(0,0);setTimeout(()=>document.body.classList.remove('cn-quiet'),600);cnToast(`<b>${esc(nm)}</b>&nbsp;added to your universe`)};
+ const added=(k,nm)=>{const w=qAdd&&qAdd.w,y=scrollY;if(document.activeElement)document.activeElement.blur();uniAdd=false;qAdd=null;if(w=='duo'){duoK=k;misSel=null;misStep=0;duoSit=null}else uniSel=k;R();if(w){const t=document.querySelector(w=='duo'?'#cp1 .duo-pick':'#cp2 .cc');if(t)t.scrollIntoView({block:'start',behavior:'smooth'})}cnToast(`<span><b>${esc(nm)}</b> added to your universe</span>`)};
  const rp=relPick($('uRel'));
  if($('aCodeBtn'))$('aCodeBtn').onclick=()=>{const o=decC($('aCode').value);if(!o){$('aMsg').textContent='That doesn\'t look like an Astro Sha link or code.';return}if(pKey(o)==pKey(X.S)){$('aMsg').textContent='That\'s your own code!';return}personAdd(o,null);if(rp())relSet(pKey(o),rp());added(pKey(o),o.n)};
  if($('aCity'))$('aCity').oninput=()=>{const h=search($('aCity').value).slice(0,8);$('aCityL').innerHTML=h.map(w=>`<option value="${esc(label(w))}"></option>`).join('')};
@@ -5980,7 +5982,7 @@ function conV90(X,ppl){const me={S:X.S};
  // duo
  const D=$('cp1');D.querySelectorAll('[data-dk]').forEach(b=>b.onclick=()=>{duoK=b.dataset.dk;misSel=null;misStep=0;R()});
  if($('duoRel'))$('duoRel').onchange=e=>{relSet(duoK,e.target.value);duoSit=null;R()};
- if($('duoRev'))$('duoRev').onclick=()=>{const art=D.querySelector('.duo-art');art.classList.add('meeting');setTimeout(()=>{revSet(pKey(X.S)+'>'+duoK);R();const a=$('cp1').querySelector('.duo-arch');if(a)a.classList.add('pop')},1100)};
+ if($('duoRev'))$('duoRev').onclick=()=>{const art=D.querySelector('.duo-art');art.classList.add('meeting');setTimeout(()=>{revSet(pKey(X.S)+'>'+duoK);R(1);const a=$('cp1').querySelector('.duo-arch');if(a)a.classList.add('pop')},1100)};
  const ppA=sumOf(X.S),pB=ppl.find(q=>pKey(q.S)==duoK);if(pB){const B=sumOf(pB.S);
   D.querySelectorAll('[data-ax]').forEach(b=>b.onclick=()=>{const k=+b.dataset.ax,a=ppA.x[k],c=B.x[k],ax=AXN[k],gap=Math.abs(a-c);D.querySelectorAll('.ds-row').forEach(x=>x.classList.toggle('on',x===b));
    $('duoCap').innerHTML=gap<.15?`<b>In sync:</b> you're both ${ax[a>=.5?1:0].toLowerCase()}. No translation needed here.`:`<b>${a>c?'You lean more '+ax[1].toLowerCase()+',':'You lean more '+ax[0].toLowerCase()+','}</b> ${esc(B.n)} leans more ${(a>c?ax[0]:ax[1]).toLowerCase()}. ${gap>.45?'A big gap: this is where most misunderstandings start.':'A small gap you can laugh about.'}`});
