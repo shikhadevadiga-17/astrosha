@@ -3097,19 +3097,18 @@ function councilStart(CX){
 
 // ---------- friend codes + circle ----------
 // ---------- two-way connections (Firestore REST) ----------
-const FB={projectId:'',apiKey:''};
-const fbOn=()=>!!(FB.projectId&&FB.apiKey);
-const fbDocs=()=>`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents`;
+const FB={url:''};
+const fbOn=()=>!!FB.url;
 function uidsGet(){try{return JSON.parse(localStorage.getItem('as-uids')||'{}')}catch(e){return{}}}
 function myUid(S,make){if(!S)return null;const m=uidsGet(),k=pKey(S);if(!m[k]&&make){const a=new Uint8Array(12);crypto.getRandomValues(a);m[k]=[...a].map(x=>'abcdefghijklmnopqrstuvwxyz0123456789'[x%36]).join('');try{localStorage.setItem('as-uids',JSON.stringify(m))}catch(e){}}return m[k]||null}
-function lnkTell(X,o){if(!fbOn()||!o.u||isSample)return;const me=myUid(X.S,true);if(!me||me==o.u)return;
- fetch(`${fbDocs()}/inbox/${o.u}/items/${me}?key=${FB.apiKey}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{code:{stringValue:encC(X.S)},name:{stringValue:String(X.S.n||'').slice(0,60)},at:{integerValue:String(Date.now())}}})}).catch(()=>{})}
+function lnkTell(X,o){if(!fbOn()||!o.u||isSample||!/^[a-z0-9]{6,40}$/.test(o.u))return;const me=myUid(X.S,true);if(!me||me==o.u)return;
+ fetch(`${FB.url}/inbox/${o.u}/${me}.json`,{method:'PUT',body:JSON.stringify({code:encC(X.S),name:String(X.S.n||'').slice(0,60),at:Date.now()})}).catch(()=>{})}
 let lnkBusy=false,lnkLast=0;
 async function lnkPoll(X){if(!fbOn()||isSample||!X||lnkBusy)return;const me=myUid(X.S,true);if(!me)return;lnkBusy=true;lnkLast=Date.now();
- try{const r=await fetch(`${fbDocs()}/inbox/${me}/items?key=${FB.apiKey}&pageSize=50`);if(!r.ok)return;const j=await r.json(),fresh=[];
-  for(const d of (j.documents||[])){const o=decC(((d.fields||{}).code||{}).stringValue||'');
+ try{const r=await fetch(`${FB.url}/inbox/${me}.json`);if(!r.ok)return;const j=await r.json(),fresh=[];
+  for(const [from,d] of Object.entries(j||{})){const o=decC((d&&d.code)||'');
    if(o&&pKey(o)!=pKey(X.S)){const known=peopleGet().some(p=>pKey(p.S)==pKey(o));personAdd(o,null,true);if(!known)fresh.push(o)}
-   fetch(`https://firestore.googleapis.com/v1/${d.name}?key=${FB.apiKey}`,{method:'DELETE'}).catch(()=>{})}
+   fetch(`${FB.url}/inbox/${me}/${encodeURIComponent(from)}.json`,{method:'DELETE'}).catch(()=>{})}
   if(fresh.length&&HVX===X){try{if($('cp0'))connRender(X)}catch(e){}lnkNote(X,fresh)}}catch(e){}finally{lnkBusy=false}}
 function lnkNote(X,list){const o=list[0],more=list.length-1,old=document.getElementById('lnkNote');if(old)old.remove();
  const M=document.createElement('div');M.className='cn-modal';M.id='lnkNote';M.setAttribute('role','dialog');M.setAttribute('aria-modal','true');M.setAttribute('aria-label','New connection');
